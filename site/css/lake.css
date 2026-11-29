@@ -180,7 +180,7 @@
 
 .lake-document .lake-figure { margin: 18px auto; max-width: 100%; white-space: normal; }
 .lake-document .lake-figure img { display: block; width: 100%; height: auto; }
-.lake-document .lake-figure > .lake-image { display: block; margin: 0; }
+.lake-document .lake-figure > .lake-image { display: block; margin: 0 auto; }
 
 .lake-document .lake-figure figcaption { margin-top: 8px; color: #656d76; font-size: 13px; text-align: center; }
 
