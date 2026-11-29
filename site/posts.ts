@@ -324,8 +324,8 @@ const posts: ArticleEntry[] = [
     slug: "qwen-rope-and-flashattention-2",
     category: "issues",
     date: "2026-08-30",
-    tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "Qwen3.5", "RoPE", "FlashAttention"],
-    description: "从 Online Softmax 的分块归一化、输出修正与 FlashAttention-2 前向算法出发，衔接 varlen、packing、padding-free，以及 Qwen 多模态位置与故障分析。",
+    tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "TM-ROPE", "Varlen Attention", "FlashAttention"],
+    description: "从 Online Softmax 的分块归一化、输出修正与 FlashAttention-2 前向算法出发，衔接 varlen、packing、padding-free，以及 TM-ROPE、序列边界与故障分析。",
   },
   {
     file: "../code/lakes/9c51d6bf0981a614644b280f8f568296.lake",
