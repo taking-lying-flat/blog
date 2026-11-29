@@ -88,7 +88,7 @@
 <p><strong>Symptom。</strong>参考模型前向产生 NaN，训练日志报出 <strong style="color: #DC2626"><code>policy_kl: nan</code></strong>。排查发现 RoPE 逆频率异常，错误在旋转后的 Q/K 进入注意力计算之前已经出现。定位时应沿频率、旋转角与正弦余弦逐步检查，区分首先产生异常的中间量与后续受污染的注意力输出</p>
 <p><strong>Trigger。</strong>模型先在 <code>meta</code>（PyTorch 的虚拟设备，仅记录形状、类型等张量信息，不分配元素存储）上构造，再经 <code>to_empty</code> 分配真实存储。自定义加载流程未恢复 RoPE 缓冲区，或在同步与 offload 中将其替换为空张量，使首次前向读取未初始化数值；模型结构与参数形状正确，仍可能伴随无效的频率状态</p>
 <p><strong>Root Cause。</strong><code>to_empty</code> 分配存储，不执行频率初始化；两份逆频率又以 <code>persistent=False</code> 注册，不由检查点自动恢复。这些缓冲区参与设备迁移和同步，但仍需按配置写入有效值。<strong style="color: #DC2626">权重加载成功、缺失键列表为空，均不能证明频率正确</strong>；直接改写 <code>module._buffers</code> 还可能绕过初始化钩子。维护者将问题归于外部加载流程</p>
-<p><strong>Impact。</strong>异常频率与较长的位置编号相乘后溢出，产生 NaN 正弦和余弦，污染注意力输出与 KL 计算，训练随之失效。较短输入暂未溢出时仍可能使用错误旋转；若存储恰含零值，对应通道始终产生 <code>cos=1</code>、<code>sin=0</code>，该通道失去位置区分能力。因而输出保持有限，同样可能伴随静默的数值正确性问题</p>
+<p><strong>Impact。</strong>异常逆频率与较长的位置编号相乘后溢出，NaN 随旋转编码传播至注意力输出与 KL 计算。零频率使对应通道恒有 <code>cos=1</code>、<code>sin=0</code>，失去位置区分能力，输出有限仍可能伴随静默错误</p>
 <p><strong>Fix。</strong>物化后、首次前向前，按模型配置重新生成逆频率，<strong style="color: #0EA5E9">同时恢复工作频率与初始副本</strong>，并在广播、迁移及 offload 往返中保留其数值。该步骤恢复缺失的缓冲区状态，保留已经加载的模型权重。验收以同配置、正确初始化的模块为基准，核对两份频率、目标长位置范围内的旋转结果及模型输出；仅检查缓冲区相等或输出无 NaN 均不充分</p>
 <h2 id="rotary-frequency-buffers">🐝 Rotary Frequency Buffers</h2>
 <p>该旋转编码模块通过 <code>rope_init_fn</code> 生成逆频率并注册为 <code>inv_freq</code>，再用 <code>clone()</code> 保存 <code>original_inv_freq</code>，供动态 RoPE 恢复初始频率。默认 RoPE 第 i 项为 <code>rope_theta ** (-2*i/d)</code>，d 为旋转维度数；<strong style="color: #0EA5E9">首项为 1，其余项按固定比例递减</strong></p>
