@@ -8,15 +8,15 @@
 <p><strong>多头拼接与输出投影。</strong>各头独立生成 N×d_v 的输出，沿特征维拼接后得到 N×(H d_v) 的矩阵，再经 Wᴼ 映射回模型隐藏维度。头内的值聚合沿键 token 维归约，最终输出投影沿拼接后的特征维归约</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22standard-multihead-output%22%2C%22code%22%3A%22Y%3D%5C%5Coperatorname%7BConcat%7D%28O_1%2C%5C%5Cldots%2CO_H%29W%5EO%22%7D"></card><span class="lake-equation-number">(3)</span></div>
 <h2 id="matrix-multiplication-perspectives">🌿 Matrix Multiplication Perspectives</h2>
-<p><strong>内积视角（Inner Product）。</strong>左矩阵的一行与右矩阵的一列求内积，得到单个输出元素，对应 <code>[1, n] × [n, 1] → [1, 1]</code>。在 QKᵀ 中，每个元素表示一对查询与键的匹配分数</p>
+<p><strong>内积视角（Inner Product）。</strong>左矩阵的一行与右矩阵的一列求内积，生成单个输出元素。在 QKᵀ 中，该元素表示一对查询与键的匹配分数</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-inner-product%22%2C%22code%22%3A%22C_%7Bij%7D%3D%5C%5Csum_%7Bk%3D1%7D%5E%7Bn%7DA_%7Bik%7DB_%7Bkj%7D%3D%5C%5Clangle%20A_%7Bi%2C%3A%7D%2CB_%7B%3A%2Cj%7D%5C%5Crangle%22%7D"></card><span class="lake-equation-number">(4)</span></div>
-<p><strong>行线性组合视角（Row-wise Linear Combination）。</strong>左矩阵的一行提供系数，对右矩阵各行加权求和，形成一个输出行。注意力中，<strong style="color: #DC2626">每个权重缩放对应 V 向量的全部通道</strong>，再沿键 token 求和</p>
+<p><strong>行线性组合视角（Row-wise Linear Combination）。</strong>左矩阵的一行作为系数，对右矩阵各行加权求和，生成一个输出行。PV 中，<strong style="color: #DC2626">同一注意力权重缩放对应值向量的全部通道</strong></p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-row-combination%22%2C%22code%22%3A%22C_%7Bi%2C%3A%7D%3D%5C%5Csum_%7Bk%3D1%7D%5E%7Bn%7DA_%7Bik%7DB_%7Bk%2C%3A%7D%2C%5C%5Cqquad%20O_%7Bi%2C%3A%7D%3D%5C%5Csum_%7Bj%3D1%7D%5E%7BN%7DP_%7Bij%7DV_%7Bj%2C%3A%7D%22%7D"></card><span class="lake-equation-number">(5)</span></div>
-<p><strong>列线性组合视角（Column-wise Linear Combination）。</strong>右矩阵的一列提供系数，对左矩阵各列线性组合，形成一个输出列。在线性层 XW 中，同一组投影权重将各 token 的输入特征组合为输出特征</p>
+<p><strong>列线性组合视角（Column-wise Linear Combination）。</strong>右矩阵的一列作为系数，对左矩阵各列线性组合，生成一个输出列。XW 中，每个输出特征由各输入特征按对应权重组合</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-column-combination%22%2C%22code%22%3A%22C_%7B%3A%2Cj%7D%3D%5C%5Csum_%7Bk%3D1%7D%5E%7Bn%7DB_%7Bkj%7DA_%7B%3A%2Ck%7D%22%7D"></card><span class="lake-equation-number">(6)</span></div>
-<p><strong>外积累加视角（Outer Product）。</strong>沿归约维，将左矩阵的一列与右矩阵的一行做外积，再累加全部结果。每项得到与输出同形状、秩至多为 1 的矩阵</p>
+<p><strong>外积累加视角（Outer Product）。</strong>左矩阵的一列与右矩阵的一行形成外积，再沿归约维累加。每项是与输出同形状、秩至多为 1 的矩阵，全部求和得到完整结果</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-outer-product%22%2C%22code%22%3A%22C%3D%5C%5Csum_%7Bk%3D1%7D%5E%7Bn%7DA_%7B%3A%2Ck%7DB_%7Bk%2C%3A%7D%22%7D"></card><span class="lake-equation-number">(7)</span></div>
-<p><strong>从外积到分块矩阵乘法。</strong>将归约维划分为互不重叠的索引块，各块产生同形状的部分输出，求和得到完整结果。<strong style="color: #0EA5E9">QKᵀ 沿通道归约，PV 沿键 token 归约</strong>；Split-K 与沿归约维切分的 tensor parallelism 使用相同的累加关系</p>
+<p><strong>从外积到分块矩阵乘法。</strong>沿归约维分块，各块分别计算同形状的部分输出，再求和得到完整结果。<strong style="color: #0EA5E9">QKᵀ 沿通道归约，PV 沿键 token 归约</strong>，Split-K 采用同一累加关系</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-block-reduction%22%2C%22code%22%3A%22AB%3D%5C%5Csum_%7Bt%3D1%7D%5E%7BT%7DA_%7B%3A%2CI_t%7DB_%7BI_t%2C%3A%7D%2C%5C%5Cqquad%20%5C%5Cbigsqcup_%7Bt%3D1%7D%5E%7BT%7DI_t%3D%5C%5C%7B1%2C%5C%5Cldots%2Cn%5C%5C%7D%22%7D"></card><span class="lake-equation-number">(8)</span></div>
 <div class="table-scroll" role="region" aria-label="矩阵计算视角与 Transformer 应用" tabindex="0"><table>
 <thead><tr><th>矩阵计算</th><th>计算视角</th><th>Transformer 应用</th></tr></thead>
