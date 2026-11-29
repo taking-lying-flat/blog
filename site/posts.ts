@@ -315,7 +315,7 @@ const posts: ArticleEntry[] = [
     category: "issues",
     date: "2026-09-05",
     tags: ["RoPE", "Qwen3.5"],
-    description: "RoPE（Rotary Position Embedding）通过旋转 Q/K 特征，使 attention 内积包含相对位置信息。设旋转维度为偶数 d_r，频率底数为 \\beta，位置为 p；第 i 个二维子空间的角频率与旋转角为",
+    description: "Qwen3.5 的 RoPE 与 Interleaved MRoPE：旋转频率、通道配对、三轴位置表与 T/H/W 选轴",
     aliases: ["rope/", "posts/rope/"],
     downloads: ["posts/qwen3-5-interleaved-mrope/qwen3-5-interleaved-mrope.md", "rope/rope.md", "posts/rope/rope.md"],
   },
