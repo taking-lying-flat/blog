@@ -9,7 +9,7 @@
 <p><strong>平移不变性与凸组合结构。</strong>对同一查询行的全部有效分数加同一个常数，行最大值同步平移，减最大值后的指数、ℓ、未归一化累积及输出均保持不变。式（1）中两组归一化输出的合并系数非负且逐行和为 1，系数由两组键值的归一化质量确定。因此，最终输出是可见值向量的凸组合，每个输出通道均位于对应值分量的最小值与最大值之间；直接等权平均各块的局部 Softmax 输出通常改变这一分布</p>
 <p><strong>流式存储与计算复杂度。</strong>固定查询块的持久状态包含两个 <code>B_r</code> 维向量和一个 <code>B_r</code>×d 累积矩阵，规模与已经遍历的键值长度无关。工作空间再包含当前 Q/K/V 块和 <code>B_r</code>×<code>B_c</code> 中间 tile，旧块消费后即可释放。完整输入和输出仍需线性规模存储；稠密注意力的矩阵乘法工作量仍随序列长度平方增长，收益来自避免全局二次规模中间矩阵及其反复 HBM 读写</p>
 
-<p><strong>Q/K/V tile 与分块矩阵乘法。</strong><code>m_block</code> 选择查询 tile <code>gQ</code>，其形状为 <code>kBlockM × kHeadDim</code>；<code>gK</code>、<code>gV</code> 在当前 <code>n_block</code> 上取得的键值 tile，形状均为 <code>kBlockN × kHeadDim</code>。固定查询 tile 后，沿键值块维度遍历：Q/K 乘法沿 <code>kHeadDim</code> 归约，生成 <code>kBlockM × kBlockN</code> 的分数 tile；当前指数权重 tile 再与 V tile 相乘，生成 <code>kBlockM × kHeadDim</code> 的输出增量并累加到 <code>acc_o</code>。每轮同步更新 <code>row_max</code> 与 <code>row_sum</code>，并按新的指数基准缩放旧 <code>acc_o</code>。不同 <code>m_block</code> 对应不同查询 tile，可以独立执行</p>
+<p><strong>Q/K/V tile 与分块矩阵乘法。</strong><code>m_block</code> 选择查询 tile <code>gQ</code>，其形状为 <code>kBlockM × kHeadDim</code>；<code>gK</code>、<code>gV</code> 在当前 <code>n_block</code> 上取得的键值 tile，形状均为 <code>kBlockN × kHeadDim</code>。固定查询 tile 后，沿键值块维度遍历：Q/K 乘法沿 <code>kHeadDim</code> 归约，生成 <code>kBlockM × kBlockN</code> 的分数 tile。随后更新 <code>row_max</code>，按新旧最大值之差缩放旧 <code>row_sum</code> 与旧 <code>acc_o</code>，再生成当前指数权重并累加行指数和。当前权重 tile 与 V tile 相乘，形成 <code>kBlockM × kHeadDim</code> 的输出增量，加入已经修正的 <code>acc_o</code>。不同 <code>m_block</code> 对应不同查询 tile，可以独立执行</p>
 
 
 
