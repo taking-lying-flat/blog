@@ -48,7 +48,7 @@ Article titles and section headings must be written in English and start with an
 | 列表缩进 | `2em` |
 | 列表项下间距 | `4.176px` |
 | 普通插图外边距 | `18px auto` |
-| 表格上下间距 | `1.2em`（正文字号下为 `19.2px`） |
+| 表格上下间距 | `1em`（正文字号下为 `16px`）；滚动容器承担间距，内部表格不重复添加 margin |
 | 强调字重 | `700` |
 
 ## 本仓库公式标准

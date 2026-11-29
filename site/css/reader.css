@@ -97,8 +97,10 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .callout-important { --callout-accent: var(--fgColor-done); }
 .callout-warning { --callout-accent: var(--fgColor-attention); }
 .callout-caution { --callout-accent: var(--fgColor-danger); }
-.table-scroll { max-width: 100%; overflow-x: auto; margin: 24px 0 28px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.lake-document table { width: 100%; min-width: 560px; margin-block: 1.2em; border-collapse: collapse; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1em 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.lake-document table { width: 100%; min-width: 560px; margin-block: 1em; border-collapse: collapse; }
+/* The scrolling wrapper owns the table gap; nested margins must not add to it. */
+.lake-document .table-scroll > table { margin-block: 0; }
 .lake-document th, .lake-document td { padding: 11px 14px; border: 1px solid var(--line); vertical-align: top; }
 .lake-document th { background: var(--surface); text-align: left; font-weight: 700; }
 .lake-document td > :last-child { margin-bottom: 0; }
@@ -116,7 +118,8 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   .lake-document { container-type: inline-size; }
   /* Count the indentation already provided by a containing list toward the frame inset. */
   .code-block { margin-inline: max(0px, calc(2rem - (100cqi - 100%))) 2rem; }
-  .code-block, .lake-document .centered-table { margin-block: 1.2em; }
+  .code-block { margin-block: 1.2em; }
+  .lake-document .centered-table { margin-block: 1em; }
 }
 .code-block {
   overflow: hidden;
