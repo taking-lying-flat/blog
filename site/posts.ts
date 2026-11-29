@@ -324,8 +324,9 @@ const posts: ArticleEntry[] = [
     slug: "qwen-rope-and-flashattention-2",
     category: "issues",
     date: "2026-08-30",
-    tags: ["Transformers", "Qwen3.5", "RoPE", "FlashAttention"],
-    description: "两个 Qwen 位置编码故障：非持久 RoPE 逆频率在物化后缺少初始化，M-RoPE 坐标误入 FlashAttention 2 的序列边界推断。",
+    tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "Qwen3.5", "RoPE", "FlashAttention"],
+    description: "从 padding-free、packing 与 cu_seqlens 的样本隔离机制，衔接 Qwen 多模态位置表及两个故障：RoPE 逆频率物化后未初始化、M-RoPE 坐标误入 FlashAttention 2 边界推断。",
+    aliases: ["posts/packing-flash-attention/"],
   },
   {
     file: "../code/lakes/9c51d6bf0981a614644b280f8f568296.lake",
@@ -334,14 +335,6 @@ const posts: ArticleEntry[] = [
     date: "2026-08-29",
     tags: ["ChatML", "Qwen3.5"],
     description: "Qwen3.5 是 hybrid-thinking 模型。同一套模型和 ChatML 模板同时支持 thinking 与 non-thinking；两种模式的区别不是切换模型结构，也不是禁止某些 token，而是模型开始生成前，assistant 位置已经预填哪一种 response prefix",
-  },
-  {
-    file: "../code/lakes/312cceb07a271df2f4d524016b3645fe.lake",
-    slug: "packing-flash-attention",
-    category: "code",
-    date: "2026-08-27",
-    tags: ["Packing", "FlashAttention"],
-    description: "padding-free 描述的是 LLM token 的物理布局。传统 batch 把不同长度的样本补齐到统一宽度；padding-free 则删除这些补齐位置，只保留有效 token，并把它们紧凑地放进同一条 flat token stream。它减少的是 padding 对显存、带宽和算力的占用，本身并不定义 token 之间能否互相 attentio",
   },
   {
     file: "../code/lakes/1ed8fa255df7cb1cbad992060c5c6965.lake",
