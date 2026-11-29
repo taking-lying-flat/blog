@@ -132,9 +132,9 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .code-source { font-size: 11px; line-height: 1.4; }
 .code-caption .code-source a { color: inherit; }
 .code-block :focus-visible { outline-offset: -3px; }
-.code-block pre { margin: 0; padding: 14px 20px; overflow-x: auto; font: 400 14.5px/1.65 var(--mono); font-variant-ligatures: none; scrollbar-width: thin; scrollbar-color: #59636e transparent; }
+.code-block pre { margin: 0; padding: 14px 20px; overflow-x: visible; font: 400 14.5px/1.65 var(--mono); font-variant-ligatures: none; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
 .code-block .code-caption + pre { padding-top: 10px; }
-.code-block code { display: block; font: inherit; tab-size: 4; white-space: pre; overflow-wrap: normal; word-break: normal; }
+.code-block code { display: block; min-width: 0; max-width: 100%; font: inherit; tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
 .post-footer { margin-top: 48px; padding-top: 24px; font-size: 13px; }
 .post-page-shell .site-footer { min-height: 0; padding-top: 0; }
 .post-topics { display: flex; flex-wrap: wrap; gap: 8px; }
