@@ -98,7 +98,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .callout-warning { --callout-accent: var(--fgColor-attention); }
 .callout-caution { --callout-accent: var(--fgColor-danger); }
 .table-scroll { max-width: 100%; overflow-x: auto; margin: 24px 0 28px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-.lake-document table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.lake-document table { width: 100%; min-width: 560px; margin-block: 1.2em; border-collapse: collapse; }
 .lake-document th, .lake-document td { padding: 11px 14px; border: 1px solid var(--line); vertical-align: top; }
 .lake-document th { background: var(--surface); text-align: left; font-weight: 700; }
 .lake-document td > :last-child { margin-bottom: 0; }
