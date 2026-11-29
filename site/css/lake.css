@@ -18,6 +18,8 @@
   font-variant-ligatures: none;
   text-autospace: normal;
 }
+/* Source newlines between structured sections must not create extra line boxes. */
+.lake-document:has(> .lake-revised-section) { white-space: normal; }
 .lake-document :is(p, li, blockquote, th, td) { font-family: var(--article-serif); }
 .lake-document :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--article-serif);

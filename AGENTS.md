@@ -18,6 +18,8 @@
 
 Article titles and section headings must be written in English and start with an animal or plant emoji. Rename existing titles only when explicitly requested by the user.
 
+分节文章的正文容器统一使用正常空白折叠，避免 Lake 源码中章节标签之间的换行额外占据行盒；间距由共用标题、段落与插图规则控制，不为单篇文章添加间距覆盖
+
 ## 本仓库页面标准
 
 只处理桌面布局。下表及公式标准中的固定值均为已约定的规范，代码重构、资源清理和单篇论文排版均须保留。布局调整在共用样式中完成，所有论文使用同一组数值。
