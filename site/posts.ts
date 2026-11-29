@@ -325,7 +325,7 @@ const posts: ArticleEntry[] = [
     category: "issues",
     date: "2026-08-30",
     tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "Qwen3.5", "RoPE", "FlashAttention"],
-    description: "从 FlashAttention varlen 的序列长度、地址偏移与分块计算出发，衔接 packing、padding-free、Qwen 多模态位置表，以及 RoPE 初始化和注意力越界分析。",
+    description: "从 Online Softmax 的分块归一化、输出修正与 FlashAttention-2 前向算法出发，衔接 varlen、packing、padding-free，以及 Qwen 多模态位置与故障分析。",
   },
   {
     file: "../code/lakes/9c51d6bf0981a614644b280f8f568296.lake",
