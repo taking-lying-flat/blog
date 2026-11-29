@@ -1,4 +1,4 @@
-<!doctype lake><title>TM-ROPE 与变长注意力</title><meta name="doc-version" content="1"><section class="lake-revised-section" id="flashattention">
+<!doctype lake><title>🦋 TM-ROPE and Variable-Length Attention</title><meta name="doc-version" content="1"><section class="lake-revised-section" id="flashattention">
 <h1 id="5-flashattention-kernel从-boundary-到地址域">🌱 FlashAttention</h1>
 
 <p><strong>精确性与充分统计量。</strong>对同一查询行，未来更新只需要当前的行最大值、指数权重和与未归一化输出，无需保留先前的分数块和概率块。逐行线性组合的换基关系在每次合并新块时均成立，因此累积结果始终覆盖已经访问的全部键值，<strong style="color: #0EA5E9">最终与相同分数和可见域上的标准注意力一致</strong>。分块改变计算组织与存储生命周期，保留原有注意力定义</p>

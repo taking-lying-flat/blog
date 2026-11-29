@@ -14,7 +14,9 @@
 
 所有博客正文禁止使用“了”字及“我们”。通过调整措辞保留原意，避免机械删除破坏词义；新增内容与后续修改同样遵守
 
-保留通行的 GPU 与基础设施英文术语，如 `warp specialization`、`dispatch/combine`、`prefill/decode`、`microbatch`。正文统一使用 `next token`，不写“下一 token”或“下一词元”；不因此改写代码标识符或原文引语。标题只按明确要求修改，新增带表情的标题使用动物或植物
+保留通行的 GPU 与基础设施英文术语，如 `warp specialization`、`dispatch/combine`、`prefill/decode`、`microbatch`。正文统一使用 `next token`，不写“下一 token”或“下一词元”；不因此改写代码标识符或原文引语。
+
+Article titles and section headings must be written in English and start with an animal or plant emoji. Rename existing titles only when explicitly requested by the user.
 
 ## 本仓库页面标准
 
