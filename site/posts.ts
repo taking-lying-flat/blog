@@ -325,8 +325,7 @@ const posts: ArticleEntry[] = [
     category: "issues",
     date: "2026-08-30",
     tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "Qwen3.5", "RoPE", "FlashAttention"],
-    description: "从 padding-free、packing 与 cu_seqlens 的样本隔离机制，衔接 Qwen 多模态位置表及两个故障：RoPE 逆频率物化后未初始化、M-RoPE 坐标误入 FlashAttention 2 边界推断。",
-    aliases: ["posts/packing-flash-attention/"],
+    description: "从 FlashAttention varlen 的序列长度、地址偏移与分块计算出发，衔接 packing、padding-free、Qwen 多模态位置表，以及 RoPE 初始化和注意力越界分析。",
   },
   {
     file: "../code/lakes/9c51d6bf0981a614644b280f8f568296.lake",
