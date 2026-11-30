@@ -1,7 +1,7 @@
 {
   "author": "taking-lying-flat",
-  "updatedAt": "2026-11-28",
-  "totalContributions": 264,
+  "updatedAt": "2026-12-01",
+  "totalContributions": 266,
   "projects": [
     {
       "name": "ms-swift",
@@ -34,9 +34,10 @@
     {
       "name": "Flash Linear Attention",
       "repo": "fla-org/flash-linear-attention",
-      "count": 36,
+      "count": 37,
       "icon": "fla-org.png",
-      "updatedAt": "2026-11-28T13:14:24Z"
+      "updatedAt": "2026-11-30T20:53:55Z",
+      "countSource": "user-request"
     },
     {
       "name": "FreeToken",
@@ -79,6 +80,14 @@
       "count": 4,
       "icon": "vllm-project.png",
       "updatedAt": "2026-11-16T15:25:32Z"
+    },
+    {
+      "name": "vllm-omni",
+      "repo": "vllm-project/vllm-omni",
+      "count": 1,
+      "icon": "vllm-project.png",
+      "updatedAt": "2026-11-30T20:53:55Z",
+      "countSource": "github-commits"
     },
     {
       "name": "DeepSpeed",
