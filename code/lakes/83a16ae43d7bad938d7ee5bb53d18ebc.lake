@@ -1,4 +1,4 @@
-<!doctype lake><title>🌿 Attention Kernels and Sequence Packing</title><meta name="doc-version" content="1"><section class="lake-revised-section" id="matrix-introduction">
+<!doctype lake><title>Attention Kernels and Sequence Packing</title><meta name="doc-version" content="1"><section class="lake-revised-section" id="matrix-introduction">
 <p><strong>内积视角（Inner Product）。</strong>左矩阵的一行与右矩阵的一列逐元素相乘，再沿共同维度求和，生成输出矩阵中的一个标量。QKᵀ 中，每个查询向量与各键向量分别匹配，形成一整行 token 关联分数；通道维承担内积归约，查询与键的索引决定分数在矩阵中的位置，各分数可并行计算</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22matrix-inner-product%22%2C%22code%22%3A%22C_%7Bij%7D%3D%5C%5Csum_%7Bk%3D1%7D%5E%7Bn%7DA_%7Bik%7DB_%7Bkj%7D%3D%5C%5Clangle%20A_%7Bi%2C%3A%7D%2CB_%7B%3A%2Cj%7D%5C%5Crangle%22%7D"></card><span class="lake-equation-number">(1)</span></div>
 <p><strong>行线性组合视角（Row-wise Linear Combination）。</strong>左矩阵的一行提供系数，对右矩阵全部行向量加权求和，生成输出的一整行。PV 中，<strong style="color: #DC2626">每个注意力权重缩放对应值向量的全部通道</strong>，再沿键 token 汇总贡献；同一查询的各输出通道共享这组权重，保留值向量内部的特征排列</p>
