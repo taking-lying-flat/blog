@@ -55,6 +55,7 @@ Article titles and section headings must be written in English and start with an
 | 列表缩进 | `2em` |
 | 列表项下间距 | `4.176px` |
 | 普通插图外边距 | `18px auto` |
+| 连续讲解图外边距 | `12px auto`；使用共用 `.lake-figure-sequence` 容器 |
 | 表格上下间距 | `1em`（正文字号下为 `16px`）；滚动容器承担间距，内部表格不重复添加 margin |
 | 强调字重 | `700` |
 

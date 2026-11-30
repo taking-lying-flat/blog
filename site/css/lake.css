@@ -181,6 +181,7 @@
 .lake-document .lake-image-cropped img { position: absolute; display: block; max-width: none; }
 
 .lake-document .lake-figure { margin: 18px auto; max-width: 100%; white-space: normal; }
+.lake-document .lake-figure-sequence > .lake-figure { margin-block: 12px; }
 .lake-document .lake-figure img { display: block; width: 100%; height: auto; }
 .lake-document .lake-figure > .lake-image { display: block; margin: 0 auto; }
 
