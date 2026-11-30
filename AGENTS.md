@@ -45,10 +45,11 @@ Article titles and section headings must be written in English and start with an
 | 字间距 | `.008em` |
 | 文档外边距 | `0 -24px` |
 | 文档内边距 | `24px` |
+| 文章主标题容器外边距 | `28px 0 40px` |
 | 一级标题 | `28px / 38px` |
-| 一级标题外边距 | `24px 0 12px` |
+| 一级标题外边距 | `32px 0 16px` |
 | 二级标题 | `24px / 34px` |
-| 二级标题外边距 | `22px 0 11px` |
+| 二级标题外边距 | `28px 0 14px` |
 | 段落最小高度 | `24px` |
 | 段落下间距 | `8.352px` |
 | 列表缩进 | `2em` |
@@ -56,6 +57,10 @@ Article titles and section headings must be written in English and start with an
 | 普通插图外边距 | `18px auto` |
 | 表格上下间距 | `1em`（正文字号下为 `16px`）；滚动容器承担间距，内部表格不重复添加 margin |
 | 强调字重 | `700` |
+
+标题间距由 `site/css/reader.css` 中的 `--post-title-margin-*`、`--section-title-margin-*` 与 `--subsection-title-margin-*` 统一控制，`site/css/lake.css` 引用这些变量，不为单篇文章添加标题间距覆盖
+
+目录间距同样由共享 `--toc-*` 变量控制：行高 `1.7`，链接内边距 `6px 8px`，一级分组间距 `16px`，子列表上间距 `6px`，子项间距 `4px`
 
 ## 本仓库公式标准
 

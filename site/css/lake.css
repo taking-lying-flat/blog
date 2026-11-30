@@ -32,8 +32,8 @@
   letter-spacing: inherit;
   scroll-margin-top: 28px;
 }
-.lake-document h1 { margin: 24px 0 12px; font-size: 28px; line-height: 38px; }
-.lake-document h2 { margin: 22px 0 11px; font-size: 24px; line-height: 34px; }
+.lake-document h1 { margin: var(--section-title-margin-before) 0 var(--section-title-margin-after); font-size: 28px; line-height: 38px; }
+.lake-document h2 { margin: var(--subsection-title-margin-before) 0 var(--subsection-title-margin-after); font-size: 24px; line-height: 34px; }
 .lake-document > :first-child { margin-top: 0; }
 .lake-document p { min-height: 24px; margin: 0 0 8.352px; }
 .lake-document :is(ul, ol) { margin: 0; padding-left: 2em; }
