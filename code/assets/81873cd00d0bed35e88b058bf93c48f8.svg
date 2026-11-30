@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-labelledby="title"><title id="title">1  Mixed input and visual feature slots</title><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#66758a" stroke="none"/></marker></defs>
+<rect x="0" y="0" width="880" height="360" fill="white" stroke="none" stroke-width="1"/>
+<text x="24" y="30" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">1  Mixed input and visual feature slots</text>
+<text x="24" y="62" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">input_ids [B,L]  ·  image_grid_thw / video_grid_thw</text>
+<text x="24" y="101" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">text tokens</text>
+<rect x="24" y="116" width="110" height="48" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="79" y="147" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">embedding</text>
+<text x="190" y="101" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="start">image grid [1,4,6]</text>
+<rect x="190" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="210" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="230" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="250" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="270" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="290" y="116" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="190" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="210" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="230" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="250" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="270" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="290" y="129" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="190" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="210" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="230" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="250" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="270" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="290" y="142" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="190" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="210" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="230" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="250" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="270" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="290" y="155" width="20" height="13" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<path d="M320,142 L365,142" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="343" y="119" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="middle">merge 2</text>
+<rect x="377" y="116" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="413" y="116" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="449" y="116" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="377" y="142" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="413" y="142" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="449" y="142" width="36" height="26" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="566" y="101" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="start">video frames</text>
+<rect x="566" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="596" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="626" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="566" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="596" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="626" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="740" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="770" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="800" y="116" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="740" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="770" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<rect x="800" y="142" width="30" height="26" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<text x="611" y="194" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="middle">frame 0</text>
+<text x="785" y="194" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="middle">frame 1</text>
+<text x="190" y="194" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="start">merged grid [1,2,3]: six feature slots</text>
+<path d="M79,204 L64,246" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M431,204 L212,246" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M611,204 L502,246" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M785,204 L738,246" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="258" width="80" height="40" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="64.0" y="284" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">text</text>
+<rect x="104" y="258" width="216" height="40" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="122" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I00</text>
+<path d="M140,258 L140,298" fill="none" stroke="#e1e8ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="158" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I01</text>
+<path d="M176,258 L176,298" fill="none" stroke="#e1e8ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="194" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I02</text>
+<path d="M212,258 L212,298" fill="none" stroke="#e1e8ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I10</text>
+<path d="M248,258 L248,298" fill="none" stroke="#e1e8ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I11</text>
+<path d="M284,258 L284,298" fill="none" stroke="#e1e8ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302" y="284" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I12</text>
+<rect x="320" y="258" width="64" height="40" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="352.0" y="284" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">text</text>
+<rect x="384" y="258" width="236" height="40" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<text x="502.0" y="284" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">frame 0: six slots</text>
+<rect x="620" y="258" width="236" height="40" fill="#fbf1e7" stroke="#e1e8ef" stroke-width="1"/>
+<text x="738.0" y="284" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">frame 1: six slots</text>
+<text x="24" y="338" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">inputs_embeds / X [B,L,D] → Q/K projections</text>
+</svg>

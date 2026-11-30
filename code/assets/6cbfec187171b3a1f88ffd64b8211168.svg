@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="443" viewBox="0 0 880 443" role="img" aria-labelledby="title"><title id="title">5  Rotate each selected Q/K channel pair</title><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#66758a" stroke="none"/></marker></defs>
+<rect x="0" y="0" width="880" height="443" fill="white" stroke="none" stroke-width="1"/>
+<text x="24" y="30" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">5  Rotate each selected Q/K channel pair</text>
+<text x="24" y="63" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">apply_rotary_pos_emb()</text>
+<text x="310" y="63" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">Q/K [B,H,L,256] · cos/sin [B,1,L,64]</text>
+<text x="24" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">64 rotated</text>
+<text x="544" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">192 preserved</text>
+<rect x="24" y="110" width="104" height="32" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="76.0" y="132" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">0–31</text>
+<rect x="24.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="27.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="30.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="33.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="37.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="40.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="43.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="46.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="50.0" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="53.25" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="56.5" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="59.75" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="63.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="66.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="69.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="72.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="76.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="79.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="82.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="85.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="89.0" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="92.25" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="95.5" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="98.75" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="102.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="105.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="108.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="111.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="115.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="118.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="121.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="124.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="128" y="110" width="104" height="32" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="180.0" y="132" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">32–63</text>
+<rect x="128.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="131.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="134.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="137.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="141.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="144.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="147.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="150.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="154.0" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="157.25" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="160.5" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="163.75" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="167.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="170.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="173.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="176.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="180.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="183.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="186.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="189.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="193.0" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="196.25" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="199.5" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="202.75" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="206.0" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="209.25" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="212.5" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="215.75" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="219.0" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="222.25" y="142" width="3.25" height="8" fill="#fbf1e7" stroke="#b27642" stroke-width="0.3"/>
+<rect x="225.5" y="142" width="3.25" height="8" fill="#eaf3f9" stroke="#246f9d" stroke-width="0.3"/>
+<rect x="228.75" y="142" width="3.25" height="8" fill="#edf6f1" stroke="#347d68" stroke-width="0.3"/>
+<rect x="232" y="110" width="624" height="40" fill="#f1f4f6" stroke="#e1e8ef" stroke-width="1"/>
+<text x="544" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">channels 64–255: unchanged</text>
+<text x="24" y="194" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="start">Pair (1,33): H = 3, θ = 3ω₁</text>
+<rect x="680" y="170" width="176" height="31" fill="#f1f4f6" stroke="#e1e8ef" stroke-width="1"/>
+<text x="768" y="192" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">V: unchanged</text>
+<text x="24" y="226" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">selected pair</text>
+<rect x="24" y="236" width="120" height="34" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="84.0" y="259" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₁</text>
+<rect x="24" y="270" width="120" height="34" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="84.0" y="293" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₃₃</text>
+<path d="M144,270 L378,252" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="233" y="235" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">× cos θ</text>
+<rect x="388" y="218" width="216" height="34" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="496.0" y="241" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₁ cos θ</text>
+<rect x="388" y="252" width="216" height="34" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="496.0" y="275" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₃₃ cos θ</text>
+<path d="M144,270 L182,350" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="190" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="start">rotate_half()</text>
+<rect x="190" y="316" width="130" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="255.0" y="339" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">−q₃₃</text>
+<rect x="190" y="350" width="130" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="255.0" y="373" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₁</text>
+<path d="M320,350 L378,350" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="327" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="start">× sin θ</text>
+<rect x="388" y="316" width="216" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="496.0" y="339" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">−q₃₃ sin θ</text>
+<rect x="388" y="350" width="216" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="496.0" y="373" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q₁ sin θ</text>
+<path d="M604,252 L658,287" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M604,350 L658,301" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="678" cy="294" r="17" fill="white" stroke="#667685"/>
+<text x="678" y="301" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">+</text>
+<path d="M696,294 L726,294" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="736" y="260" width="120" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="796.0" y="283" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q̃₁</text>
+<rect x="736" y="294" width="120" height="34" fill="#edf6f1" stroke="#e1e8ef" stroke-width="1"/>
+<text x="796.0" y="317" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">q̃₃₃</text>
+<text x="24" y="423" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">concat(rotated 64, preserved 192) → attention  ·  scale = 1/√256</text>
+</svg>

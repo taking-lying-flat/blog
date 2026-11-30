@@ -19,48 +19,20 @@
 </section><section class="lake-revised-section">
 <h1 id="交错多模态旋转位置编码interleaved-mrope流程">🦋 Interleaved Multimodal RoPE</h1>
 <div id="matrix-multimodal-rope-flow">
-<p id="mrope-input-explanation"><strong>输入、位置与频率。</strong>文本三轴相同，图片按网格、视频逐帧构造位置；<code>I12</code> 的 <code>[2,3,4]</code> 乘共享频率，得到 <code>T/H/W</code> 旋转角与正余弦系数</p>
-<figure id="matrix-mrope-input-positions" class="lake-figure"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-first%22%2C%22width%22%3A1024%2C%22height%22%3A320%2C%22originWidth%22%3A1024%2C%22originHeight%22%3A320%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E6%B7%B7%E5%90%88%E8%BE%93%E5%85%A5%E3%80%81%E4%B8%89%E8%BD%B4%E4%BD%8D%E7%BD%AE%E4%B8%8E%E5%85%B1%E4%BA%AB%E6%97%8B%E8%BD%AC%E9%A2%91%E7%8E%87%22%7D" data-asset="assets/6599f433b244fb5d1581bd7eb3d4945d.svg"></card></figure>
-<p id="mrope-rotation-explanation"><strong>选轴、旋转与续接。</strong>按下标交错选取 <code>T/H/W</code> 系数并复制到前后半区，让 <code>(i,i+32)</code> 共用同一角度。<code>I12</code> 的 <code>(1,33)</code> 使用 <code>H=3</code> 的系数；前 64 维旋转、后 192 维保留，解码以缓存长度加 <code>rope_deltas</code> 续接位置</p>
-<figure id="matrix-mrope-axis-rotation" class="lake-figure"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-second%22%2C%22width%22%3A1024%2C%22height%22%3A330%2C%22originWidth%22%3A1024%2C%22originHeight%22%3A330%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E4%BA%A4%E9%94%99%E9%80%89%E8%BD%B4%E3%80%81%E9%80%9A%E9%81%93%E9%85%8D%E5%AF%B9%E6%97%8B%E8%BD%AC%E4%B8%8E%E8%A7%A3%E7%A0%81%E4%BD%8D%E7%BD%AE%E7%BB%AD%E6%8E%A5%22%7D" data-asset="assets/522bba7479cfde08fbb95d6caf24ecfc.svg"></card></figure>
+<p id="mrope-input-explanation"><strong>输入与位置。</strong>混合序列的内容向量与 <code>T/H/W</code> 位置逐槽位对应：文本三轴相同，图片按行列展开，视频逐帧处理。第二图聚焦一张图片，网格经合并从 <code>[1,4,6]</code> 变为 <code>[1,2,3]</code>；<code>I12</code> 位于槽位 <code>7</code>，坐标为 <code>[2,3,4]</code></p>
+<figure id="matrix-mrope-mixed-input" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-1%22%2C%22width%22%3A880%2C%22height%22%3A360%2C%22originWidth%22%3A880%2C%22originHeight%22%3A360%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E6%B7%B7%E5%90%88%E8%BE%93%E5%85%A5%E3%80%81%E7%A9%BA%E9%97%B4%E5%90%88%E5%B9%B6%E4%B8%8E%E5%AA%92%E4%BD%93%E7%89%B9%E5%BE%81%E6%A7%BD%E4%BD%8D%22%7D" data-asset="assets/81873cd00d0bed35e88b058bf93c48f8.svg"></card></figure>
+<figure id="matrix-mrope-input-positions" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-2%22%2C%22width%22%3A880%2C%22height%22%3A382%2C%22originWidth%22%3A880%2C%22originHeight%22%3A382%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E5%8D%95%E5%9B%BE%E7%89%87%E7%A4%BA%E4%BE%8B%E7%9A%84%E5%AE%8C%E6%95%B4%E4%B8%89%E8%BD%B4%E4%BD%8D%E7%BD%AE%E8%A1%A8%22%7D" data-asset="assets/2d1851578ca451d3eb7128d0e55f3de8.svg"></card></figure>
+<p id="mrope-frequency-explanation"><strong>频率与选轴。</strong>三轴位置分别乘以共享的 32 个频率，生成各轴正余弦系数，再按频率下标交错选取 <code>T/H/W</code>。例如 <code>i=1</code> 读取高度坐标 <code>3</code>，使 <code>(1,33)</code> 共用同一角度；选出的 <code>[B,L,32]</code> 系数复制为 <code>[B,L,64]</code></p>
+<figure id="matrix-mrope-shared-frequencies" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-3%22%2C%22width%22%3A880%2C%22height%22%3A363%2C%22originWidth%22%3A880%2C%22originHeight%22%3A363%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E5%85%B1%E4%BA%AB%E9%A2%91%E7%8E%87%E3%80%81%E4%B8%89%E8%BD%B4%E5%80%99%E9%80%89%E8%A7%92%E5%BA%A6%E4%B8%8E%E6%AD%A3%E4%BD%99%E5%BC%A6%E7%B3%BB%E6%95%B0%22%7D" data-asset="assets/c72607eb026b9819e46ec8222c6e5d10.svg"></card></figure>
+<figure id="matrix-mrope-axis-selection" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-4%22%2C%22width%22%3A880%2C%22height%22%3A392%2C%22originWidth%22%3A880%2C%22originHeight%22%3A392%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E9%80%90%E9%A2%91%E7%8E%87%E4%B8%8B%E6%A0%87%E9%80%89%E8%BD%B4%E3%80%81%E8%A7%92%E5%BA%A6%E4%B8%8E%E9%80%9A%E9%81%93%E5%AF%B9%E6%98%A0%E5%B0%84%22%7D" data-asset="assets/cbca5bdd8b7f58094b4cc2705594c860.svg"></card></figure>
+<p id="mrope-rotation-explanation"><strong>旋转与续接。</strong><code>Q/K</code> 的前 64 维按 <code>(i,i+32)</code> 配对旋转，后 192 维保留，<code>V</code> 不旋转。解码时，以有效序列编号加 <code>rope_deltas</code> 恢复新文本 token 的三轴位置；旋转后的 <code>K</code> 仍以完整 256 维写入缓存</p>
+<figure id="matrix-mrope-axis-rotation" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-5%22%2C%22width%22%3A880%2C%22height%22%3A443%2C%22originWidth%22%3A880%2C%22originHeight%22%3A443%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E5%89%8D%E5%90%8E%E5%8D%8A%E5%8C%BA%E7%9A%84%E4%B8%A4%E8%B7%AF%E4%B9%98%E5%8A%A0%E5%8F%8A%E6%9C%AA%E6%97%8B%E8%BD%AC%E9%80%9A%E9%81%93%22%7D" data-asset="assets/6cbfec187171b3a1f88ffd64b8211168.svg"></card></figure>
+<figure id="matrix-mrope-decode-continuation" class="lake-figure" style="width: 880px;"><card type="inline" name="image" value="data:%7B%22id%22%3A%22multimodal-rope-stage-6%22%2C%22width%22%3A880%2C%22height%22%3A378%2C%22originWidth%22%3A880%2C%22originHeight%22%3A378%2C%22crop%22%3A%5B0%2C0%2C1%2C1%5D%2C%22title%22%3A%22%E6%9C%89%E6%95%88%E5%BA%8F%E5%88%97%E4%BD%8D%E7%BD%AE%E3%80%81%E6%97%8B%E8%BD%AC%E4%BD%8D%E7%BD%AE%E5%B7%AE%E5%80%BC%E4%B8%8E%E5%AE%8C%E6%95%B4%E9%94%AE%E7%BC%93%E5%AD%98%22%7D" data-asset="assets/b5786d5d43e8b069b334ddefdc6d63a7.svg"></card></figure>
 </div>
 
 <h2 id="mm_tokens混合序列与模态类型">🌿 Mixed Tokens and Modality Types</h2>
 <ul>
-<li>
-<p><strong>媒体槽位与类型编号</strong>：<code>mm_tokens</code> 指混合序列中的媒体占位 token。用 <code>Qwen3-Omni</code> 的文本、图片、视频、音频四种输入模态举例，可以按 <code>0/1/2/3</code> 标记每个槽位</p>
-<div class="table-scroll" role="region" aria-label="表格" tabindex="0"><table>
-<thead>
-<tr>
-<th>类型编号</th>
-<th>槽位内容</th>
-<th>填入语言模型的向量</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>0</code></td>
-<td>文本、消息标记、媒体起止标记</td>
-<td>token 的文本嵌入</td>
-</tr>
-<tr>
-<td><code>1</code></td>
-<td>图片占位</td>
-<td>图片编码器输出的特征</td>
-</tr>
-<tr>
-<td><code>2</code></td>
-<td>视频占位</td>
-<td>视频帧的视觉特征</td>
-</tr>
-<tr>
-<td><code>3</code></td>
-<td>音频占位</td>
-<td>音频编码器输出的特征</td>
-</tr>
-</tbody>
-</table></div>
-</li>
+<li><strong>媒体槽位与类型编号</strong>：<code>mm_tokens</code> 指混合序列中的媒体占位 token。用 <code>Qwen3-Omni</code> 的文本、图片、视频、音频四种输入模态举例，可以按 <code>0/1/2/3</code> 标记每个槽位</li>
 <li>
 <p><strong>类型按占位编号生成</strong>：<code>create_mm_token_type_ids()</code> 先把整条序列设为 <code>0</code>，再按图片、视频、音频占位的词表编号赋值</p>
 <card type="inline" name="codeblock" value="data:%7B%22id%22%3A%22import-code-638%22%2C%22code%22%3A%22tokenizer_input%20%3D%20np.array(tokenizer_input)%5Cnmm_token_types%20%3D%20np.zeros_like(tokenizer_input)%5Cnmm_token_types%5Bnp.isin(tokenizer_input%2C%20self.image_token_ids)%5D%20%3D%201%5Cnmm_token_types%5Bnp.isin(tokenizer_input%2C%20self.video_token_ids)%5D%20%3D%202%5Cnmm_token_types%5Bnp.isin(tokenizer_input%2C%20self.audio_token_ids)%5D%20%3D%203%5Cn%22%2C%22language%22%3A%22python%22%2C%22caption%22%3A%22%22%2C%22codeDetails%22%3A%7B%22caption%22%3A%22%E7%94%9F%E6%88%90%E5%A4%9A%E6%A8%A1%E6%80%81%20Token%20%E7%B1%BB%E5%9E%8B%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fhuggingface%2Ftransformers%2Fblob%2Fv5.17.0%2Fsrc%2Ftransformers%2Fprocessing_utils.py%23L925-L955%22%2C%22sourceLabel%22%3A%22Transformers%22%7D%7D"></card>

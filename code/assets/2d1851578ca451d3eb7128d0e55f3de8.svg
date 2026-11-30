@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="382" viewBox="0 0 880 382" role="img" aria-labelledby="title"><title id="title">2  T/H/W positions: one-image example</title><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#66758a" stroke="none"/></marker></defs>
+<rect x="0" y="0" width="880" height="382" fill="white" stroke="none" stroke-width="1"/>
+<text x="24" y="30" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">2  T/H/W positions: one-image example</text>
+<text x="24" y="63" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">get_rope_index()  →  P: [3,B,L]</text>
+<text x="51" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">l</text>
+<text x="126.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">0</text>
+<rect x="88" y="112" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="126.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">t0</text>
+<text x="202.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">1</text>
+<rect x="164" y="112" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="202.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">S</text>
+<text x="278.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">2</text>
+<rect x="240" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="278.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I00</text>
+<text x="354.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">3</text>
+<rect x="316" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="354.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I01</text>
+<text x="430.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">4</text>
+<rect x="392" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="430.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I02</text>
+<text x="506.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">5</text>
+<rect x="468" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="506.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I10</text>
+<text x="582.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">6</text>
+<rect x="544" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="582.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I11</text>
+<text x="658.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">7</text>
+<rect x="620" y="112" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="658.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">I12</text>
+<text x="734.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">8</text>
+<rect x="696" y="112" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="734.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">E</text>
+<text x="810.0" y="99" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">9</text>
+<rect x="772" y="112" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="810.0" y="136" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">t1</text>
+<text x="51" y="170" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="middle">T</text>
+<rect x="88" y="146" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="126.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">0</text>
+<rect x="164" y="146" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="202.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">1</text>
+<rect x="240" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="278.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="316" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="354.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="392" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="430.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="468" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="506.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="544" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="582.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="620" y="146" width="76" height="34" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="658.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="696" y="146" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="734.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">5</text>
+<rect x="772" y="146" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="810.0" y="170" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">6</text>
+<text x="51" y="204" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="middle">H</text>
+<rect x="88" y="180" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="126.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">0</text>
+<rect x="164" y="180" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="202.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">1</text>
+<rect x="240" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="278.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="316" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="354.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="392" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="430.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="468" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="506.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="544" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="582.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="620" y="180" width="76" height="34" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="658.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="696" y="180" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="734.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">5</text>
+<rect x="772" y="180" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="810.0" y="204" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">6</text>
+<text x="51" y="238" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="middle">W</text>
+<rect x="88" y="214" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="126.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">0</text>
+<rect x="164" y="214" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="202.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">1</text>
+<rect x="240" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="278.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="316" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="354.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="392" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="430.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4</text>
+<rect x="468" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="506.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="544" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="582.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="620" y="214" width="76" height="34" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="658.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4</text>
+<rect x="696" y="214" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="734.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">5</text>
+<rect x="772" y="214" width="76" height="34" fill="#f8fafb" stroke="white" stroke-width="1"/>
+<text x="810.0" y="238" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">6</text>
+<rect x="620" y="112" width="76" height="136" fill="none" stroke="#246f9d" stroke-width="2"/>
+<text x="24" y="285" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">I12: X[0,7,:]  ↔  P[:,0,7] = [2,3,4]</text>
+<text x="24" y="320" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">start 2 + max(grid height 2, width 3) = 5  →  E: 5, t1: 6</text>
+<text x="24" y="355" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">Text: T=H=W  ·  image: fixed T and spatial H/W  ·  video: frame grids</text>
+</svg>

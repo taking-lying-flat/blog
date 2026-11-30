@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="392" viewBox="0 0 880 392" role="img" aria-labelledby="title"><title id="title">4  Interleaved T/H/W axis selection</title><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#66758a" stroke="none"/></marker></defs>
+<rect x="0" y="0" width="880" height="392" fill="white" stroke="none" stroke-width="1"/>
+<text x="24" y="30" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">4  Interleaved T/H/W axis selection</text>
+<text x="24" y="63" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="start">recomposition_frequencies()  ·  mrope_section = [11,11,10]</text>
+<text x="142.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">0</text>
+<text x="226.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">1</text>
+<text x="310.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<text x="394.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<text x="478.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4</text>
+<text x="562.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">5</text>
+<text x="646.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">…</text>
+<text x="730.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">30</text>
+<text x="814.0" y="101" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">31</text>
+<text x="24" y="138" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">axis</text>
+<text x="24" y="174" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">position</text>
+<text x="24" y="210" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">angle</text>
+<text x="24" y="246" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="start">pair</text>
+<rect x="100" y="114" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="142.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="middle">T</text>
+<rect x="100" y="150" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="142.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="100" y="186" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="142.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2ω₀</text>
+<rect x="100" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="142.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(0,32)</text>
+<rect x="184" y="114" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="226.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="middle">H</text>
+<rect x="184" y="150" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="226.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="184" y="186" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="226.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3ω₁</text>
+<rect x="184" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="226.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(1,33)</text>
+<rect x="268" y="114" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="310.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="middle">W</text>
+<rect x="268" y="150" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="310.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4</text>
+<rect x="268" y="186" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="310.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4ω₂</text>
+<rect x="268" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="310.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(2,34)</text>
+<rect x="352" y="114" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="394.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="middle">T</text>
+<rect x="352" y="150" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="394.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="352" y="186" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="394.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2ω₃</text>
+<rect x="352" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="394.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(3,35)</text>
+<rect x="436" y="114" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="478.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="middle">H</text>
+<rect x="436" y="150" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="478.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="436" y="186" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="478.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3ω₄</text>
+<rect x="436" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="478.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(4,36)</text>
+<rect x="520" y="114" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="562.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#b27642" text-anchor="middle">W</text>
+<rect x="520" y="150" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="562.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4</text>
+<rect x="520" y="186" width="84" height="36" fill="#fbf1e7" stroke="white" stroke-width="1"/>
+<text x="562.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">4ω₅</text>
+<rect x="520" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="562.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(5,37)</text>
+<rect x="604" y="114" width="84" height="36" fill="#f6f8fa" stroke="white" stroke-width="1"/>
+<text x="646.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">…</text>
+<rect x="604" y="150" width="84" height="36" fill="#f6f8fa" stroke="white" stroke-width="1"/>
+<text x="646.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">…</text>
+<rect x="604" y="186" width="84" height="36" fill="#f6f8fa" stroke="white" stroke-width="1"/>
+<text x="646.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">…</text>
+<rect x="604" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="646.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">…</text>
+<rect x="688" y="114" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="730.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#246f9d" text-anchor="middle">T</text>
+<rect x="688" y="150" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="730.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2</text>
+<rect x="688" y="186" width="84" height="36" fill="#eaf3f9" stroke="white" stroke-width="1"/>
+<text x="730.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">2ω₃₀</text>
+<rect x="688" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="730.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(30,62)</text>
+<rect x="772" y="114" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="814.0" y="139" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" style="font-variant-numeric:tabular-nums" fill="#347d68" text-anchor="middle">H</text>
+<rect x="772" y="150" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="814.0" y="175" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3</text>
+<rect x="772" y="186" width="84" height="36" fill="#edf6f1" stroke="white" stroke-width="1"/>
+<text x="814.0" y="211" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">3ω₃₁</text>
+<rect x="772" y="222" width="84" height="36" fill="white" stroke="white" stroke-width="1"/>
+<text x="814.0" y="247" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">(31,63)</text>
+<rect x="24" y="285" width="218" height="36" fill="#f8fafb" stroke="#e1e8ef" stroke-width="1"/>
+<text x="133" y="310" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">cos/sin [3,B,L,32]</text>
+<path d="M253,303 L302,303" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="278" y="281" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">select</text>
+<rect x="314" y="285" width="226" height="36" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="427" y="310" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">selected [B,L,32]</text>
+<path d="M551,303 L612,303" fill="none" stroke="#66758a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="582" y="281" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#66758a" text-anchor="middle">duplicate</text>
+<rect x="624" y="285" width="232" height="36" fill="#eaf3f9" stroke="#e1e8ef" stroke-width="1"/>
+<text x="740" y="310" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="middle">cat → [B,L,64]</text>
+<text x="24" y="365" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" style="font-variant-numeric:tabular-nums" fill="#263244" text-anchor="start">T: 0,3,…,30 (11 pairs)  ·  H: 1,4,…,31 (11)  ·  W: 2,5,…,29 (10)</text>
+</svg>
