@@ -320,12 +320,20 @@ const posts: ArticleEntry[] = [
     downloads: ["posts/qwen3-5-interleaved-mrope/qwen3-5-interleaved-mrope.md", "rope/rope.md", "posts/rope/rope.md"],
   },
   {
+    file: "../code/lakes/83a16ae43d7bad938d7ee5bb53d18ebc.lake",
+    slug: "attention-kernels-and-sequence-packing",
+    category: "issues",
+    date: "2026-08-30",
+    tags: ["Attention", "MLA", "FlashAttention", "Packing", "Padding-Free"],
+    description: "矩阵计算视角、MHA 与 MLA、Online Softmax、FlashAttention，以及 packing 与 padding-free 的序列边界",
+  },
+  {
     file: "../code/lakes/d6b85853f1f4182215d9dfbfc465ca92.lake",
     slug: "qwen-rope-and-flashattention-2",
     category: "issues",
     date: "2026-08-30",
     tags: ["Padding-Free", "Packing", "ms-swift", "Transformers", "TM-ROPE", "Varlen Attention", "FlashAttention"],
-    description: "从 Online Softmax 的分块归一化、输出修正与 FlashAttention-2 前向算法出发，衔接 varlen、packing、padding-free，以及 TM-ROPE、序列边界与故障分析。",
+    description: "RoPE 缓冲区未初始化与多模态位置表误作变长序列边界：Transformers #45902、#44910 的触发条件、根因与修复",
   },
   {
     file: "../code/lakes/9c51d6bf0981a614644b280f8f568296.lake",
