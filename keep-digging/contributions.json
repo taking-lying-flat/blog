@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
   "projects": [
     {
       "name": "ms-swift",
@@ -53,9 +53,9 @@
     {
       "name": "AIMET",
       "repo": "qualcomm/aimet",
-      "count": 10,
+      "count": 11,
       "icon": "qualcomm.jpg",
-      "updatedAt": "2026-11-17T10:33:34Z"
+      "updatedAt": "2026-12-03T22:31:46Z"
     },
     {
       "name": "Transformers",
