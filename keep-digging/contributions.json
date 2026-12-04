@@ -53,9 +53,9 @@
     {
       "name": "AIMET",
       "repo": "qualcomm/aimet",
-      "count": 11,
+      "count": 12,
       "icon": "qualcomm.jpg",
-      "updatedAt": "2026-12-03T22:31:46Z"
+      "updatedAt": "2026-12-04T10:14:41Z"
     },
     {
       "name": "Transformers",
@@ -140,6 +140,13 @@
       "count": 1,
       "icon": "modelscope.png",
       "updatedAt": "2026-11-22T01:13:46Z"
+    },
+    {
+      "name": "TileLang",
+      "repo": "tile-ai/tilelang",
+      "count": 1,
+      "icon": "tile-ai.png",
+      "updatedAt": "2026-12-04T10:14:41Z"
     }
   ]
 }
