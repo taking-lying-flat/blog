@@ -3,8 +3,10 @@ import path from 'node:path';
 
 import { escape, renderPage } from '../site/src/html.ts';
 import contributions from './contributions.json' with { type: 'json' };
+import repositoryStars from './repository-stars.json' with { type: 'json' };
 
 export async function buildKeepDigging(source: string, output: string) {
+  const starCounts: Record<string, number> = repositoryStars.repositories;
   const models = [
     { name: 'Claude', icon: 'claude-color', x: 75, y: 55 },
     { name: 'ChatGPT', icon: 'openai', x: 215, y: 55 },
@@ -23,10 +25,13 @@ export async function buildKeepDigging(source: string, output: string) {
 
   const contributionList = [...contributions.projects].sort((a, b) => b.count - a.count).map((project) => {
     const repository = `https://github.com/${project.repo}`;
+    const stars = starCounts[project.repo];
+    if (stars === undefined) throw new Error(`Missing GitHub star count for ${project.repo}`);
+    const formattedStars = stars.toLocaleString('en-US');
     return `<li class="contribution-item">
       <a class="contribution-project" href="${repository}" target="_blank" rel="noopener noreferrer">
         <img src="assets/${escape(project.icon)}" width="36" height="36" alt="" loading="lazy" decoding="async">
-        <span><strong>${escape(project.name)}</strong><small>${escape(project.repo.split('/', 1)[0] ?? project.repo)}</small></span>
+        <span><strong>${escape(project.name)}<span class="contribution-stars" aria-label="${formattedStars} GitHub stars">★ ${formattedStars}</span></strong><small>${escape(project.repo.split('/', 1)[0] ?? project.repo)}</small></span>
       </a>
       <span class="contribution-count">
         <strong>${project.count}</strong><span>贡献</span>

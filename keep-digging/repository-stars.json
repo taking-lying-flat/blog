@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-05T05:45:46Z",
+  "repositories": {
+    "modelscope/ms-swift": 16236,
+    "pytorch/torchtitan": 6061,
+    "unslothai/unsloth-zoo": 366,
+    "unslothai/unsloth": 80913,
+    "fla-org/flash-linear-attention": 6116,
+    "FlashML-org/FreeToken": 17903,
+    "linkedin/Liger-Kernel": 6721,
+    "qualcomm/aimet": 2755,
+    "huggingface/transformers": 169631,
+    "modelscope/mcore-bridge": 108,
+    "vllm-project/vllm": 98228,
+    "vllm-project/vllm-omni": 8125,
+    "deepspeedai/DeepSpeed": 43387,
+    "NVIDIA/Model-Optimizer": 5728,
+    "flashinfer-ai/flashinfer": 7063,
+    "modelscope/DiffSynth-Studio": 13467,
+    "open-compass/VLMEvalKit": 4514,
+    "ggml-org/llama.cpp": 137333,
+    "thu-nics/TokenRouter": 82,
+    "modelscope/twinkle": 271,
+    "tile-ai/tilelang": 9088
+  }
+}
