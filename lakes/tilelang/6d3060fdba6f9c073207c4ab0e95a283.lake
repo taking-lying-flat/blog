@@ -18,14 +18,13 @@
 <ul>
 <li><span data-lake-id="u670395ec" id="u670395ec">FlashAttention-3、CUTLASS 和 ThunderKittens 等库主要通过手工设计或模板驱动的实现简化 AI Kernel 开发</span></li>
 <li data-lake-id="u06083d86" id="u06083d86"><span data-lake-id="u13f7be86" id="u13f7be86">Triton 提供基于 Python 的高层领域特定语言（DSL），但开发者对性能关键路径的控制有限。Gluon 构建于 Triton DSL 之上，允许开发者直接控制共享内存和寄存器。Helion 则将更高层的 DSL 程序编译为 Triton 代码</span></li>
-<li>Cypress 引入具有顺序执行语义的任务式编程模型。Tilus 是基于 Python 的 GPU 编程 DSL，以线程块为编程粒度，以张量为核心数据类型。Mojo 将 Python 互操作性与类 CUDA 语法相结合，用于构建具有性能可移植性的高性能科学计算 Kernel</li>
-<li data-lake-id="uc6bb33be" id="uc6bb33be"><span data-lake-id="u47ae2eee" id="u47ae2eee">PyTorch、Graphene、MLIR 以及 Welder 等框架采用以编译器为中心的方法</span></li>
+<li data-lake-id="uc6bb33be" id="uc6bb33be"><span data-lake-id="u47ae2eee" id="u47ae2eee" style="color: #38BDF8">Cypress 引入了具有顺序执行语义的任务式编程模型；Tilus 是一种基于 Python 的 GPU 编程 DSL，以线程块为编程粒度，以张量为核心数据类型；Mojo 将 Python 互操作性与类 CUDA 语法相结合，用于构建具有性能可移植性的高性能科学计算 Kernel；PyTorch、Graphene、MLIR 以及 Welder 等框架则采用以编译器为中心的方法。</span></li>
 <li data-lake-id="u9cb63f1c" id="u9cb63f1c"><span data-lake-id="uaf8d452b" id="uaf8d452b">TileLang 让开发者在 Tile 粒度上控制 Kernel 的执行，由编译器自动推导布局和底层配置。研究人员可以用这套 Tile 抽象为多种 AI 算子编写 Kernel，并采用软件流水线和 warp specialization 等高级优化技术</span></li>
 </ul>
 <p data-lake-id="u829b45e4" id="u829b45e4"><strong><span data-lake-id="u0d486fad" id="u0d486fad">代价建模与性能分析既可以从数据流和资源分配入手，也可以借助程序插桩或机器学习</span></strong></p>
 <ul>
 <li><span data-lake-id="u3fc046e2" id="u3fc046e2">TANGRAM 优化不同调度层级之间的数据流。SET 在 TANGRAM 的性能建模工具中引入资源分配树。KPerfIR 在 Triton 中引入插桩机制，用于性能分析与流水线重排序。Path Forward 和 NEUSIGHT 采用基于机器学习的方法预测性能</span></li>
-<li data-lake-id="ub97acdff" id="ub97acdff"><span data-lake-id="u30561b0a" id="u30561b0a">TileLang 的解析代价模型在 Tile 粒度上同时刻画计算与数据移动，兼顾准确性与易用性，支持感知算子融合的调度</span></li>
+<li data-lake-id="ub97acdff" id="ub97acdff"><span data-lake-id="u30561b0a" id="u30561b0a" style="color: #38BDF8">TileLang 的解析代价模型在 Tile 粒度上同时刻画计算与数据移动，兼顾准确性与易用性，支持感知算子融合的调度</span></li>
 </ul>
 <h2 data-lake-id="eC5TR" id="eC5TR" style="text-align: center"><span data-lake-id="u2f426b10" id="u2f426b10">🐧</span><span data-lake-id="u01456ab0" id="u01456ab0"> 𝐏𝐫𝐨𝐠𝐫𝐚𝐦𝐦𝐢𝐧𝐠 𝐌𝐨𝐝𝐞𝐥</span></h2>
 <p data-lake-id="u29c61b5d" id="u29c61b5d"><strong>Tile Declarations：TileLang 将 Tile（张量的超矩形切片）提升为一等编程抽象。Tile 可以归属于一个 Warp、线程块或开发者定义的其他并行单元，并能在编译期进行形状变换或重新划分</strong></p>
@@ -42,21 +41,9 @@
 <li><code>T.copy</code>、<code>T.gemm</code> 和 <code>T.reduce</code> 等基础算子直接作用于 Tile，无需标量化循环即可表达稠密线性代数运算、逐元素变换及归约操作</li>
 <li>调度原语相互正交，分别控制并行执行 <code>T.Parallel</code>、流水线 <code>T.Pipelined</code> 和内存布局 <code>T.annotate_layout</code>、<code>T.use_swizzle</code></li>
 </ul>
-<p data-lake-id="udb57255f" id="udb57255f"><strong>Tile 粒度在可移植性与性能之间取得平衡</strong></p>
-<ul>
-<li>TileLang 对 GPU 的存储层次、主要计算单元和数据搬运单元建模，将 Tile 尺寸、存储放置、Warp 划分、内存布局及软件流水线作为可调节的优化维度。统一编程模型支持针对 NVIDIA 和 AMD 硬件架构的特化优化</li>
-<li>在 Tile 粒度以下，极细粒度的硬件行为难以通过稳定、可移植的 API 描述，因此仍需权衡</li>
-</ul>
-<p data-lake-id="u1087beee" id="u1087beee"><strong><span style="color: #DF2A3F">在以往的系统中，Tile 本质上是由开发者手动管理的共享内存缓冲区。TileLang 则将 Tile 作为中间表示中的一等构造，赋予它显式的索引、数据移动、数据复用和流水线语义。Tile 的行为因此对编译器可见，为 Tile 粒度的系统化分析与优化提供基础</span></strong></p>
-<p data-lake-id="u6ef18514" id="u6ef18514"><strong>TileLang 由开发者与编译器协同优化 Kernel</strong></p>
-<ul>
-<li>开发者指定关键设计决策，包括 Tile 配置、启动网格（<code>block_H</code>、<code>block_N</code>）、缓冲区放置（<code>T.alloc_shared</code>、<code>T.alloc_fragment</code>）、Swizzle 布局（<code>T.annotate_layout</code>）和 Warp 级协作（<code>T.Parallel</code>）</li>
-<li>编译器推导其余底层细节，包括用于隐藏延迟的流水线、无冲突的内存布局，以及实现硬件峰值性能所需的指令选择</li>
-</ul>
-<p><strong>为平衡灵活性与自动化程度，TileLang 提供两种面向开发者的机制</strong></p>
-<ul list="u6fdb251c"><li fid="u1fb6b135" data-lake-id="ud8828086" id="ud8828086">Tile 推荐提供感知硬件特性的默认配置，作为优化起点</li>
-<li fid="u1fb6b135" data-lake-id="u92607be2" id="u92607be2">Tile 推导通过分析式推导传播开发者提供或系统推荐的提示信息，补全调度方案并保证其一致性。两种机制协同，使 TileLang 能够在有限的人工调优下实现接近最优的性能</li>
-</ul>
+<p data-lake-id="udb57255f" id="udb57255f"><strong>Tile 粒度在可移植性与性能之间取得平衡。</strong>TileLang 对 GPU 的存储层次、主要计算单元和数据搬运单元建模，将 Tile 尺寸、存储放置、Warp 划分、内存布局及软件流水线作为可调节的优化维度。统一编程模型支持针对 NVIDIA 和 AMD 硬件架构的特化优化。在 Tile 粒度以下，极细粒度的硬件行为难以通过稳定、可移植的 API 描述，因此仍需权衡。<strong><span id="u1087beee" style="color: #DF2A3F">在以往的系统中，Tile 本质上是由开发者手动管理的共享内存缓冲区。TileLang 则将 Tile 作为中间表示中的一等构造，赋予它显式的索引、数据移动、数据复用和流水线语义。Tile 的行为因此对编译器可见，为 Tile 粒度的系统化分析与优化提供基础</span></strong></p>
+<p data-lake-id="u6ef18514" id="u6ef18514"><strong>TileLang 由开发者与编译器协同优化 Kernel。</strong>开发者指定关键设计决策，包括 Tile 配置、启动网格（<code>block_H</code>、<code>block_N</code>）、缓冲区放置（<code>T.alloc_shared</code>、<code>T.alloc_fragment</code>）、Swizzle 布局（<code>T.annotate_layout</code>）和 Warp 级协作（<code>T.Parallel</code>）。编译器推导其余底层细节，包括用于隐藏延迟的流水线、无冲突的内存布局，以及实现硬件峰值性能所需的指令选择。</p>
+<p><strong>为平衡灵活性与自动化程度，TileLang 提供两种面向开发者的机制。</strong><span id="ud8828086">Tile 推荐提供感知硬件特性的默认配置，作为优化起点。</span><span id="u92607be2">Tile 推导通过分析式推导传播开发者提供或系统推荐的提示信息，补全调度方案并保证其一致性。两种机制协同，使 TileLang 能够在有限的人工调优下实现接近最优的性能。</span></p>
 <figure class="lake-image-pair" id="ucde4eddf" style="--lake-pair-ratio-total:3.8959553287602473;--lake-pair-max-ratio:2.1546762589928057"><div class="lake-image-panel" style="--lake-panel-ratio:1.7412790697674418"><p><card type="inline" name="image" data-asset="assets/example/8786dc715b59649ef6707cd87453397a.png" value="data:%7B%22id%22%3A%22tilelang-example-top%22%2C%22width%22%3A599%2C%22height%22%3A344%2C%22originWidth%22%3A599%2C%22originHeight%22%3A634%2C%22crop%22%3A%5B0%2C0%2C1%2C0.5425867507886435%5D%2C%22title%22%3A%22FlashMLA%20%E4%B8%AD%E7%9A%84%20Tile%20%E6%8E%A8%E8%8D%90%E4%B8%8E%E6%8E%A8%E5%AF%BC%EF%BC%8C%E4%B8%8A%E5%8D%8A%E9%83%A8%E5%88%86%22%7D"></card></p></div><div class="lake-image-panel" style="--lake-panel-ratio:2.1546762589928057"><p><card type="inline" name="image" data-asset="assets/example/8786dc715b59649ef6707cd87453397a.png" value="data:%7B%22id%22%3A%22tilelang-example-bottom%22%2C%22width%22%3A599%2C%22height%22%3A278%2C%22originWidth%22%3A599%2C%22originHeight%22%3A634%2C%22crop%22%3A%5B0%2C0.5615141955835962%2C1%2C1%5D%2C%22title%22%3A%22FlashMLA%20%E4%B8%AD%E7%9A%84%20Tile%20%E6%8E%A8%E8%8D%90%E4%B8%8E%E6%8E%A8%E5%AF%BC%EF%BC%8C%E4%B8%8B%E5%8D%8A%E9%83%A8%E5%88%86%22%7D"></card></p></div></figure>
 <h2 data-lake-id="Y5MVi" id="Y5MVi" style="text-align: center"><span data-lake-id="u26c15326" id="u26c15326">🐼</span><span data-lake-id="uc0129277" id="uc0129277"> 𝐓𝐰𝐨-𝐒𝐭𝐚𝐠𝐞 𝐅𝐫𝐚𝐦𝐞𝐰𝐨𝐫𝐤</span></h2>
 <p data-lake-id="u7e30ad96" id="u7e30ad96"><strong><span data-lake-id="u766596ea" id="u766596ea">在 TileLang 中，高性能 Kernel 的设计始于 Tile 级程序。该程序表示为融合 Tile 级图（Fused Tile-level Graph，FTG），用于刻画数据流与分块结构，其中每个节点表示一个 Tile 算子，每条边表示一项数据依赖。通过在这一统一图结构上进行操作，TileLang 从六个关键维度暴露并分析面向硬件的优化空间</span></strong></p>
