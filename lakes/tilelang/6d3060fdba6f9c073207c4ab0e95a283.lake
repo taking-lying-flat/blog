@@ -3,11 +3,7 @@
 <p data-lake-id="u981d516f" id="u981d516f"><strong><span data-lake-id="u8385f9e7" id="u8385f9e7">现代神经网络越来越依赖高性能 Kernel，尤其是 Attention 这类受内存带宽限制的算子。多头注意力、多头潜在注意力、分组查询注意力和线性注意力都需要精细控制各级存储的使用、执行调度和数据移动，才能充分发挥硬件的计算潜力</span></strong></p>
 <ul list="u230f3091"><li fid="u12176496" data-lake-id="u5360dd61" id="u5360dd61"><span data-lake-id="u323a3974" id="u323a3974">然而，Triton 等现有系统缺乏支持这一控制粒度的可编程抽象。例如，FlashMLA 依赖精细设计的计算流水线与共享内存复用机制，但 Triton 无法使开发者直接控制 Tile 复用或流水线调度，从而限制性能优化空间</span></li>
 <li fid="u12176496" data-lake-id="u94ec5ae1" id="u94ec5ae1"><strong><span data-lake-id="u20173ec4" id="u20173ec4" style="color: #5C0036">开发者要么手写复杂的 CUDA Kernel 以追求峰值性能，要么采用更易编程的高层抽象，承担抽象与硬件特性不匹配带来的性能损失</span></strong></li>
-<li fid="u12176496" data-lake-id="u188a7cfd" id="u188a7cfd"><span data-lake-id="ud177578e" id="ud177578e">要兼顾可编程性与接近硬件峰值的性能，编程模型和编译器需要分别解决两个问题</span>
-<ul>
-<li>编程模型需要让开发者精确控制数据移动与计算，直接与硬件资源交互</li>
-<li>编译器需要将高层程序高效地降级转换（Lowering）为 GPU 代码，在不增加编程复杂度的前提下将高层抽象映射到硬件资源上</li>
-</ul></li>
+<li fid="u12176496" data-lake-id="u188a7cfd" id="u188a7cfd"><span data-lake-id="ud177578e" id="ud177578e">弥合可编程性与性能之间的差距，需要解决两个关键挑战。首先，编程模型必须使开发者能够精确控制数据移动与计算，实现与硬件资源的直接交互。其次，编译器必须能够高效地将这些高层程序降级转换（Lowering）为 GPU 代码，在不增加编程复杂度的前提下，将高层抽象映射至底层硬件资源。解决上述两个挑战，对于在现代加速器上实现开发效率与接近硬件峰值性能之间的平衡至关重要</span></li>
 </ul>
 <p data-lake-id="ubf351d6e" id="ubf351d6e"><strong><span data-lake-id="ua751f674" id="ua751f674">TileLang 是面向现代神经网络的可控编程系统。开发者可以组合高层 Tile 抽象，表达和优化 Kernel 的底层执行行为</span></strong></p>
 <ul list="u5b3d8a00"><li fid="uaf0b9ed2" data-lake-id="u72c84833" id="u72c84833"><span data-lake-id="u126c1313" id="u126c1313">不同于 Triton 等依赖不透明优化 Pass 的现有编译器，TileLang 赋予开发者对存储、数据移动、布局及并行执行的显式控制能力</span></li>
