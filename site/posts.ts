@@ -2,6 +2,15 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
+    file: "../lakes/tilelang/6d3060fdba6f9c073207c4ab0e95a283.lake",
+    slug: "tilelang",
+    category: "infra",
+    categoryOrder: 11,
+    date: "2026-12-12",
+    description: "TileLang 论文笔记，结合 FlashMLA 介绍 Tile 编程模型、融合 Tile 级图、Roofline 代价模型与布局、流水线及指令推导",
+    tags: ["TileLang", "FlashMLA", "GPU Kernels", "Roofline"],
+  },
+  {
     file: "../lakes/ai-systems/ef03d8aa47e706668f82a101900ca9e2.lake",
     slug: "chatml-rendering",
     category: "ai-systems",
