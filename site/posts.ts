@@ -238,7 +238,7 @@ const posts: ArticleEntry[] = [
     category: "ai-systems",
     date: "2026-09-26",
     tags: ["Qwen3.5", "Gated DeltaNet", "FLA"],
-    description: "标准因果注意力先构造 token 两两之间的相似度，再经过 softmax 归一化。以下采用不含 softmax 的点积形式表示线性注意力，其历史键值对可累积到固定大小的状态矩阵。设 Q/K/V 按 token 排成行，M_{ij}=\\mathbf 1_{j\\le i} 为二值因果掩码，\\mathcal M_{ij} 在可见位置为 0、不可见位置为 -\\in",
+    description: "Qwen3.5 的 Gated DeltaNet 如何传递块间状态、计算块内输出，以及 FLA 如何实现分块训练与逐 token 解码",
   },
   {
     file: "../lakes/token-mixer-i/f41afc6395d9aa6183d7c96661864e64.lake",
