@@ -18,7 +18,7 @@
 <ul>
 <li><span data-lake-id="u670395ec" id="u670395ec">FlashAttention-3、CUTLASS 和 ThunderKittens 等库主要通过手工设计或模板驱动的实现简化 AI Kernel 开发</span></li>
 <li data-lake-id="u06083d86" id="u06083d86"><span data-lake-id="u13f7be86" id="u13f7be86">Triton 提供基于 Python 的高层领域特定语言（DSL），但开发者对性能关键路径的控制有限。Gluon 构建于 Triton DSL 之上，允许开发者直接控制共享内存和寄存器。Helion 则将更高层的 DSL 程序编译为 Triton 代码</span></li>
-<li data-lake-id="uc6bb33be" id="uc6bb33be"><span data-lake-id="u47ae2eee" id="u47ae2eee" style="color: #38BDF8">Cypress 引入了具有顺序执行语义的任务式编程模型；Tilus 是一种基于 Python 的 GPU 编程 DSL，以线程块为编程粒度，以张量为核心数据类型；Mojo 将 Python 互操作性与类 CUDA 语法相结合，用于构建具有性能可移植性的高性能科学计算 Kernel；PyTorch、Graphene、MLIR 以及 Welder 等框架则采用以编译器为中心的方法</span></li>
+<li data-lake-id="uc6bb33be" id="uc6bb33be"><span data-lake-id="u47ae2eee" id="u47ae2eee" style="color: #B45309">Cypress 采用具有顺序执行语义的任务式编程模型；Tilus 是基于 Python 的 GPU DSL，以线程块为编程粒度、张量为核心数据类型；Mojo 结合 Python 互操作性与类 CUDA 语法，构建具有性能可移植性的高性能科学计算 Kernel；PyTorch、Graphene、MLIR 和 Welder 等则采用以编译器为中心的方法</span></li>
 <li data-lake-id="u9cb63f1c" id="u9cb63f1c"><span data-lake-id="uaf8d452b" id="uaf8d452b">TileLang 让开发者在 Tile 粒度上控制 Kernel 的执行，由编译器自动推导布局和底层配置。研究人员可以用这套 Tile 抽象为多种 AI 算子编写 Kernel，并采用软件流水线和 warp specialization 等高级优化技术</span></li>
 </ul>
 <p data-lake-id="u829b45e4" id="u829b45e4"><strong><span data-lake-id="u0d486fad" id="u0d486fad">代价建模与性能分析既可以从数据流和资源分配入手，也可以借助程序插桩或机器学习</span></strong></p>
