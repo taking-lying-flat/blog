@@ -24,9 +24,7 @@
 </ul>
 <p data-lake-id="u829b45e4" id="u829b45e4"><strong><span data-lake-id="u0d486fad" id="u0d486fad">代价建模与性能分析既可以从数据流和资源分配入手，也可以借助程序插桩或机器学习</span></strong></p>
 <ul>
-<li><span data-lake-id="u3fc046e2" id="u3fc046e2">TANGRAM 优化不同调度层级之间的数据流。SET 在 TANGRAM 的性能建模工具中引入资源分配树</span></li>
-<li data-lake-id="ua82395f9" id="ua82395f9"><span data-lake-id="u8469b0be" id="u8469b0be">KPerfIR 在 Triton 中引入插桩机制，用于性能分析与流水线重排序</span></li>
-<li>Path Forward 和 NEUSIGHT 采用基于机器学习的方法预测性能</li>
+<li><span data-lake-id="u3fc046e2" id="u3fc046e2">TANGRAM 优化不同调度层级之间的数据流。SET 在 TANGRAM 的性能建模工具中引入资源分配树。KPerfIR 在 Triton 中引入插桩机制，用于性能分析与流水线重排序。Path Forward 和 NEUSIGHT 采用基于机器学习的方法预测性能</span></li>
 <li data-lake-id="ub97acdff" id="ub97acdff"><span data-lake-id="u30561b0a" id="u30561b0a">TileLang 的解析代价模型在 Tile 粒度上同时刻画计算与数据移动，兼顾准确性与易用性，支持感知算子融合的调度</span></li>
 </ul>
 <h2 data-lake-id="eC5TR" id="eC5TR" style="text-align: center"><span data-lake-id="u2f426b10" id="u2f426b10">🐧</span><span data-lake-id="u01456ab0" id="u01456ab0"> 𝐏𝐫𝐨𝐠𝐫𝐚𝐦𝐦𝐢𝐧𝐠 𝐌𝐨𝐝𝐞𝐥</span></h2>
