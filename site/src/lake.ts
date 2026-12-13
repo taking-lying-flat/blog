@@ -129,7 +129,6 @@ export async function renderLake({ file, body: source }: LakeSource, renderMath:
       case 'image': {
         if (!isImageCard(value)) throw new Error(`Invalid image card: ${file}#${id}`);
         const image = localAsset(attr['data-asset']);
-        assets.add(image);
         fragments.push(renderImage(value, escape(image)));
         break;
       }
