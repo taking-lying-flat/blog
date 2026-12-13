@@ -30,66 +30,21 @@ const plainTitle = (title: string) => title.replace(/[\u{1D400}-\u{1D7FF}\u210E]
 const mathClass = /(?:^|\s)(?:lake-math|equation)(?:\s|$)/;
 const inlineTags = new Set(['span', 'a', 'strong', 'b', 'em', 'i', 'u', 's', 'small', 'mark']);
 
-// English terms remain prose even when an export splits off k/p as a math card.
-function normalizeEnglishTerms(body: LiteElement) {
+function normalizeProse(body: LiteElement) {
   const excluded = new Set(['#comment', 'pre', 'svg', 'math', 'script', 'style']);
-  let previousText: LiteText | null = null;
-  const repair = (node: LiteNode, inHeading: boolean): void => {
-    const kind = adaptor.kind(node);
-    if (node instanceof LiteText) {
-      previousText = kind === '#comment' ? null : node;
-      if (inHeading && previousText) node.value = plainTitle(node.value);
-      return;
-    }
-    if (excluded.has(kind) || kind === 'code') { previousText = null; return; }
-    if (mathClass.test(adaptor.getAttribute(node, 'class') ?? '')) {
-      if (previousText && /(?<![A-Za-z0-9_])(?:top[-‐‑–]|pass@)\s*$/i.test(previousText.value)) {
-        const image = adaptor.getElement('img', node);
-        const tex = (adaptor.getAttribute(node, 'aria-label') ??
-          (image ? adaptor.getAttribute(image, 'alt') : '') ?? '').trim();
-        if (/^[kp]$/i.test(tex)) {
-          previousText.value = previousText.value.trimEnd() + tex + ' ';
-          adaptor.remove(node);
-        }
-      }
-      previousText = null;
-      return;
-    }
-    if (!inlineTags.has(kind)) previousText = null;
-    const heading = inHeading || /^h[1-6]$/.test(kind);
-    for (const child of adaptor.childNodes(node)) repair(child, heading);
-    if (!inlineTags.has(kind)) previousText = null;
-  };
-  repair(body, false);
-  const wrap = (node: LiteNode): void => {
+  const visit = (node: LiteNode, inHeading: boolean): void => {
     const kind = adaptor.kind(node);
     if (node instanceof LiteText) {
       if (kind === '#comment') return;
-      const original = adaptor.value(node);
-      const text = original
-        .replace(/[ \t]*词元[ \t]*/g, ' token ')
-        .replace(/[ \t]+([，。；：！？])/gu, '$1');
-      const terms = /(?<![A-Za-z0-9_])(?:top[-‐‑–](?:[kp]|\d+)|n[-‐‑–]grams?|pass@(?:k|\d+))(?![A-Za-z0-9_])/gi;
-      let end = 0;
-      for (const match of text.matchAll(terms)) {
-        if (match.index > end) adaptor.insert(adaptor.text(text.slice(end, match.index)), node);
-        adaptor.insert(adaptor.node('span', { class: 'english-term' },
-          [adaptor.text(match[0])]), node);
-        end = match.index + match[0].length;
-      }
-      if (end) {
-        if (end < text.length) adaptor.insert(adaptor.text(text.slice(end)), node);
-        adaptor.remove(node);
-      } else if (text !== original) {
-        adaptor.replace(adaptor.text(text), node);
-      }
+      const text = inHeading ? plainTitle(node.value) : node.value;
+      node.value = text.replace(/[ \t]+([，。；：！？])/gu, '$1');
       return;
     }
-    if (excluded.has(kind) || mathClass.test(adaptor.getAttribute(node, 'class') ?? '') ||
-        /(?:^|\s)english-term(?:\s|$)/.test(adaptor.getAttribute(node, 'class') ?? '')) return;
-    for (const child of adaptor.childNodes(node)) wrap(child);
+    if (excluded.has(kind) || kind === 'code' || mathClass.test(adaptor.getAttribute(node, 'class') ?? '')) return;
+    const heading = inHeading || /^h[1-6]$/.test(kind);
+    for (const child of adaptor.childNodes(node)) visit(child, heading);
   };
-  wrap(body);
+  visit(body, false);
 }
 
 function markLakeMathSpacing(body: LiteElement) {
@@ -167,7 +122,7 @@ export async function openArticle(root: string, { dateIndex, ...entry }: Article
 export async function renderArticle({ info, lake }: Awaited<ReturnType<typeof openArticle>>, renderMath: MathRenderer) {
   const { content, assets } = await renderLake(lake, renderMath);
   const prose = parseProse(namespaceMathJaxEquationAnchors(content, info.slug));
-  normalizeEnglishTerms(prose.body);
+  normalizeProse(prose.body);
   markLakeMathSpacing(prose.body);
   const readingMinutes = lake.readingMinutes ?? estimateMinutes(prose.body);
   const index = preparePublication(info, prose.body);

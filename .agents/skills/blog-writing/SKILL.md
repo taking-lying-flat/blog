@@ -22,6 +22,7 @@ description: 撰写或修改 taking-lying-flat/blog 的正文、代码讲解、L
 - 文章标题和章节标题用英文；有明确机构归属的论文标题优先用官方机构 logo，其余标题以动物或植物 emoji 开头；已有标题仅按用户明确要求重命名
 - 正文禁用“了”和“我们”，调整措辞保留原意，不机械删除
 - 保留通行的 GPU 与基础设施英文术语，如 `warp specialization`、`dispatch/combine`、`prefill/decode`、`microbatch`；统一用 `next token`，不写“下一 token”或“下一词元”，代码标识符与原文引语除外
+- 需要保持整体、不在中间换行的短术语（如 top-k、pass@k、n-gram）在 Lake 正文中直接使用 `<span class="english-term">…</span>`，代码标识符和代码内容保持原样
 - 段落、列表项与总起句末尾不加标点，内部标点正常保留；短说明接在提示语冒号后，长说明用总起句加嵌套无序列表，不用段首空格模拟缩进
 - 清理多余空格和无意义零宽字符，保留词组与文字组合所需的间距或连接字符
 
