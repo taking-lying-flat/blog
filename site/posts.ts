@@ -242,14 +242,6 @@ const posts: ArticleEntry[] = [
     description: "GDN 的 chunkwise 计算需要两类输入：描述当前内容的 QKV，以及控制状态更新的衰减门与写入门。Qwen3.5 的实现先在外层完成投影和短卷积，再进入 chunk 内核完成归一化、分块与累计衰减计算",
   },
   {
-    file: "../lakes/ai-systems/9ff7997f9c6f765495b6a55a10d03210.lake",
-    slug: "qwen35-gated-deltanet",
-    category: "ai-systems",
-    date: "2026-09-26",
-    tags: ["Qwen3.5", "Gated DeltaNet", "FLA"],
-    description: "Qwen3.5 的 Gated DeltaNet 如何传递块间状态、计算块内输出，以及 FLA 如何实现分块训练与逐 token 解码",
-  },
-  {
     file: "../lakes/token-mixer-i/f41afc6395d9aa6183d7c96661864e64.lake",
     slug: "token-mixer-i",
     category: "token-mixer",
