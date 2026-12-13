@@ -5,8 +5,8 @@ const categories = [
   { id: 'speculative-decoding', title: 'Speculative Decoding' },
   { id: 'infra', title: 'AI Infra' },
   { id: 'model-efficiency', title: 'Model Efficiency' },
-  { id: 'policy', title: '策略优化' },
-  { id: 'generative', title: '生成模型' },
+  { id: 'policy', title: 'Policy Optimization' },
+  { id: 'generative', title: 'Generative Models' },
   { id: 'issues', title: 'GitHub Issue' },
   { id: 'ai-systems', title: 'AI SYSTEMS' },
 ] as const;
