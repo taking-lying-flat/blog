@@ -57,8 +57,8 @@ const posts: ArticleEntry[] = [
   {
     file: "../lakes/quantization/50a4a8d90d57534918c0fcf3d8d7aafd.lake",
     slug: "infra-quant-iii",
-    category: "infra",
-    categoryOrder: 6,
+    category: "model-efficiency",
+    categoryOrder: 3,
     date: "2026-10-11",
     description: "AWQ 论文笔记：显著权重保护、激活感知缩放与 TinyChat 边缘部署。",
     tags: ["AWQ", "TinyChat"],
@@ -84,8 +84,8 @@ const posts: ArticleEntry[] = [
   {
     file: "../lakes/quantization/3132cc3a47e36b7371a79eba536d7a8b.lake",
     slug: "infra-quant-ii",
-    category: "infra",
-    categoryOrder: 5,
+    category: "model-efficiency",
+    categoryOrder: 2,
     date: "2026-09-23",
     description: "模型量化笔记：QuaRot 的 Hadamard 旋转、SpinQuant 的可学习旋转与 FlatQuant 的可学习仿射变换。",
     tags: ["QuaRot", "SpinQuant", "FlatQuant"],
@@ -306,8 +306,8 @@ const posts: ArticleEntry[] = [
   {
     file: "../lakes/quantization/469bc38c969ea4662e29a27b73aa495d.lake",
     slug: "infra-quant-i",
-    category: "infra",
-    categoryOrder: 4,
+    category: "model-efficiency",
+    categoryOrder: 1,
     date: "2026-09-23",
     description: "模型量化笔记：Optimal Brain Compression、GPTQ 与 GPTAQ 的最优权重更新及非对称校准。",
     tags: ["Optimal Brain Compression", "GPTQ", "GPTAQ"],
