@@ -9,7 +9,7 @@ import { codeStylesheet } from './src/code.ts';
 import { siteUrl } from './src/html.ts';
 import { publishedAsset } from './src/lake.ts';
 import { createMathRenderer } from './src/math.ts';
-import { renderArchives, renderHome, renderPost } from './src/pages.ts';
+import { renderHome, renderPost } from './src/pages.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 
@@ -30,9 +30,7 @@ async function build(output: string) {
   const mathDir = path.join(output, 'assets/math');
   await mkdir(mathDir, { recursive: true });
   const math = createMathRenderer(mathDir);
-  const entries = catalog.toSorted((a, b) => b.date.localeCompare(a.date))
-    .map((entry, dateIndex) => ({ ...entry, dateIndex }));
-  const archives: PostSummary[] = [];
+  const entries = catalog.toSorted((a, b) => b.date.localeCompare(a.date));
   const categories: CategoryGroup<PostSummary>[] = [];
   const pageGroups: Post[][] = [];
   for (const { id, title, posts: group } of orderCategories(entries)) {
@@ -43,7 +41,6 @@ async function build(output: string) {
       const post = await renderArticle(source, math.render);
       rendered[i] = post;
       summaries.push(post.info);
-      archives[source.dateIndex] = post.info;
     }
     pageGroups.push(rendered);
     categories.push({ id, title, posts: summaries });
@@ -56,13 +53,11 @@ async function build(output: string) {
     for (const [i, post] of group.entries()) await writePost(output, post, renderPost(post, group, i, version));
   }
   await writeFile(path.join(output, 'index.html'), renderHome(categories, version));
-  await mkdir(path.join(output, 'archives'), { recursive: true });
-  await writeFile(path.join(output, 'archives/index.html'), renderArchives(archives, version));
   await buildKeepDigging(path.join(root, '../keep-digging'), output, version);
   await writeFile(path.join(output, '.nojekyll'), '');
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'archives/', 'keep-digging/', ...archives.map((post) => post.route)].map((route) => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
-  return archives.length;
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'keep-digging/', ...entries.map((post) => `posts/${post.slug}/`)].map((route) => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
+  return entries.length;
 }
 
 const staging = await mkdtemp(path.join(root, '.cache/pages-'));
@@ -71,7 +66,7 @@ try {
   const destination = path.join(root, 'dist');
   await rm(destination, { recursive: true, force: true });
   await rename(staging, destination);
-  console.log(`Built ${count} Lake articles, home, archives, and Keep Digging.`);
+  console.log(`Built ${count} Lake articles, home, and Keep Digging.`);
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

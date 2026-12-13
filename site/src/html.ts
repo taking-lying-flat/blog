@@ -1,10 +1,10 @@
 import type { AssetVersion } from './assets.ts';
 
 export type ArticleRoute = `posts/${string}/`;
-type IndexRoute = '' | 'archives/' | 'keep-digging/';
+type IndexRoute = '' | 'keep-digging/';
 type PageOptions = { title: string; description: string; body: string; route: IndexRoute | ArticleRoute; version: AssetVersion };
 const pageClasses: Record<IndexRoute, string> & Partial<Record<ArticleRoute, string>> = {
-  '': 'home-page', 'archives/': 'archive-page', 'keep-digging/': 'contributions-page',
+  '': 'home-page', 'keep-digging/': 'contributions-page',
 };
 
 export const siteUrl = 'https://taking-lying-flat.github.io/blog/';
@@ -57,7 +57,6 @@ export function renderPage({ title, description, route, body, version }: PageOpt
       </div>
       <ul class="menu">
         <li><a href="${root}"${current('')}>文章</a></li>
-        <li><a href="${root}archives/"${current('archives/')}>归档</a></li>
         <li><a href="${root}keep-digging/"${current('keep-digging/')}>Keep Digging</a></li>
       </ul>
     </nav>

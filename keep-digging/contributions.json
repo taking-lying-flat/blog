@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "projects": [
     {
       "name": "ms-swift",
@@ -32,9 +32,9 @@
     {
       "name": "Flash Linear Attention",
       "repo": "fla-org/flash-linear-attention",
-      "count": 41,
+      "count": 45,
       "icon": "fla-org.png",
-      "updatedAt": "2026-12-12T01:47:09Z"
+      "updatedAt": "2026-12-13T02:59:55Z"
     },
     {
       "name": "FreeToken",

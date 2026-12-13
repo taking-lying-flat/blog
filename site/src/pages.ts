@@ -4,7 +4,6 @@ import type { CategoryGroup } from './catalog.ts';
 import type { Post, PostInfo, PostSummary } from './article.ts';
 
 const dates = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
-const months = new Intl.DateTimeFormat('zh-CN', { month: 'long', timeZone: 'UTC' });
 const metadata = (post: PostSummary) => `<time datetime="${post.date}">${dates.format(new Date(post.date))}</time><span>约 ${post.readingMinutes} 分钟</span>`;
 
 // Keep ambient movement in the gutters, clear of the reading column.
@@ -46,27 +45,6 @@ export function renderHome(categories: CategoryGroup<PostSummary>[], version: As
     </article>`).join('\n')}</div></section>`;
     }).join('\n')}
   </section>`,
-  });
-}
-
-export function renderArchives(posts: PostSummary[], version: AssetVersion) {
-  const years = Map.groupBy(posts, post => post.date.slice(0, 4));
-  return renderPage({
-    title: '归档 · Blog', description: 'Blog 技术笔记归档。', route: 'archives/', version,
-    body: `<header class="page-header"><h1>归档</h1><p>${posts.length} 篇文章</p></header>
-    ${[...years].map(([year, yearPosts]) => {
-      const byMonth = Map.groupBy(yearPosts, post => post.date.slice(0, 7));
-      return `<section class="archive-year" aria-labelledby="year-${year}">
-        <h2 id="year-${year}">${year} <span>${yearPosts.length}</span></h2>
-        ${[...byMonth].map(([month, monthPosts]) => `<div class="archive-month">
-          <h3>${months.format(new Date(`${month}-01T00:00:00Z`))}</h3>
-          <div class="archive-entries">${monthPosts.map((post) => `<article class="archive-entry">
-            <h4><a href="../${post.route}">${escape(post.title)}</a></h4>
-            <div class="post-meta">${metadata(post)}</div>
-          </article>`).join('\n')}</div>
-        </div>`).join('\n')}
-      </section>`;
-    }).join('\n')}`,
   });
 }
 

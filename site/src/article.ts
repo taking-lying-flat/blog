@@ -110,13 +110,13 @@ function namespaceMathJaxEquationAnchors(content: string, slug: string) {
 export type PostInfo = ArticleEntry & { title: string; route: ArticleRoute };
 export type PostSummary = PostInfo & { readingMinutes: number };
 
-export async function openArticle(root: string, { dateIndex, ...entry }: ArticleEntry & { dateIndex: number }) {
+export async function openArticle(root: string, entry: ArticleEntry) {
   const lake = await readLake(path.join(root, entry.file));
   const info: PostInfo = {
     ...entry, route: `posts/${entry.slug}/`,
     title: plainTitle(lake.title).replace(/\s*-\s*([IVXLCDM]+)$/u, ' $1'),
   };
-  return { info, lake, dateIndex };
+  return { info, lake };
 }
 
 export async function renderArticle({ info, lake }: Awaited<ReturnType<typeof openArticle>>, renderMath: MathRenderer) {
