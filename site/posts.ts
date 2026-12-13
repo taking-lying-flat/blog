@@ -7,7 +7,7 @@ const posts: ArticleEntry[] = [
     category: "ai-systems",
     categoryOrder: 1,
     date: "2026-12-13",
-    description: "NVIDIA GPU Kernel 术语，涵盖线程组织、存储层次与数据布局、矩阵运算、异步搬运与同步、编译调度和性能指标",
+    description: "NVIDIA GPU Kernel 术语，涵盖 B200 的片上资源、共享内存冲突、矩阵指令与异步搬运的同步规则，以及分块与流水线的存储开销",
     tags: ["CUDA", "GPU Kernels", "Hopper", "Blackwell"],
   },
   {
