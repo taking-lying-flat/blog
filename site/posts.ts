@@ -2,6 +2,15 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
+    file: "../lakes/ai-systems/eef01ea9532a19d89b95c358c18cfef9.lake",
+    slug: "gpu-kernel-glossary",
+    category: "ai-systems",
+    categoryOrder: 1,
+    date: "2026-12-13",
+    description: "NVIDIA GPU Kernel 术语，涵盖线程组织、存储层次与数据布局、矩阵运算、异步搬运与同步、编译调度和性能指标",
+    tags: ["CUDA", "GPU Kernels", "Hopper", "Blackwell"],
+  },
+  {
     file: "../lakes/tilelang/6d3060fdba6f9c073207c4ab0e95a283.lake",
     slug: "tilelang",
     category: "infra",
@@ -147,7 +156,7 @@ const posts: ArticleEntry[] = [
     file: "../lakes/ai-systems/5459685a4d0a36310f6b3760407bc4c3.lake",
     slug: "chain-of-thought",
     category: "ai-systems",
-    categoryOrder: 1,
+    categoryOrder: 2,
     date: "2026-10-03",
     description: "思维链与推理方法笔记：ReAct 的推理与行动协同，Tree of Thoughts 的思维分解、候选生成、状态评估与搜索，CoT-Decoding 的候选路径探索和答案置信度筛选，以及 CPO 的思维偏好链构建与训练目标",
     tags: ["ReAct", "Tree of Thoughts", "CoT-Decoding", "CPO"],
@@ -174,7 +183,7 @@ const posts: ArticleEntry[] = [
     file: "../lakes/ai-systems/ff67e54bbd3835c2f55b2407384657da.lake",
     slug: "positional-encoding",
     category: "ai-systems",
-    categoryOrder: 2,
+    categoryOrder: 3,
     date: "2026-10-01",
     description: "位置编码笔记：RoFormer、RoPE、YaRN、DCA 与 Qwen3.5 Interleaved MRoPE，涵盖相对位置关系、上下文扩展、旋转通道配对、三轴位置表与 T/H/W 交错选轴",
     tags: ["RoFormer", "RoPE", "YaRN", "Dual Chunk Attention", "MRoPE"],

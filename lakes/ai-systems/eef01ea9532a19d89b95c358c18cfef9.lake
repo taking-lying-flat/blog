@@ -1,0 +1,76 @@
+<!doctype lake><title>🌿 NVIDIA GPU Kernel Glossary</title><meta name="doc-version" content="1">
+<section class="lake-revised-section">
+<h1 id="execution-model">🦊 GPU Execution Model</h1>
+<p><strong>SM（Streaming Multiprocessor，流式多处理器）</strong>是 NVIDIA GPU 执行线程块的硬件单元，内部包含 <span class="english-term">CUDA Core</span>、<span class="english-term">Tensor Core</span>、寄存器文件、共享内存和 <span class="english-term">Warp 调度器</span>。每个 SM 可驻留多个线程块，调度器从就绪的 Warp 中选择指令发射，借此隐藏等待延迟</p>
+<p><strong>CTA（Cooperative Thread Array，协作线程阵列）</strong>对应 CUDA 编程模型中的 <span class="english-term">Thread Block</span>。一个 CTA 的线程在同一 SM 上执行，共享该线程块分配的共享内存，并可通过块级屏障协调读写。每个 CTA 所需的线程数、寄存器和共享内存共同限制单个 SM 能容纳的线程块数量</p>
+<p><strong>Warp（线程束）</strong>由 32 个线程组成，采用 SIMT（Single Instruction, Multiple Threads）执行模型。活跃线程执行同一指令，分别处理各自的数据。Volta 起支持独立线程调度，Warp 内通过共享内存交换数据时，仍需按参与线程范围使用 <code>__syncwarp()</code> 等同步原语</p>
+<p><strong>Warpgroup（线程束组）</strong>是 Hopper 架构中 WGMMA 指令的协作单位，由同一 CTA 中编号连续的四个 Warp 组成，共 128 个线程，起始 Warp 编号必须是 4 的倍数。一个 CTA 可以包含多个 <span class="english-term">Warpgroup</span>，各组独立管理自身的矩阵指令序列与完成等待</p>
+<p><strong>CUDA Core（CUDA 核心）</strong>是 SM 内执行通用算术指令的计算单元。<span class="english-term">Warp 调度器</span>发射一条逐线程运算指令后，硬件将各活跃线程的操作数送入相应的执行管线。浮点与整数运算能否并行、每个周期可以处理多少个元素，取决于架构、数据类型和指令组合</p>
+<p><strong>Tensor Core（张量核心）</strong>是专门执行矩阵乘累加的硬件单元，按指令规定的矩阵形状处理成块的操作数。输入格式、累加精度和稀疏模式随架构与指令变化。实际吞吐率还取决于输入数据能否及时送达，以及相邻矩阵操作之间是否存在依赖</p>
+<p><strong>SFU（Special Function Unit，特殊函数单元）</strong>为指数、对数、倒数、平方根倒数和部分三角函数提供硬件运算能力。高层数学函数还可能包含范围缩减、底数转换和精度修正，实际执行的指令序列取决于数据类型、数学库实现与编译选项</p>
+<p><strong>MUFU（Multi-Function，多功能浮点指令）</strong>是 NVIDIA 机器指令中用于特殊数学运算的一组助记符，操作后缀指定具体计算。<code>MUFU.EX2</code> 计算以 2 为底的近似指数，<code>MUFU.RCP</code> 计算近似倒数。分析 SFU 的负载时，可以结合反汇编中的指令种类、动态执行次数和对应管线的吞吐率判断</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="memory-hierarchy">🌲 Memory Hierarchy</h1>
+<p><strong>Register（寄存器）</strong>是 SM 内访问延迟很低的片上存储。编译器将线程的局部变量、临时结果和部分矩阵操作数分配到寄存器中。各线程的寄存器彼此独立，但每个 SM 的寄存器总量有限。单线程使用量增加时，SM 可同时驻留的 Warp 数量可能下降</p>
+<p><strong>Shared Memory（共享内存，SMEM）</strong>是由程序显式管理的片上 SRAM，通常按 CTA 分配，供块内线程交换数据和复用计算中间量。Hopper 引入线程块集群后，同一集群内的 CTA 还可以通过分布式共享内存访问彼此的分区，跨块访问必须在目标 CTA 退出前完成</p>
+<p><strong>L1 Cache（一级缓存）</strong>位于 SM 内部，由硬件管理，保存部分全局内存和线程局部内存访问涉及的数据。现代 NVIDIA GPU 的 <span class="english-term">L1 Cache</span> 与共享内存共用片上存储资源，增大共享内存的容量配置可能减少可用于 L1 缓存的空间</p>
+<p><strong>L2 Cache（二级缓存）</strong>由多个 SM 共享，承接来自不同 SM 的访存请求。数据仍驻留在 L2 时，后续读取可以直接从缓存获得，减少对显存的重复访问。跨 SM 的数据复用效果取决于工作集大小、访问先后顺序和缓存替换行为</p>
+<p><strong>HBM（High Bandwidth Memory，高带宽内存）</strong>通过多层 DRAM 堆叠和宽接口提供高带宽，是数据中心 GPU 存放模型参数、激活值和 <span class="english-term">KV Cache</span> 的主要显存。HBM 的峰值带宽描述大量并发请求下的数据传输能力，单次访问的延迟仍需依靠缓存复用和并发执行来隐藏</p>
+<p><strong>Local Memory（线程局部内存）</strong>是 CUDA 中每个线程私有的地址空间，通常由设备内存提供存储，并可经过片上缓存。较大的局部对象、动态索引的数组和部分寄存器溢出数据可能放在这里。变量在源代码中的局部作用域无法直接确定其物理存放位置</p>
+<p><strong>Register Spilling（寄存器溢出）</strong>指编译器将部分暂时无法保留在寄存器中的值写入其他存储位置，使用时再读回。传统路径主要使用 <span class="english-term">Local Memory</span>。CUDA 13.0 引入可显式启用的共享内存溢出优化，优先利用共享内存，剩余空间不足时再回退到 <span class="english-term">Local Memory</span></p>
+<p><strong>TMEM（Tensor Memory，张量内存）</strong>是 <span class="english-term">Blackwell SM100</span> 等支持 <code>tcgen05</code> 的架构提供的专用片上存储。常规 <code>tcgen05.mma</code> 将累加器保存在 TMEM 中，矩阵 A 可来自 TMEM 或共享内存，矩阵 B 来自共享内存。TMEM 以列为单位分配，数据访问与释放须遵循专门的同步规则</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="memory-access">🪴 Memory Access and Data Layout</h1>
+<p><strong>Bank（存储体）</strong>是共享内存中可独立服务访问请求的硬件单元。现代 NVIDIA GPU 的共享内存通常划分为 32 个 Bank，连续的 32 位数据字依次映射到不同 Bank。设<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-1%22%2C%22code%22%3A%22x%22%7D"></card>为以字节计的共享内存地址，常规映射下的 Bank 编号为<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-2%22%2C%22code%22%3A%22%5C%5Clfloor%20x%2F4%5C%5Crfloor%5C%5Cbmod%2032%22%7D"></card></p>
+<p><strong>Bank Conflict（存储体冲突）</strong>发生在同一批需要并行服务的共享内存请求访问同一 Bank 中的不同数据字时。硬件将请求拆成多批无冲突访问，有效带宽随之下降。判断冲突需要结合访存指令的宽度和实际事务划分，仅比较整个 Warp 的 Bank 编号容易高估冲突程度</p>
+<p><strong>Broadcast（广播）</strong>指多个线程读取共享内存中同一个 32 位数据字时，硬件通过一次取数向多个线程分发所需数据。读取同一数据字内的不同子字段也可共享这次访问。多个线程向同一地址执行非原子写入时，硬件不保证最终保留哪个线程的值</p>
+<p><strong>Padding（填充）</strong>通过在张量的物理存储中留出额外空间来改变相邻行或相邻分块之间的地址步长，使同时访问的数据分散到不同 Bank。填充会增加共享内存占用，还可能改变后续各行的起始地址对齐，影响向量化访存</p>
+<p><strong>Swizzle（交错布局重映射）</strong>通过异或等可逆索引变换重新排列数据的物理位置，改变一组并行访问对应的 Bank 分布。合适的映射可在保持连续向量内部顺序的同时减少冲突，通常无需额外填充。写入端与读取端必须采用一致的映射规则</p>
+<p><strong>Memory Coalescing（合并访存）</strong>指硬件根据同一条访存指令中活跃线程请求的全局内存地址，合并对相同内存区段的访问。请求覆盖的区段越少，传输中未被使用的字节通常越少。评价合并效果时需要同时考虑地址分布、对齐方式和每个线程的访问宽度</p>
+<p><strong>Vectorized Memory Access（向量化访存）</strong>指单个线程通过一条访存指令读写多个连续元素，以减少指令数量和地址计算开销。生成宽访存指令通常要求起始地址满足自然对齐，数据在内存中连续。跨线程的访存合并效果仍由整个 Warp 的地址分布决定</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="matrix-arithmetic">🦉 Matrix Arithmetic</h1>
+<p><strong>FMA（Fused Multiply-Add，融合乘加）</strong>在乘法与加法之间保留完整的中间精度，最终只按目标精度舍入一次，即<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-3%22%2C%22code%22%3A%22d%3D%5C%5Coperatorname%7Bround%7D(ab%2Bc)%22%7D"></card>。分开执行乘法与加法时，结果为<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-4%22%2C%22code%22%3A%22%5C%5Coperatorname%7Bround%7D(%5C%5Coperatorname%7Bround%7D(ab)%2Bc)%22%7D"></card>，两条路径的结果可能不同。编译器可以按编译选项将普通乘加表达式融合为一条指令</p>
+<p><strong>MMA（Matrix Multiply-Accumulate，矩阵乘累加）</strong>以矩阵块为单位执行<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-5%22%2C%22code%22%3A%22D%3DAB%2BC%22%7D"></card>。具体指令规定矩阵形状、输入类型、累加精度和线程协作方式。部分浮点 MMA 指令未规定完整的累加顺序和舍入细节，标量 FMA 的单次舍入保证无法直接推广到整个矩阵乘法</p>
+<p><strong>Accumulator（累加器）</strong>用于保存沿归约维度逐步累积的部分和。矩阵乘法可以采用低精度输入，在更高精度的累加器中更新结果，写回时再转换为目标输出类型。累加器的物理位置由指令体系决定，WGMMA 使用寄存器，<code>tcgen05.mma</code> 使用 TMEM</p>
+<p><strong>WMMA（Warp Matrix Multiply-Accumulate，Warp 级矩阵乘累加）</strong>通常指 <span class="english-term">CUDA C++</span> 的 <code>nvcuda::wmma</code> 接口。一个 Warp 的线程协作加载矩阵分块、执行乘累加并存储结果。接口通过 <code>fragment</code> 表示分布在各线程中的矩阵片段，逻辑元素与线程寄存器之间的映射由实现决定</p>
+<p><strong>Asynchronous MMA（异步矩阵乘累加）</strong>允许发起线程在矩阵运算完成前继续执行无依赖的指令，使矩阵计算与数据搬运或其他运算重叠。程序需要跟踪尚未完成的操作，在读取累加结果或覆盖仍被使用的输入缓冲区之前，按指令要求等待相应操作完成</p>
+<p><strong>WGMMA（Warpgroup Matrix Multiply-Accumulate，线程束组级矩阵乘累加）</strong>是 Hopper 引入的异步矩阵指令体系，由一个 <span class="english-term">Warpgroup</span> 协作发起。矩阵 A 可来自寄存器或共享内存，矩阵 B 来自共享内存，累加结果保存在寄存器中。程序通过栅栏、提交和等待指令管理寄存器访问顺序与异步操作的完成状态</p>
+<p><strong><code>tcgen05</code>（第五代 Tensor Core 指令体系）</strong>由 <span class="english-term">Blackwell SM100</span> 引入，包含矩阵乘累加、TMEM 管理、数据搬运和同步指令。单个线程即可发起 <code>tcgen05.mma</code>，<span class="english-term">Tensor Core</span> 异步执行矩阵运算。操作数准备、TMEM 分配和结果读取仍需要相关线程按规定协作</p>
+<p><strong>2-CTA MMA（双 CTA 协同矩阵乘累加）</strong>是 <code>tcgen05</code> 支持的跨 CTA 协作模式，CUTLASS 也称其为 <span class="english-term">2-SM</span> 模式。同一集群中符合配对规则的两个 CTA 共同提供操作数和累加器存储，由其中一个线程发起矩阵运算。更大的协作范围有利于扩大计算分块，能否减少共享内存流量或原子更新取决于数据划分和归约方式</p>
+<p><strong>Atomic Add（原子加法）</strong>在指定的原子作用域内，将读取、加法和写回作为一次不可分割的更新，避免并发累加时丢失写入。浮点加法不满足严格结合律，多个线程对同一地址执行原子加法时，更新的先后次序可能变化，最终结果也可能出现逐位差异</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="asynchronous-transfers">🐬 Data Movement and Synchronization</h1>
+<p><strong><code>cp.async</code>（异步拷贝指令）</strong>通常指 Ampere 起支持的非批量 PTX 拷贝指令。每个线程可发起 4、8 或 16 字节的全局内存到共享内存传输，省去显式的寄存器中转。发起线程需要跟踪拷贝完成状态，其他线程使用这批数据前还需建立相应的线程间同步</p>
+<p><strong>TMA（Tensor Memory Accelerator，张量内存加速器）</strong>是 Hopper 引入的异步批量数据搬运硬件，支持全局内存与共享内存之间的一维至五维张量传输，也支持同一集群内特定的共享内存间传输。单个线程即可发起大块搬运，由硬件负责地址生成和数据传输。读取结果或复用源缓冲区前，需要确认对应的异步操作已完成</p>
+<p><strong>Tensor Map（张量映射描述符，TMA Descriptor）</strong>记录张量的基地址、数据类型、各维大小与步长、搬运块形状和共享内存 Swizzle 等信息。多维 TMA 搬运根据描述符和逻辑坐标生成访存地址。连续的一维批量拷贝可以直接指定指针和字节数，无需构造描述符</p>
+<p><strong>TMA Multicast（TMA 多播）</strong>将全局内存中的同一块数据传输到同一线程块集群内多个 CTA 的共享内存，目标集合由集群内的 CTA 掩码指定。各接收方持有独立的数据副本，消费数据前需要确认本地传输已经完成</p>
+<p><strong>TMA Reduce（TMA 归约写回）</strong>在从共享内存向全局内存传输数据的同时，将源元素与目标位置的原值逐元素归约。指令对归约操作、数据类型和传输方向有具体限制。硬件可以代替线程执行部分读改写工作，多个写入方对相同目标位置的竞争仍可能限制吞吐率</p>
+<p><strong><code>mbarrier</code>（内存屏障对象）</strong>是存放在共享内存中的分阶段同步对象，可以同时跟踪线程到达计数和异步事务完成情况。用于 TMA 加载时，程序登记预期传输字节数，硬件在传输完成时更新计数。当前阶段的到达与事务条件均满足后，等待方才能通过屏障</p>
+<p><strong>Proxy Fence（代理间内存栅栏）</strong>用于在不同访存代理之间建立内存顺序。普通线程写入共享内存后，若由 TMA 异步读取，程序需要让这些写入对异步代理可见，并协调写入线程与发起线程。栅栏负责访问顺序，传输完成状态仍由对应的屏障或异步操作组跟踪</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="scheduling-and-compilation">🍃 Scheduling and Compilation</h1>
+<p><strong>Tiling（分块）</strong>将大规模张量计算划分为较小的 Tile，使每个阶段的工作集适配寄存器、共享内存或 TMEM 的容量。Tile 的形状同时影响矩阵指令的选取、数据复用范围、边界处理开销，以及可分配给不同 SM 的独立任务数量</p>
+<p><strong>Tile Reuse（分块数据复用）</strong>指将已经加载到片上存储的分块保留到多次计算结束，使多个输出元素或输出块共享同一批输入。扩大复用范围可以减少上一级存储的数据读取量，但也会延长数据的存活时间，增加寄存器或共享内存的占用</p>
+<p><strong>Software Pipelining（软件流水线）</strong>通过重新安排循环中不同迭代的加载、计算和写回顺序，让相互独立的阶段在时间上重叠。增加流水级数可以提前发起更多数据请求，也需要保留更多尚未消费的分块。合理的级数取决于搬运延迟、计算时间和片上存储容量</p>
+<p><strong>Warp Specialization（Warp 特化）</strong>将同一 CTA 中的 Warp 分配给不同任务。生产者 Warp 负责发起数据搬运，消费者 Warp 负责计算并释放用完的缓冲区。各组通过同步对象交接数据，使搬运和计算可以独立推进，减少不同任务在同一条指令流中的相互等待</p>
+<p><strong>Double Buffering（双缓冲）</strong>使用两组缓冲区交替存放相邻迭代的数据。计算单元读取当前分块时，搬运单元可以向另一组缓冲区写入下一分块。消费者必须等到数据就绪后才能读取，生产者必须等到最后一次读取完成后才能覆盖同一缓冲区</p>
+<p><strong>Memory Placement（内存放置）</strong>根据张量的生命周期、访问范围、复用频率和硬件指令约束，选择全局内存、共享内存、寄存器或 TMEM 作为存储位置。编译器还需要安排不同存储层级之间的显式搬运，并为生命周期互不重叠的临时张量复用空间</p>
+<p><strong>Layout（数据布局）</strong>描述张量逻辑坐标与数据存放位置之间的映射。内存布局决定元素的物理地址，线程布局决定哪个线程持有哪些元素及其在线程内的位置。布局同时影响全局内存访问的合并程度、共享内存冲突和矩阵指令的操作数组织方式</p>
+<p><strong>Layout Inference（布局推断）</strong>指编译器根据算子语义、数据依赖、硬件指令约束和已有的局部布局信息，推导其余张量的布局。TileLang 沿 Tile 级数据流图传播约束，使同一张量在生产者与消费者之间满足相容的访问要求，减少不必要的布局转换</p>
+</section>
+<section class="lake-revised-section">
+<h1 id="performance-modeling">🦋 Performance Modeling</h1>
+<p><strong>FLOP、FLOPs 与 FLOP/s（浮点运算量与吞吐率）</strong>分别表示一次浮点运算、浮点运算总量和每秒完成的浮点运算量，1 <span class="english-term">TFLOP/s</span> 等于每秒<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-6%22%2C%22code%22%3A%2210%5E%7B12%7D%22%7D"></card>次浮点运算。常用统计口径将一次标量 FMA 计为两次运算，稠密矩阵乘法的运算量通常按<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-7%22%2C%22code%22%3A%222MNK%22%7D"></card>计算，其中<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-8%22%2C%22code%22%3A%22M%22%7D"></card>与<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-9%22%2C%22code%22%3A%22N%22%7D"></card>为输出矩阵的行列数，<card type="inline" name="math" value="data:%7B%22id%22%3A%22gpu-math-10%22%2C%22code%22%3A%22K%22%7D"></card>为归约维度。比较吞吐率时需统一精度、稀疏性和计数口径</p>
+<p><strong>Arithmetic Intensity（算术强度）</strong>是浮点运算量与指定存储层级实际传输字节数之比，常用单位为 <span class="english-term">FLOP/Byte</span>。同一计算在 HBM、L2 和共享内存之间的数据流量可能不同，各层对应的算术强度也随之变化。使用 <span class="english-term">Roofline</span> 模型时，需要将算术强度与同一层级的带宽配对</p>
+<p><strong>Memory-bound（访存受限）</strong>指内核性能主要受存储系统限制。带宽受限（<span class="english-term">Bandwidth-bound</span>）时，某一级存储的数据传输速率接近其可持续上限。访存延迟受限（<span class="english-term">Memory-latency-bound</span>）时，并发请求或独立计算不足以覆盖数据等待时间，带宽尚有余量时计算单元也可能空闲</p>
+<p><strong>Compute-bound（计算受限）</strong>指内核的主要性能瓶颈来自计算单元的处理能力。分析时需要区分矩阵运算、普通算术与特殊函数所依赖的执行管线，结合实际指令组合和各管线的吞吐上限，判断应减少哪些冗余运算或调整哪些指令的调度顺序</p>
+<p><strong>Occupancy（驻留占用率）</strong>指一个 SM 上已驻留且尚未结束的 Warp 数量与硬件支持的最大驻留 Warp 数量之比。理论上限受寄存器、共享内存、线程数和线程块数量限制。驻留的 Warp 可能仍在等待数据或同步。提高占用率的收益取决于新增 Warp 能否提供独立指令</p>
+<p><strong>Utilization（利用率）</strong>描述某一硬件资源在给定时间范围内的使用程度。计算管线的实际吞吐率与峰值之比、SM 活跃周期占比、显存带宽使用率各有不同的分子和分母。比较利用率时，需要明确资源对象、统计时间范围和所采用的峰值基准</p>
+<p><strong>Asymmetric Hardware Scaling（非对称硬件扩展）</strong>指不同硬件资源在架构迭代中的性能增长幅度不一致。从 Hopper 到 Blackwell，<span class="english-term">Tensor Core</span> 的计算吞吐率增长快于共享内存带宽和指数运算吞吐率。矩阵计算耗时缩短后，数据搬运与特殊函数计算在总耗时中的占比可能上升，内核的主要瓶颈也随之改变</p>
+</section>
