@@ -1,5 +1,21 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+
+export type AssetVersion = (file: string) => string;
+
+export function createAssetVersioner(output: string): AssetVersion {
+  const hashes = new Map<string, string>();
+  return file => {
+    let hash = hashes.get(file);
+    if (!hash) {
+      hash = createHash('sha256').update(readFileSync(path.join(output, file))).digest('hex').slice(0, 16);
+      hashes.set(file, hash);
+    }
+    return hash;
+  };
+}
 
 export async function copySiteAssets(root: string, output: string) {
   const target = path.join(output, 'assets');

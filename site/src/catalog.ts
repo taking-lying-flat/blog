@@ -23,6 +23,27 @@ export type ArticleEntry = {
 
 export interface CategoryGroup<T> { id: Category; title: string; posts: T[] }
 
+export function validateCategoryStyles(css: string) {
+  const rules = new Map<string, string>();
+  for (const [, selectors, declarations] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (selectors === undefined || declarations === undefined) continue;
+    for (const selector of selectors.split(',')) rules.set(selector.trim().replace(/\s+/g, ' '), declarations);
+  }
+  for (const { id } of categories) {
+    for (const selector of [
+      `.home-page [data-category="${id}"]`,
+      `[data-color-mode="dark"] .home-page [data-category="${id}"]`,
+    ]) {
+      const declarations = rules.get(selector);
+      for (const name of ['ink', 'border', 'bg']) {
+        if (!declarations || !new RegExp(`(?:^|;)\\s*--category-${name}\\s*:\\s*[^;\\s]`).test(declarations)) {
+          throw new Error(`Missing category color --category-${name}: ${selector}`);
+        }
+      }
+    }
+  }
+}
+
 export function orderCategories<T extends ArticleEntry>(posts: T[]) {
   const groups = new Map<Category, CategoryGroup<T>>(
     categories.map(category => [category.id, { ...category, posts: [] }]),

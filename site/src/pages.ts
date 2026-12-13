@@ -1,4 +1,5 @@
-import { escape, version, renderPage } from './html.ts';
+import { escape, renderPage } from './html.ts';
+import type { AssetVersion } from './assets.ts';
 import type { CategoryGroup } from './catalog.ts';
 import type { Post, PostInfo, PostSummary } from './article.ts';
 
@@ -16,12 +17,12 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
   return `<span class="home-sky-gutter home-sky-${side}">${particles}${kind === 'night' ? '<b class="home-meteor"></b>' : ''}</span>`;
 }).join('');
 
-export function renderHome(categories: CategoryGroup<PostSummary>[]) {
+export function renderHome(categories: CategoryGroup<PostSummary>[], version: AssetVersion) {
   return renderPage({
-    title: 'Blog · 技术笔记', description: '关于模型、论文与源码的技术笔记。', route: '',
+    title: 'Blog · 技术笔记', description: '关于模型、论文与源码的技术笔记。', route: '', version,
     body: `<div class="home-garden" aria-hidden="true">
-    <img class="home-background-day" src="assets/garden-background.png?v=${version}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
-    <img class="home-background-night" src="assets/starry-background.png?v=${version}" width="1536" height="1024" alt="" decoding="async" draggable="false">
+    <img class="home-background-day" src="assets/garden-background.png?v=${version('assets/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <img class="home-background-night" src="assets/starry-background.png?v=${version('assets/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">
     <div class="home-atmosphere home-atmosphere-day">${ambientGutters('day')}</div>
     <div class="home-atmosphere home-atmosphere-night">${ambientGutters('night')}</div>
   </div>
@@ -48,10 +49,10 @@ export function renderHome(categories: CategoryGroup<PostSummary>[]) {
   });
 }
 
-export function renderArchives(posts: PostSummary[]) {
+export function renderArchives(posts: PostSummary[], version: AssetVersion) {
   const years = Map.groupBy(posts, post => post.date.slice(0, 4));
   return renderPage({
-    title: '归档 · Blog', description: 'Blog 技术笔记归档。', route: 'archives/',
+    title: '归档 · Blog', description: 'Blog 技术笔记归档。', route: 'archives/', version,
     body: `<header class="page-header"><h1>归档</h1><p>${posts.length} 篇文章</p></header>
     ${[...years].map(([year, yearPosts]) => {
       const byMonth = Map.groupBy(yearPosts, post => post.date.slice(0, 7));
@@ -69,11 +70,11 @@ export function renderArchives(posts: PostSummary[]) {
   });
 }
 
-export function renderPost({ info: post, content, toc }: Post, group: readonly { info: PostInfo }[], index: number) {
+export function renderPost({ info: post, content, toc }: Post, group: readonly { info: PostInfo }[], index: number, version: AssetVersion) {
   const previous = group.at(index - 1)!.info;
   const next = group[(index + 1) % group.length]!.info;
   return renderPage({
-    title: `${post.title} · Blog`, description: post.description, route: post.route,
+    title: `${post.title} · Blog`, description: post.description, route: post.route, version,
     body: `<article class="post-single" data-post="${escape(post.slug)}">
       <header class="post-header">
         <h1>${escape(post.title)}</h1>

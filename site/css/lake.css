@@ -172,7 +172,7 @@
   margin: 18px 0;
 }
 /* Image-only paragraphs need no text baseline beneath the figure. */
-.lake-document :where(p:has(> .lake-image):not(:has(.lake-image-source))) {
+.lake-document :where(p:has(> .lake-image)) {
   line-height: 0;
 }
 .lake-document .lake-image-cropped { position: relative; overflow: hidden; }
@@ -184,8 +184,6 @@
 .lake-document .lake-figure > .lake-image { display: block; margin: 0 auto; }
 
 .lake-document .lake-figure figcaption { margin-top: 8px; color: #656d76; font-size: 13px; text-align: center; }
-
-.lake-document .lake-image-source { display: block; margin: -8px 0 12px; font-size: 13px; line-height: var(--article-line-height); white-space: normal; }
 
 .lake-document .lake-revised-section { white-space: normal; }
 .lake-document .lake-revised-section .equation { margin: 12px 0; padding: 2px 0 4px; }

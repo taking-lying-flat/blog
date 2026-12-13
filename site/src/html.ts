@@ -1,24 +1,26 @@
+import type { AssetVersion } from './assets.ts';
+
 export type ArticleRoute = `posts/${string}/`;
 type IndexRoute = '' | 'archives/' | 'keep-digging/';
-type PageOptions = { title: string; description: string; body: string; route: IndexRoute | ArticleRoute };
+type PageOptions = { title: string; description: string; body: string; route: IndexRoute | ArticleRoute; version: AssetVersion };
 const pageClasses: Record<IndexRoute, string> & Partial<Record<ArticleRoute, string>> = {
   '': 'home-page', 'archives/': 'archive-page', 'keep-digging/': 'contributions-page',
 };
 
 export const siteUrl = 'https://taking-lying-flat.github.io/blog/';
-export const version = Date.now().toString(36);
 const htmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const escape = (value: string) => value.replace(/[&<>"]/g, character => htmlEntities[character] ?? character);
 
-export function renderPage({ title, description, route, body }: PageOptions) {
+export function renderPage({ title, description, route, body, version }: PageOptions) {
   const pageClass = pageClasses[route] ?? 'post-page';
   const article = pageClass === 'post-page';
   const root = '../'.repeat(route.split('/').filter(Boolean).length) || './';
   const current = (section: IndexRoute) => section === route ? ' aria-current="page"' : '';
   const styles = (article ? ['math.css', 'code-theme.css', 'reader.css', 'lake.css', 'toc.css'] : ['reader.css'])
-    .map(file => root + 'assets/' + file);
-  if (route === 'keep-digging/') styles.push('style.css');
-  const links = styles.map(file => `<link rel="stylesheet" href="${file}?v=${version}">`).join('\n  ');
+    .map(file => 'assets/' + file);
+  if (route === 'keep-digging/') styles.push('keep-digging/style.css');
+  const asset = (file: string) => `${root}${file}?v=${version(file)}`;
+  const links = styles.map(file => `<link rel="stylesheet" href="${asset(file)}">`).join('\n  ');
   return `<!doctype html>
 <html lang="zh-CN" data-color-mode="auto" data-light-theme="light_tritanopia" data-dark-theme="dark_tritanopia">
 <head>
@@ -33,14 +35,14 @@ export function renderPage({ title, description, route, body }: PageOptions) {
   <meta name="twitter:card" content="summary">
   <title>${escape(title)}</title>
   <link rel="canonical" href="${siteUrl}${route}">
-  <link rel="icon" href="${root}assets/github-avatar.jpg?v=${version}" type="image/jpeg" sizes="160x160">
-  <link rel="stylesheet" href="${root}assets/fonts/index.css">
-  <link rel="stylesheet" href="${root}assets/fonts/noto-sans-sc.css">
-  <link rel="stylesheet" href="${root}assets/fonts/noto-serif-sc.css">
-  <link rel="stylesheet" href="${root}assets/github-light-tritanopia.css?v=${version}">
-  <link rel="stylesheet" href="${root}assets/github-dark-tritanopia.css?v=${version}">
+  <link rel="icon" href="${asset('assets/github-avatar.jpg')}" type="image/jpeg" sizes="160x160">
+  <link rel="stylesheet" href="${asset('assets/fonts/index.css')}">
+  <link rel="stylesheet" href="${asset('assets/fonts/noto-sans-sc.css')}">
+  <link rel="stylesheet" href="${asset('assets/fonts/noto-serif-sc.css')}">
+  <link rel="stylesheet" href="${asset('assets/github-light-tritanopia.css')}">
+  <link rel="stylesheet" href="${asset('assets/github-dark-tritanopia.css')}">
   ${links}
-  <script type="module" blocking="render" src="${root}assets/reader.js?v=${version}"></script>
+  <script type="module" blocking="render" src="${asset('assets/reader.js')}"></script>
 </head>
 <body id="top" class="${pageClass}-shell">
   <a class="skip-link" href="#main">跳转到正文</a>
@@ -62,7 +64,7 @@ export function renderPage({ title, description, route, body }: PageOptions) {
   </header>
   <main class="main ${pageClass}" id="main">${body}</main>
   <footer class="site-footer">
-    ${article ? '' : `<img class="footer-art" src="${root}assets/anime-readers.png?v=${version}" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" decoding="async">`}
+    ${article ? '' : `<img class="footer-art" src="${asset('assets/anime-readers.png')}" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" decoding="async">`}
     <span>© 2026 <a href="${root}">Blog</a></span>
     <span>托管于 <a href="https://github.com/taking-lying-flat/blog">GitHub Pages</a></span>
   </footer>
