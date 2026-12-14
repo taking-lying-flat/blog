@@ -6,7 +6,7 @@ const posts: ArticleEntry[] = [
     slug: "kernel-and-compiler",
     category: "issues",
     date: "2026-12-14",
-    tags: ["Mooncake", "MUSA", "MoE", "Expert Parallelism"],
+    tags: ["Expert Parallelism"],
     description: "Mooncake #6128 中 MUSA dispatch 在 top-17 下漏发第 17 个路由项的原因、完成计数与启动组数修复",
   },
   {
