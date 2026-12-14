@@ -1,7 +1,7 @@
 <!doctype lake><title>Kernel and Compiler</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <h1 id="mooncake-6128">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6128">Mooncake #6128</a> — MUSA Dispatch Hang at Top-17</h1>
-<p><strong>Mooncake EP 的 MUSA Dispatch 在 <span class="english-term">top-17</span> 下可能因发送容量不足而挂起。</strong>在 256 个专家、56 个 SM 的配置下，每个线程块只有 16 个逻辑 warp 负责发送。第 17 个路由项一旦有效，就会计入应发数量，却没有对应的发送 warp，导致本地完成计数始终低于目标值。2026 年 12 月 8 日合并的 PR #6128 将该配置的 warp group 数从 5 增至 6</p>
+<p><strong>Mooncake EP 的 MUSA Dispatch 在 <span class="english-term">top-17</span> 下可能因发送容量不足而挂起。</strong>在 256 个专家、56 个 SM 的配置下，每个线程块只有 16 个逻辑 warp 负责发送。第 17 个路由项一旦有效，就会计入应发数量，却没有对应的发送 warp，导致本地完成计数始终低于目标值</p>
 <h2 id="mooncake-dispatch">🐝 Dispatch and Combine</h2>
 <p>在混合专家模型（MoE）的专家并行（EP）中，<strong>Dispatch 按目标专家分发 token，Combine 按原始 token 归约专家输出</strong>。路由器为每个 token 选出目标专家并生成路由权重。若各 rank 按编号连续均分专家，则全局专家编号除以本地专家数 <code>E_local</code> 的商和余数分别给出目标 rank 和本地专家编号。两次通信均可使用节点内 P2P 或跨节点 RDMA</p>
 <p>在固定大小的 EP 组中，<code>R</code> 为 rank 数，<code>T</code> 为本地 token 数，<code>M</code> 为每个 rank 的 token 数上限。下表给出 BF16 路径的主要输入和输出，其中 <code>H</code> 为隐藏维度，<code>K</code> 为每个 token 的路由槽位数</p>
