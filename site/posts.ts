@@ -2,6 +2,14 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
+    file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
+    slug: "kernel-and-compiler",
+    category: "issues",
+    date: "2026-12-14",
+    tags: ["Mooncake", "MUSA", "MoE", "Expert Parallelism"],
+    description: "Mooncake #6128 中 MUSA dispatch 在 top-17 下漏发第 17 个路由项的原因、完成计数与启动组数修复",
+  },
+  {
     file: "../lakes/ai-systems/eef01ea9532a19d89b95c358c18cfef9.lake",
     slug: "gpu-kernel-glossary",
     category: "ai-systems",
