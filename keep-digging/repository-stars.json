@@ -22,6 +22,7 @@
     "thu-nics/TokenRouter": 84,
     "modelscope/twinkle": 272,
     "tile-ai/tilelang": 9115,
-    "kvcache-ai/Mooncake": 7265
+    "kvcache-ai/Mooncake": 7265,
+    "MiniMax-AI/MFlashKV": 3185
   }
 }
