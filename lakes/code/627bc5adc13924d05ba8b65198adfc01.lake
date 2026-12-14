@@ -2,7 +2,7 @@
 <section class="lake-revised-section">
 <h1 id="mooncake-6128">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6128">Mooncake #6128</a> — MUSA Dispatch Hang at Top-17</h1>
 <p>Mooncake EP 启动 Dispatch 时，<strong style="color: #007CB8">CPU 端的启动器（Launcher）</strong>先确定每个线程块的 warp group 数，<strong style="color: #007CB8">GPU 端的内核（Kernel）</strong>再按组分配发送和计数任务。两者之间有一项隐含的资源分配约定，<strong>预留计数资源后，每个路由槽位都必须有对应的发送 warp</strong></p>
-<p>旧启动器验算容量时只为计数留出 1 个 warp，MUSA 内核实际预留整组 4 个 warp。20 个 warp 能通过 <span class="english-term">top-17</span> 检查，却只有 16 个能发送。第 17 项若有效，就会计入应发数量，却没有对应的发送 warp，完成计数始终低于目标值。Dispatch 因<strong style="color: #DC2626">等待条件不可达而永久挂起（Hang）</strong></p>
+<p style="color: #DC2626">旧启动器验算容量时只为计数留出 1 个 warp，MUSA 内核实际预留整组 4 个 warp。20 个 warp 能通过 <span class="english-term">top-17</span> 检查，却只有 16 个能发送。第 17 项若有效，就会计入应发数量，却没有对应的发送 warp，完成计数始终低于目标值。Dispatch 因<strong>等待条件不可达而永久挂起（Hang）</strong></p>
 <p>路由槽位遗漏 → 完成计数缺失 → <strong style="color: #DC2626">发送线程无限自旋</strong> → 数量通知无法发出 → Dispatch 无法完成 → 专家计算与 Combine 无法继续</p>
 <h2 id="mooncake-dispatch">🐝 Dispatch and Combine</h2>
 <p>混合专家模型（MoE）采用专家并行（EP）时，专家分布在不同的 GPU 上。路由器为每个 token 生成两组一一对应的数据。<strong><code>topk_idx</code> 决定把输入发给哪些专家，<code>topk_weights</code> 决定各专家的输出在最终结果中占多大权重</strong></p>
