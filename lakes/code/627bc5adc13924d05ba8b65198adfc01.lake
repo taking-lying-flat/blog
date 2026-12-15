@@ -53,9 +53,9 @@
 <h1 id="mooncake-6243">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6243">Mooncake #6243</a> — Incomplete Pre-Waits in MUSA Combine</h1>
 <p>在混合专家（MoE）层中，每个专家都是一个具有独立参数的前馈网络。路由器根据 token 的隐藏状态选出多个专家，并将专家编号和对应的权重记录在路由表中。<strong>每个有效路由项对应一个 token 和一个处理该 token 的专家</strong></p>
 <p>采用<strong style="color: #007CB8">专家并行（Expert Parallelism，EP）</strong>时，模型的专家分布在多块 GPU 上。最初持有 token 的 GPU 称为来源 GPU。<strong>Dispatch</strong> 将该 token 的隐藏状态分发给路由器选中的专家。各专家以相同的隐藏状态为输入，独立计算各自的输出向量</p>
-<p>远端专家完成计算时，输出向量仍在该专家所在 GPU 的显存中。<strong>Combine</strong> 将这些向量传回来源 GPU 的接收缓冲区。来源 GPU 对同一个 token 的各路输出按路由权重加权求和，得到该 token 在这一层的输出。这一过程称为<strong>归约</strong></p>
+<p>远端专家完成计算时，输出向量仍在该专家所在 GPU 的显存中。<strong>Combine</strong> 将这些向量传回来源 GPU 的接收缓冲区。由于专家的计算和传输耗时不同，同一 token 的各路输出可能先后到达。来源 GPU 按路由权重对这些向量加权求和，这一过程称为<strong>归约</strong></p>
 <p><strong>来源 GPU 按专家维护就绪标志。</strong>同一轮 Combine 中，来自这块 GPU 的多个 token 可以选中同一专家。它们的输出向量分行存放，共用该专家的就绪标志。<strong>标志为 1 表示该专家已完成这批 token 的计算，且所有对应的输出向量均已写入来源 GPU 的接收缓冲区</strong></p>
-<p>在 MUSA Combine 的集中等待路径中，线程块（CTA）内的线程从各自负责的路由项中读取专家编号，等待相应的就绪标志变为 1。这一步称为<strong style="color: #007CB8">预等待</strong>。所有线程完成检查并在 <code>__syncthreads()</code> 处同步后，CTA 才进入归约循环</p>
+<p>GPU 读取输出向量时不会自动检查就绪标志。在 MUSA Combine 的集中等待路径中，线程块（CTA）内的线程从各自负责的路由项中读取专家编号，等待相应的就绪标志变为 1。这一步称为<strong style="color: #007CB8">预等待</strong>。所有线程完成检查并在 <code>__syncthreads()</code> 处同步后，CTA 才进入归约循环</p>
 <p><strong style="color: #DC2626">旧版内核的根本问题是预等待可能只覆盖部分路由项，而归约循环始终遍历当前 CTA 负责的全部 token。</strong>块内同步只能保证所有线程完成各自的检查。若 CTA 漏查某个远端专家的就绪标志，归约线程就可能在该专家的输出到达前读出缓冲区中的旧值</p>
 <h2 id="mooncake-cta-workload">🦋 CTA Workload and Thread Mapping</h2>
 <p>PR 的测试分别指定当前 GPU 需要归约的 token 数（<strong style="color: #007CB8"><code>num_combined_tokens = 1024</code></strong>）、模型的专家总数（<strong style="color: #007CB8"><code>num_experts = 32</code></strong>）和每个 token 选中的专家数（<strong style="color: #007CB8"><code>num_topk = 8</code></strong>）。路由器为每个 token 生成 8 个专家编号和 8 个路由权重。专家编号表 <code>topk_idx</code> 和路由权重表 <code>topk_weights</code> 的形状均为 <code>[1024, 8]</code>。<strong>每行对应一个 token，每列对应一个路由槽位</strong>，两张表中相同位置的元素配对使用</p>
@@ -71,6 +71,7 @@
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22mooncake-combine-workload%22%2C%22code%22%3A%22N_%7B%5C%5Cmathrm%7BCTA%7D%7D%3D%5C%5Cleft%5C%5Clceil%5C%5Cfrac%7B32%7D%7B8%7D%5C%5Cright%5C%5Crceil%3D4%2C%5C%5Cqquad%20N_%7B%5C%5Cmathrm%7Bthreads%7D%7D%3D8%5C%5Ctimes4%5C%5Ctimes32%3D1024%2C%5C%5Cqquad%20N_%7B%5C%5Cmathrm%7Bentries%7D%7D%3D%5C%5Cfrac%7B1024%7D%7B4%7D%5C%5Ctimes8%3D2048%22%7D"></card><span class="lake-equation-number">(4)</span></div>
 <p>4 个 CTA 均分 1024 个 token，每个 CTA 负责 256 个 token，对应 2048 个路由项。旧版内核直接用线程编号 <code>thread_id</code> 作为路由项下标 <code>entry_idx</code>，每个线程只检查一次。即使 32 个逻辑 warp 全部参与，每个 CTA 的 1024 个线程也只能检查前 128 个 token 的路由项</p>
 <p><strong>后 128 个 token 未进入预等待，仍会参与归约。</strong>若它们依赖的专家在检查前 128 个 token 时均已确认就绪，归约仍然安全。<strong style="color: #DC2626">若某个远端专家仅由后半批 token 选中，且当前 CTA 在接收阶段也未等待该专家，线程就可能在标志仍为 0 时将旧值计入归约结果</strong></p>
+<p><strong style="color: #7543BC">预等待的覆盖范围小于归约范围。块内同步完成，并不能保证所有归约所需的专家输出均已就绪</strong></p>
 <h2 id="mooncake-combine-dependencies">🐞 Synchronization Dependencies</h2>
 <p><strong style="color: #7543BC">每个有效路由项对应一个 token 和一个专家。</strong>设 <code>e = topk_idx[t, j]</code>，专家 <code>e</code> 对 token <code>t</code> 的输出存放在 <code>rdma_recv_data_buffer[e, t, :]</code>。同一专家对不同 token 的输出分行存放，就绪标志仅按专家编号索引。<code>rdma_recv_signal_buffer[e]</code> 为 1，表示本轮专家 <code>e</code> 发往当前 rank 的全部输出均已到达</p>
 <p><strong>等待专家输出和归约 token 可能由不同的 CTA 执行。</strong>接收阶段按专家编号分工，等待专家 <code>e</code> 的 CTA 编号为 <code>e / kNumWarpGroups</code>（整数除法）。归约阶段按路由表行号分工，归约 token <code>t</code> 的 CTA 编号为 <code>t % num_sms</code>。这条 MUSA 路径没有 Grid 级屏障，<code>__syncthreads()</code> 只同步块内线程。因此，一个 CTA 仍在等待专家 <code>e</code> 时，另一个 CTA 可能已经开始归约</p>
