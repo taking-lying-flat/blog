@@ -7,7 +7,7 @@ const posts: ArticleEntry[] = [
     category: "issues",
     date: "2026-12-14",
     tags: ["Expert Parallelism"],
-    description: "Mooncake #6128 中 MUSA dispatch 在 top-17 下漏发第 17 个路由项的原因、完成计数与启动组数修复",
+    description: "Mooncake EP 的 MUSA 内核分析，涵盖 #6128 中 Dispatch 在 top-17 下的发送容量与完成计数，以及 #6243 中 Combine 的专家就绪检查与跨步遍历",
   },
   {
     file: "../lakes/ai-systems/eef01ea9532a19d89b95c358c18cfef9.lake",
