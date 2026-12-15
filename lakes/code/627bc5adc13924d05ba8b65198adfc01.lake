@@ -53,7 +53,7 @@
 <h1 id="mooncake-6243">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6243">Mooncake #6243</a> — Incomplete Pre-Waits in MUSA Combine</h1>
 <p>在 MoE 专家并行中，Dispatch 将同一个 token 的隐藏状态发给路由器选中的多个专家。各专家完成计算后，Combine 将输出送回来源 GPU，再按路由权重求和。<strong>来源 GPU 读取数据前，必须确认这个 token 所依赖的各路专家输出均已就绪</strong></p>
 <p>MUSA 内核在归约前集中检查专家的就绪标志，这一步称为<strong style="color: #007CB8">预等待</strong>。每个线程块（CTA）有 8 个 warp group，每组包含 4 个逻辑 warp。预等待时，<strong style="color: #007CB8">32 个逻辑 warp 全部参与检查</strong>，每个 lane 每轮检查一个路由项</p>
-<p><strong style="color: #DC2626">在 PR 的 <span class="english-term">top-8</span> 配置下，每个 CTA 负责归约 256 个 token。旧版内核只执行一轮预等待，检查范围仅覆盖前 128 个 token。如果内核漏查后半批 token 所依赖的某个远端专家的就绪标志，归约线程就可能在该专家的输出写回前读到旧值</strong></p>
+<p><strong style="color: #DC2626">在 PR 的 <span class="english-term">top-8</span> 配置下，每个 CTA 负责归约 256 个 token。旧版内核只执行一轮预等待，检查范围仅覆盖每个 CTA 的前 128 个 token。如果内核漏查后半批 token 所依赖的某个远端专家的就绪标志，归约线程就可能在该专家的输出写回前读到旧值</strong></p>
 <h2 id="mooncake-cta-workload">🦋 CTA Workload and Thread Mapping</h2>
 <p>PR 的测试分别指定当前 GPU 需要归约的 token 数（<strong style="color: #007CB8"><code>num_combined_tokens = 1024</code></strong>）、模型的专家总数（<strong style="color: #007CB8"><code>num_experts = 32</code></strong>）和每个 token 选中的专家数（<strong style="color: #007CB8"><code>num_topk = 8</code></strong>）</p>
 <p>路由器为每个 token 生成 8 个专家编号和 8 个路由权重。专家编号表 <code>topk_idx</code> 和路由权重表 <code>topk_weights</code> 的形状均为 <code>[1024, 8]</code>。<strong>每行对应一个 token，每列对应一个路由槽位</strong>，两张表中相同位置的元素配对使用</p>
