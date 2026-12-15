@@ -51,30 +51,30 @@
 </section>
 <section class="lake-revised-section">
 <h1 id="mooncake-6243">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6243">Mooncake #6243</a> — Incomplete Pre-Waits in MUSA Combine</h1>
-<p>在 MoE 专家并行中，路由器为每个 token 选出一组专家，Dispatch 将该 token 的隐藏状态发给这些专家。各专家完成计算后，Combine 将输出送回来源 GPU，再按路由权重求和。<strong>每个 token 的归约都依赖它所选专家的输出</strong></p>
-<p>MUSA 内核在归约前集中检查专家输出是否就绪，这一步称为<strong style="color: #007CB8">预等待</strong>。<strong style="color: #DC2626">旧版内核中，每个线程只检查一个路由项。当一个线程块负责的路由项多于线程数时，部分就绪信号可能漏检，归约线程就可能在数据写回前读到旧值</strong></p>
+<p>在 MoE 专家并行中，Dispatch 将同一个 token 的隐藏状态发给路由器选中的多个专家。各专家完成计算后，Combine 将输出送回来源 GPU，再按路由权重求和。<strong>来源 GPU 读取数据前，必须确认这个 token 所依赖的各路专家输出均已就绪</strong></p>
+<p>MUSA 内核在归约前集中检查专家的就绪标志，这一步称为<strong style="color: #007CB8">预等待</strong>。每个线程块（CTA）有 8 个 warp group，每组包含 4 个逻辑 warp。预等待时，<strong style="color: #007CB8">32 个逻辑 warp 全部参与检查</strong>，每个 lane 每轮检查一个路由项</p>
+<p><strong style="color: #DC2626">在 PR 的 <span class="english-term">top-8</span> 配置下，每个 CTA 负责归约 256 个 token。旧版内核只执行一轮预等待，检查范围仅覆盖前 128 个 token。如果内核漏查后半批 token 所依赖的某个远端专家的就绪标志，归约线程就可能在该专家的输出写回前读到旧值</strong></p>
 <h2 id="mooncake-cta-workload">🦋 CTA Workload and Thread Mapping</h2>
-<p>PR 使用以下三个参数描述本次 Combine 的输入和路由配置</p>
+<p>PR 的测试配置给出三个独立参数</p>
 <ul>
 <li><strong style="color: #007CB8"><code>num_combined_tokens = 1024</code></strong>，当前 GPU 需要归约的 token 数量</li>
 <li><strong style="color: #007CB8"><code>num_experts = 32</code></strong>，模型的专家总数</li>
 <li><strong style="color: #007CB8"><code>num_topk = 8</code></strong>，每个 token 从 32 个专家中选出 8 个</li>
 </ul>
-<p>路由器为 1024 个 token 各选出 8 个专家，生成形状均为 <code>[1024, 8]</code> 的专家编号表 <code>topk_idx</code> 和路由权重表 <code>topk_weights</code>。每行对应一个 token，每列对应一个路由槽位。两张表中相同位置的元素配对使用</p>
+<p>路由器为每个 token 生成 8 个专家编号和 8 个路由权重。专家编号表 <code>topk_idx</code> 和路由权重表 <code>topk_weights</code> 的形状均为 <code>[1024, 8]</code>。<strong>每行对应一个 token，每列对应一个路由槽位</strong>，两张表中相同位置的元素配对使用</p>
 <ul>
 <li><strong style="color: #007CB8">专家编号</strong>。<code>topk_idx[t, j]</code> 存放 token <code>t</code> 在槽位 <code>j</code> 选中的全局专家编号 <code>e</code>，类型为 INT64</li>
 <li><strong style="color: #007CB8">路由权重</strong>。<code>topk_weights[t, j]</code> 存放同一槽位的 FP32 权重，用于缩放专家 <code>e</code> 对该 token 的输出向量</li>
 </ul>
-<p><strong>一个 token 选中 8 个专家，对应 8 个路由项。</strong>设隐藏维度为 <code>H</code>，每个专家返回一个长度为 <code>H</code> 的向量。Combine 将这 8 个向量加权求和，写入 <code>combined_x[t, :]</code>。每个 token 最终只占一行，输出张量的形状为 <code>[1024, H]</code></p>
-<p><strong style="color: #7543BC">预等待阶段，一个 lane 每轮检查一个路由项。</strong>逻辑 warp 中的每个线程先从 <code>topk_idx</code> 读出专家编号 <code>e</code>，再检查接收端的就绪标志 <code>rdma_recv_signal_buffer[e]</code>。采用 <span class="english-term">top-8</span> 路由时，8 个 lane 共同检查一个 token 选中的 8 个专家</p>
-<p>整张路由表共有 <strong>1024 × 8 = 8192 个路由项</strong>。Combine 以 token 为单位，将归约任务轮流分配给各个线程块（CTA）。<strong>每个 token 只由一个 CTA 归约，它的 8 个路由项也由同一个 CTA 检查</strong></p>
-<p>启动器按专家总数确定 CTA 数量 <code>num_sms</code>。每个 CTA 包含 8 个 warp group，接收阶段每组对应一个专家。32 个专家需要 4 个 CTA。MUSA JIT 再根据每组的逻辑 warp 数和每个 warp 的线程数确定单个 CTA 的线程数 <code>block</code></p>
+<p>设隐藏维度为 <code>H</code>。Combine 将 8 个专家返回的向量加权求和，写入 <code>combined_x[t, :]</code>，输出张量的形状为 <code>[1024, H]</code>。<strong style="color: #7543BC">每个 token 对应一行归约结果和 8 个路由项</strong>，整批输入共需检查 1024 × 8 = 8192 个路由项</p>
+<p>预等待时，一个 lane 从 <code>topk_idx[t, j]</code> 读出专家编号 <code>e</code>，再检查 <code>rdma_recv_signal_buffer[e]</code> 中的就绪标志。连续 8 个 lane 分担同一个 token 的 8 个槽位，因此<strong>一个逻辑 warp 的 32 个 lane 每轮能检查 4 个 token</strong></p>
+<p><strong style="color: #007CB8">Launcher 按专家总数确定 CTA 数量。</strong>Combine 接收阶段先按专家分配等待任务，每个 warp group 对应一个专家。启动器用 <code>cell_div</code> 将专家总数除以每个 CTA 的组数并向上取整，得到 <code>num_sms</code>。MUSA JIT 将每个 CTA 的逻辑 warp 数乘以 32，得到线程数 <code>block</code></p>
 <card type="inline" name="codeblock" value="data:%7B%22id%22%3A%22mooncake-combine-launch%22%2C%22language%22%3A%22cpp%22%2C%22code%22%3A%22%2F%2F%20mooncake_ep_kernel.cu%5Cnconstexpr%20int%20kNumWarpsPerGroup%20%3D%204%3B%5Cnconstexpr%20int%20kNumWarpGroups%20%3D%208%3B%5Cnconst%20auto%20num_sms%20%3D%20cell_div(num_experts%2C%20kNumWarpGroups)%3B%5Cn%5Cn%2F%2F%20musa_combine_jit.cpp%5Cnconst%20unsigned%20block%20%3D%20static_cast%3Cunsigned%3E(num_warp_groups%20*%20num_warps_per_group%20*%2032)%3B%22%2C%22codeDetails%22%3A%7B%22caption%22%3A%22Combine%20%E7%9A%84%20CTA%20%E6%95%B0%E9%87%8F%E4%B8%8E%E6%AF%8F%E4%B8%AA%20CTA%20%E7%9A%84%E7%BA%BF%E7%A8%8B%E6%95%B0%22%2C%22sourceLabel%22%3A%22mooncake_ep_kernel.cu%20%2F%20musa_combine_jit.cpp%20%C2%B7%20d67141be%20%C2%B7%20%E8%8A%82%E9%80%89%22%7D%7D"></card>
-<ul>
-<li><strong style="color: #007CB8">检查任务数。</strong>4 个 CTA 轮流取行，每个 CTA 从自己的起始行出发，之后每次前进 4 行。1024 个 token 均分后，每个 CTA 负责 256 个 token，共需检查 <strong>256 × 8 = 2048 个路由项</strong></li>
-<li><strong style="color: #007CB8">可用线程数。</strong>每个 CTA 有 8 个 warp group，每组有 4 个逻辑 warp，每个逻辑 warp 有 32 个 lane，合计 <strong>8 × 4 × 32 = 1024 个线程</strong>。这个数由启动配置决定，恰好与本次输入的 token 数相同</li>
-</ul>
-<p>旧版直接用线程编号 <code>thread_id</code> 作为路由项下标 <code>entry_idx</code>，每个线程只执行一次检查。<strong style="color: #DC2626">每个 CTA 的 2048 个路由项中，只有 1024 个进入预等待</strong>。按每个 token 占 8 个槽位计算，预等待只覆盖前 128 个 token，归约循环却处理全部 256 个</p>
+<p><strong style="color: #007CB8">Kernel 按 token 分配归约任务。</strong>进入归约阶段时，这批 CTA 轮流处理路由表中的各行。<code>sm_id</code> 取自 <code>blockIdx.x</code>，指定起始行。<code>num_sms</code> 取自 <code>gridDim.x</code>，指定取行步长。<strong>每个 token 只由一个 CTA 归约</strong>，对应的 8 个槽位也由该 CTA 负责检查</p>
+<p>本例中，<code>kNumWarpGroups</code> 和 <code>num_topk</code> 恰好都取 8。前者是每个 CTA 的组数，参与计算 CTA 总数和每个 CTA 的线程数。后者是每个 token 的路由宽度，乘以每个 CTA 分到的 token 数，得到该 CTA 需要检查的路由项数</p>
+<div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22mooncake-combine-workload%22%2C%22code%22%3A%22N_%7B%5C%5Cmathrm%7BCTA%7D%7D%3D%5C%5Cleft%5C%5Clceil%5C%5Cfrac%7B32%7D%7B8%7D%5C%5Cright%5C%5Crceil%3D4%2C%5C%5Cqquad%20N_%7B%5C%5Cmathrm%7Bthreads%7D%7D%3D8%5C%5Ctimes4%5C%5Ctimes32%3D1024%2C%5C%5Cqquad%20N_%7B%5C%5Cmathrm%7Bentries%7D%7D%3D%5C%5Cfrac%7B1024%7D%7B4%7D%5C%5Ctimes8%3D2048%22%7D"></card><span class="lake-equation-number">(4)</span></div>
+<p>4 个 CTA 均分 1024 个 token，每个 CTA 负责 256 个 token，对应 2048 个路由项。<strong>式（4）中，每个 CTA 的线程数与输入的 token 数恰好都是 1024。</strong>在专家数与线程分组方式固定时，增加输入的 token 数会增加检查任务，单个 CTA 的线程数保持不变</p>
+<p>旧版内核直接用线程编号 <code>thread_id</code> 作为路由项下标 <code>entry_idx</code>，每个线程只检查一次。<strong style="color: #DC2626">即使 32 个逻辑 warp 全部参与，1024 个线程一轮也只能检查 2048 个路由项中的一半。</strong>按每个 token 占 8 个槽位计算，仍有 128 个 token 的路由项未进入预等待</p>
 <h2 id="mooncake-combine-dependencies">🐞 Synchronization Dependencies</h2>
 <p><strong style="color: #7543BC">同一轮 Combine 中，多个 token 可以共享同一个专家的就绪标志。</strong>专家所在的 GPU 写回本轮输出后，将对应标志置为 1。只要前 128 个 token 中有一个选中该专家，当前 CTA 就会检查其就绪标志，后续 token 也能安全读取该专家的输出</p>
 <p>如果某个远端专家只出现在后 128 个 token 中，集中预等待就会漏过它。接收阶段还有按专家编号分配的等待任务，但负责等待该专家的 CTA 与负责归约的 CTA 可能不同。<strong>这条 MUSA 路径缺少 Grid 级屏障，一个 CTA 等待专家输出时，另一个 CTA 仍可进入归约循环</strong></p>
