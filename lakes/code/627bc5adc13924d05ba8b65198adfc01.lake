@@ -51,9 +51,12 @@
 </section>
 <section class="lake-revised-section">
 <h1 id="mooncake-6243">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6243">Mooncake #6243</a> — Incomplete Pre-Waits in MUSA Combine</h1>
-<p><strong style="color: #DC2626">旧版 MUSA Combine 可能在远端专家的就绪标志仍为 0 时，提前读取接收缓冲区，将残留的旧值计入本轮归约结果</strong></p>
-<p>在 MoE 专家并行中，Dispatch 将 token 发给路由器选中的专家。专家在各自的 GPU 上完成计算后，Combine 将输出向量传回 token 所在 GPU 的接收缓冲区，再按路由权重求和。发送端先传输数据，再将对应专家的就绪标志置为 1</p>
-<p><strong>就绪标志为 0 时，GPU 仍可读取缓冲区。</strong>要保证读到本轮输出，负责归约的线程块（CTA）必须先确认所需专家的输出均已就绪。MUSA 内核把这一步集中在归约前执行，称为<strong style="color: #007CB8">预等待</strong>。旧版内核漏查部分路由项，导致某些专家的输出可能未经等待就参与归约</p>
+<p>在混合专家（MoE）层中，每个专家都是一个具有独立参数的前馈网络。路由器根据 token 的隐藏向量选出多个专家，将专家编号和对应的权重记录在路由表中。<strong>各专家接收相同的输入向量，分别计算出一个输出向量</strong></p>
+<p>采用<strong style="color: #007CB8">专家并行（Expert Parallelism，EP）</strong>时，模型的专家分布在多块 GPU 上。最初持有 token 的 GPU 称为来源 GPU。它通过 <strong>Dispatch</strong> 将隐藏向量分发给选中的专家。远端专家完成计算时，输出向量仍在该专家所在 GPU 的显存中</p>
+<p><strong>Combine</strong> 将各个专家的输出向量传回来源 GPU 的接收缓冲区。来源 GPU 将每个向量乘以对应的路由权重，再将它们相加，得到该 token 在这一层的输出。这个加权求和过程称为<strong>归约</strong>。归约前，来源 GPU 需要确认参与求和的每个向量都已到达</p>
+<p>同一轮 Combine 中，专家 <code>e</code> 可以处理来自同一块 GPU 的多个 token。<strong>这些 token 的输出在来源 GPU 的接收缓冲区中分行存放，共用专家 <code>e</code> 的一个就绪标志。</strong>传输期间，标志保持为 0。只有专家 <code>e</code> 发往这块 GPU 的全部输出都写入接收缓冲区后，发送端才将标志置为 1</p>
+<p>接收缓冲区会跨轮复用。<strong>GPU 读取显存时不会自动检查就绪标志。</strong>因此，MUSA Combine 中负责归约的线程块（CTA）需要先根据路由表找出所需的专家，分别等待对应的标志变为 1。归约前的这一步集中检查称为<strong style="color: #007CB8">预等待</strong></p>
+<p>在 PR 的测试中，每个 CTA 归约 256 个 token，旧版预等待只覆盖前 128 个。<strong style="color: #DC2626">专家 <code>e</code> 的输出还在传输、标志仍为 0 时，漏查该标志的 CTA 就可能提前读取接收缓冲区。</strong>如果本轮输出尚未覆盖对应的行，线程就可能用上轮残留的旧值做加权求和。等到传输完成、标志正常变为 1 时，旧值已经计入归约结果</p>
 <h2 id="mooncake-cta-workload">🦋 CTA Workload and Thread Mapping</h2>
 <p>PR 的测试分别指定当前 GPU 需要归约的 token 数（<strong style="color: #007CB8"><code>num_combined_tokens = 1024</code></strong>）、模型的专家总数（<strong style="color: #007CB8"><code>num_experts = 32</code></strong>）和每个 token 选中的专家数（<strong style="color: #007CB8"><code>num_topk = 8</code></strong>）。路由器为每个 token 生成 8 个专家编号和 8 个路由权重。专家编号表 <code>topk_idx</code> 和路由权重表 <code>topk_weights</code> 的形状均为 <code>[1024, 8]</code>。<strong>每行对应一个 token，每列对应一个路由槽位</strong>，两张表中相同位置的元素配对使用</p>
 <ul>
