@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "projects": [
     {
       "name": "ms-swift",
@@ -123,9 +123,9 @@
     {
       "name": "llama.cpp",
       "repo": "ggml-org/llama.cpp",
-      "count": 2,
+      "count": 3,
       "icon": "ggml-org.jpg",
-      "updatedAt": "2026-12-07T12:39:35Z"
+      "updatedAt": "2026-12-16T12:24:51Z"
     },
     {
       "name": "TokenRouter",
@@ -151,9 +151,9 @@
     {
       "name": "Mooncake",
       "repo": "kvcache-ai/Mooncake",
-      "count": 2,
+      "count": 3,
       "icon": "kvcache-ai.png",
-      "updatedAt": "2026-12-14T11:59:14Z"
+      "updatedAt": "2026-12-16T12:24:51Z"
     },
     {
       "name": "MFlashKV",
