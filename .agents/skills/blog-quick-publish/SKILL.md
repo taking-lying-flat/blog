@@ -1,10 +1,11 @@
 ---
 name: blog-quick-publish
-description: 按用户请求推送 taking-lying-flat/blog 的修改，确认该提交对应的 GitHub Pages 部署结果。
+description: 按用户请求提交或推送 taking-lying-flat/blog 的修改，判断是否触发 GitHub Pages 并核对部署结果。
 ---
 
 # 博客发布
 
-1. 检查差异，按[仓库构建约定](../../../AGENTS.md#站点构建)验证。
-2. 按用户授权提交、推送，核对远端提交 SHA。
-3. 推送到 `main` 且命中[工作流路径条件](../../../.github/workflows/pages.yml)时，用 `gh run list --workflow pages.yml --commit <SHA>` 查找本次运行，再用 `gh run watch <ID> --exit-status` 确认构建和部署成功。
+1. 用 `git status --short` 核对暂存区和工作区，只提交本次请求涉及的改动，保留其他改动及其暂存状态。按[仓库构建约定](../../../AGENTS.md#站点构建)验证。
+2. 推送前记录远端分支的 SHA，核对待推送的提交范围。按用户授权推送后，确认远端分支指向目标提交。
+3. 推送到 `main` 时，用 `git diff --name-only --no-renames <推送前SHA> <推送后SHA>` 核对整次推送涉及的路径。若未命中[工作流路径条件](../../../.github/workflows/pages.yml)（如仅修改技能），报告推送成功并跳过部署等待。
+4. 命中发布条件时，用 `gh run list --workflow pages.yml --event push --commit <推送后SHA>` 定位本次运行，再用 `gh run watch <ID> --exit-status` 确认构建和部署成功。
