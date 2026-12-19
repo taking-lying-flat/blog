@@ -1,0 +1,7 @@
+<!doctype lake><title>ms-swift</title><meta name="doc-version" content="1">
+<section class="lake-revised-section">
+<h1 id="ms-swift-9841">🐋 <a href="https://github.com/modelscope/ms-swift/pull/9841">ms-swift #9841</a> — Liger GKD Teacher Routing Bug</h1>
+<p>在广义知识蒸馏（GKD）中，师生沿同一段回答逐步预测 next token，训练器根据两者的分布差异更新学生。ms-swift 借助 Liger Kernel 分块计算词表投影与 <span class="english-term">Jensen–Shannon</span> 散度（JSD），以降低显存占用。旧版融合路径默认师生共用输入，且训练器持有独立的本地教师模型。2026 年 8 月 4 日合入的 <span class="english-term">PR #9841</span> 在损失计算前检查这两项条件</p>
+<p><strong style="color: #007CB8">教师输入。</strong>在 On-Policy Self-Distillation（OPSD）中，训练器用 <code>teacher_prompt</code> 替换教师侧最后一条用户消息，为教师提供额外上下文，同时保留学生生成的回答。旧版训练器分别编码师生输入，却将学生的 <code>forward_inputs</code> 同时传给两个模型。<strong style="color: #DC2626">训练仍可继续，但教师提示词不再参与蒸馏</strong>。即使改传教师输入，提示词长度不同也会使同一回答 token 的预测位置错开，仅凭学生侧的 <code>true_labels</code> 无法对齐两侧的隐藏状态。因此，启用 Liger GKD 后，训练器在编码阶段检测到 OPSD 样本就会报错</p>
+<p><strong style="color: #007CB8">教师模型。</strong>LoRA 训练中，若师生指定同一模型，ms-swift 会复用学生底座，并将 <code>teacher_model</code> 设为 <code>None</code>。普通 GKD 临时关闭适配器即可执行教师前向，旧版融合路径却仍尝试读取独立教师的主干网络和输出层权重，导致前向失败。修复后，训练器先解析教师模式，若缺少独立的本地教师，便在初始化融合损失时直接报错。使用共享底座、教师 API 或 OPSD 时，需设置 <code>--use_liger_kernel false</code>，改用普通 GKD</p>
+</section>

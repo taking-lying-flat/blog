@@ -2,6 +2,14 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
+    file: "../lakes/code/f7cf332fca767d2ae5dedee85dbc2dde.lake",
+    slug: "ms-swift",
+    category: "issues",
+    date: "2026-12-19",
+    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA"],
+    description: "ms-swift #9841 中 Liger GKD 忽略 OPSD 教师提示词、LoRA 共享底座时教师前向失败的原因与修复",
+  },
+  {
     file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
     slug: "kernel-and-compiler",
     category: "issues",
