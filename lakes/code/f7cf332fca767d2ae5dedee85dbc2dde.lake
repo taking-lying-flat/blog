@@ -2,9 +2,11 @@
 <section class="lake-revised-section">
 <h1 id="ms-swift-9841">🐋 <a href="https://github.com/modelscope/ms-swift/pull/9841">ms-swift #9841</a> — Liger GKD Teacher Routing Bug</h1>
 <p>在 <span class="english-term">ms-swift</span> 的广义知识蒸馏（Generalized Knowledge Distillation，GKD）中，训练器负责构造学生与教师的输入，并根据教师模式选择相应的前向计算路径。启用 Liger Kernel 后，训练器将输出层的线性投影与 <span class="english-term">Jensen–Shannon</span> 散度（JSD）计算融合，以降低显存占用</p>
-<p>旧版 Liger GKD 路径默认师生共享输入序列，且训练器持有独立的本地教师模型。采用 OPSD 时，训练器虽然已为教师构造单独的提示词，执行教师前向时却再次传入学生输入。教师因此看不到额外信息，训练仍可正常执行，蒸馏目标却可能发生偏移</p>
-<p>采用 LoRA 并指定与学生相同的教师模型时，框架会复用学生底座。旧版 Liger 路径仍尝试访问独立的教师模型，导致教师前向失败。PR #9841 调整初始化顺序，分别在教师模式确定后和样本编码后检查兼容性</p>
-<p><strong style="color: #DC2626">教师输入被忽略 → 特权上下文丢失 → 教师预测分布改变 → 蒸馏目标偏移 → 学生参数可能沿错误的梯度方向更新</strong></p>
+<p>旧版 Liger GKD 默认<strong>师生共用同一份输入</strong>，并假设<strong>训练器持有独立的本地教师模型</strong>。这两个假设分别在以下场景失效</p>
+<ul>
+<li><strong style="color: #007CB8">OPSD 教师误用学生输入</strong> → Teacher Prompt 中的特权信息丢失 → 教师预测分布可能改变 → <strong style="color: #DC2626">训练仍可继续，蒸馏目标却可能偏移</strong></li>
+<li><strong style="color: #007CB8">显式指定同名教师</strong> → LoRA 复用底座 → <code>teacher_model</code> 被清空 → Liger 尝试解包空对象 → <strong style="color: #DC2626">教师前向失败</strong></li>
+</ul>
 <h2 id="ms-swift-teacher-input">🐝 Teacher Input Mismatch</h2>
 <p>OPSD 训练时，学生模型首先使用原始 Prompt 进行 Rollout，生成一段回答（Response）。随后，学生模型使用 <strong class="english-term">Prompt + Response</strong> 执行带梯度的前向计算，教师模型使用包含额外知识的 <strong class="english-term" style="color: #007CB8">Teacher Prompt + Response</strong> 执行无梯度的前向计算。训练器提取并对齐双方对同一回答 token 的预测分布，计算 KL 散度或 JSD 损失，通过反向传播更新学生模型。<strong style="color: #DC2626">旧版 Liger GKD 的问题在于，教师前向错误地复用学生的 <span class="english-term">Prompt + Response</span>，导致 Teacher Prompt 中的额外知识完全丢失，进而改变蒸馏的监督信号</strong></p>
 <p>在 On-Policy Self-Distillation（OPSD）中，<strong>学生生成回答，教师沿这段回答逐步提供监督</strong>。两侧前向虽然都读入整段 Response，但受因果掩码约束，预测第 <card type="inline" name="math" value="data:%7B%22id%22%3A%22opsd-position%22%2C%22code%22%3A%22i%22%7D"></card> 个回答 token 时，模型只能看到各自的提示词和相同的回答前缀 <card type="inline" name="math" value="data:%7B%22id%22%3A%22opsd-prefix%22%2C%22code%22%3A%22y_%7B%3Ci%7D%22%7D"></card></p>
@@ -21,21 +23,19 @@
 <p><code>GKDSample.build_teacher_view()</code> 复制 <code>messages</code>，用含<strong style="color: #007CB8">特权信息</strong>的 <code>teacher_prompt</code> 替换最后一条用户消息，生成 <code>teacher_messages</code>。两侧共用 <code>response_token_ids</code>，分别编码并组批为 <code>model_inputs</code> 和 <code>teacher_model_inputs</code></p>
 <p>普通 GKD 将教师输入传给完整的教师模型，直接取回 logits。Liger 把输出投影交给融合损失，训练器需要单独调用教师主干网络 <code>base_teacher</code> 取得隐藏状态。<strong>这次调用跳过已构造的 <code>teacher_fwd_inputs</code>，直接使用学生的 <code>forward_inputs</code></strong></p>
 <card type="inline" name="codeblock" value="data:%7B%22id%22%3A%22ms-swift-liger-forward%22%2C%22language%22%3A%22python%22%2C%22code%22%3A%22%23%20%E4%BB%8E%E4%B8%A4%E4%BB%BD%E5%B7%B2%E7%BC%96%E7%A0%81%E7%9A%84%E8%BE%93%E5%85%A5%E4%B8%AD%E5%88%86%E5%88%AB%E6%8E%92%E9%99%A4%20labels%5Cnforward_inputs%20%3D%20%7Bk%3A%20v%20for%20k%2C%20v%20in%20model_inputs.items()%20if%20k%20!%3D%20%27labels%27%7D%5Cnteacher_fwd_inputs%20%3D%20%7Bk%3A%20v%20for%20k%2C%20v%20in%20teacher_model_inputs.items()%20if%20k%20!%3D%20%27labels%27%7D%5Cn%5Cnif%20self.use_liger_gkd_loss%3A%5Cn%20%20%20%20%23%20%E6%97%A7%E7%89%88%20Liger%20%E6%95%99%E5%B8%88%E8%AF%BB%E5%85%A5%E5%AD%A6%E7%94%9F%E7%9A%84%20Prompt%20%2B%20Response%5Cn%20%20%20%20with%20torch.no_grad()%3A%5Cn%20%20%20%20%20%20%20%20teacher_outputs%20%3D%20base_teacher(**forward_inputs%2C%20use_cache%3DFalse)%5Cnelse%3A%5Cn%20%20%20%20%23%20%E6%99%AE%E9%80%9A%20GKD%20%E6%95%99%E5%B8%88%E8%AF%BB%E5%85%A5%E7%8B%AC%E7%AB%8B%E7%BC%96%E7%A0%81%E7%9A%84%20Teacher%20Prompt%20%2B%20Response%5Cn%20%20%20%20t_fwd%20%3D%20teacher_fwd_inputs%5Cn%20%20%20%20with%20torch.no_grad()%3A%5Cn%20%20%20%20%20%20%20%20outputs_teacher%20%3D%20self.teacher_model(**t_fwd)%22%2C%22codeDetails%22%3A%7B%22caption%22%3A%22compute_loss()%20%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E6%95%99%E5%B8%88%E8%BE%93%E5%85%A5%22%2C%22sourceLabel%22%3A%22gkd_trainer.py%20%C2%B7%2049efcbf%20%C2%B7%20%E7%8B%AC%E7%AB%8B%E6%9C%AC%E5%9C%B0%E6%95%99%E5%B8%88%E8%B7%AF%E5%BE%84%EF%BC%8C%E7%AE%80%E5%8C%96%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AE%A1%E7%90%86%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmodelscope%2Fms-swift%2Fblob%2F49efcbfe59e480d4fa9a8bdecdb76c743d0af37d%2Fswift%2Frlhf_trainers%2Fgkd_trainer.py%23L142-L240%22%7D%7D"></card>
-<p>在旧版 Liger 分支中，学生和教师都读取学生的 <code>input_ids</code>，隐藏状态的序列长度一致，JSD 仍可正常计算。此时单独修改 <code>teacher_prompt</code>，送入教师模型的 token 也不会变化。<strong style="color: #DC2626">在融合损失接收教师隐藏状态之前，特权信息就已丢失</strong></p>
-<p><code>torch.no_grad()</code> 只阻止梯度传回教师参数。计算损失时，教师给出的概率分布仍是学生拟合的目标。旧版 Liger 用教师在原始 Prompt 下的预测分布代替教师结合特权信息给出的分布，因此即使学生输入与回答保持不变，学生参数的更新方向也可能偏离预期</p>
-<p>即使改用 <code>teacher_fwd_inputs</code>，仍需<strong style="color: #007CB8">按回答 token 对齐预测位置</strong>。因果语言模型用提示词最后一个位置的隐藏状态预测首个回答 token。在未填充的序列中，Teacher Prompt 比 Prompt 多几个 token，教师侧的预测位置就向后移几位</p>
-<ul>
-<li><strong>普通 GKD</strong> 将师生标签各左移一位。<code>extract_active()</code> 用各自的 <code>labels != -100</code> 掩码提取 logits，按回答顺序配对</li>
-<li><strong>旧版 Liger GKD</strong> 对两侧隐藏状态执行相同的 <code>[:, :-1]</code> 切片，仅从学生侧生成一份 <code>true_labels</code>，无法同时标记教师侧错开的预测位置</li>
-</ul>
-<p>PR #9841 在 <code>encode_gkd_samples()</code> 返回后检查 <code>has_opsd</code>。若当前 microbatch 包含 OPSD 样本且已启用 Liger 融合损失，训练器会在前向计算前抛出 <code>ValueError</code>，避免使用错误的教师分布更新学生</p>
+<p>旧版 Liger 复用学生的 <code>input_ids</code>，两侧序列等长，JSD 仍能正常计算。<strong>教师改用自己的提示词后，回答在两侧的起点可能不同。</strong>因果语言模型用前一位置的隐藏状态预测当前 token，因此预测首个回答 token 时，师生各自取提示词最后一个位置的隐藏状态</p>
+<p>对于<strong style="color: #007CB8">独立本地教师</strong>，训练器可以复用现有的 <code>teacher_model_inputs</code> 和两侧的 <code>labels</code>，分两步实现 OPSD 兼容</p>
+<ol>
+<li><strong>教师使用独立输入。</strong>学生用 <code>forward_inputs</code> 执行带梯度的前向计算，教师在 <code>torch.no_grad()</code> 下使用 <code>teacher_fwd_inputs</code>，读取包含特权信息的 Teacher Prompt 和学生生成的同一段 Response</li>
+<li><strong>分别提取预测 Response 的隐藏状态。</strong>师生各自用 <code>labels[:, 1:] != -100</code> 筛选 <code>hidden_states[:, :-1]</code>，按样本和回答 token 的顺序逐行配对，再将两组隐藏状态、输出层权重和有效标签 <code>true_labels</code> 交给 <code>LigerFusedLinearJSDLoss</code></li>
+</ol>
+<p><strong style="color: #007CB8">只筛选回答位置，保留每个位置的完整词表分布。</strong>Liger 分块执行输出投影和 <code>log_softmax</code>，得到词表中每个候选 token 的对数概率（<span class="english-term">log-prob</span>），据此计算 KL 散度或 JSD。<strong>这两步可在训练器中完成，无需修改 Liger Kernel 的计算逻辑</strong></p>
 <h2 id="ms-swift-teacher-routing">🦋 Teacher Model Routing</h2>
 <p>指定相同的模型检查点时，师生是否需要独立的模型实例取决于训练方式。全参数训练会更新学生的底座权重，训练器需要加载独立的冻结副本作为教师。LoRA 只更新适配器，<strong style="color: #007CB8">同一个冻结底座可以通过切换适配器分别执行学生和教师前向</strong></p>
-<p>用户显式指定 <code>--teacher_model</code> 时，旧版命令行检查可以通过。随后，参数解析器识别出师生使用同一底座的 LoRA 配置，将 <code>_teacher_use_disable_adapter</code> 设为 <code>True</code>，并将 <code>teacher_model</code> 置为 <code>None</code>。此时教师的计算方式取决于训练器选择的路径</p>
+<p>用户显式指定 <code>--teacher_model</code> 时，旧版命令行检查可以通过。随后，参数解析器识别出师生使用同一底座的 LoRA 配置，将 <code>_teacher_use_disable_adapter</code> 设为 <code>True</code>，同时<strong style="color: #7543BC">将 <code>teacher_model</code> 置为 <code>None</code></strong></p>
 <ul>
 <li><strong>普通 GKD</strong> 在学生前向时启用 LoRA 适配器，教师前向时通过 <code>disable_adapter()</code> 暂时关闭适配器，以冻结的底座权重计算教师预测分布</li>
 <li><strong>旧版 Liger GKD</strong> 调用 <code>unwrap_model(self.teacher_model)</code>，试图从独立教师实例中取得主干网络和输出层权重。<strong style="color: #DC2626">此时 <code>self.teacher_model</code> 已为空，教师前向无法执行</strong></li>
 </ul>
-<p>修复后，训练器先调用 <code>_setup_teacher()</code> 确定教师模式，再由 <code>_prepare_liger_loss()</code> 检查独立的本地教师实例是否存在。共享底座与远程教师 API 均无法提供该实例，训练器会在初始化融合损失时拒绝这两种配置</p>
-<p>该版本使用 OPSD、LoRA 共享底座或远程教师 API 时，需设置 <code>--use_liger_kernel false</code>，显式选择普通 GKD 路径</p>
+<p>在 PR #9841 合入的版本中，使用 OPSD、LoRA 共享底座或远程教师 API 时，仍需设置 <strong><code>--use_liger_kernel false</code></strong>，选择普通 GKD 路径</p>
 </section>
