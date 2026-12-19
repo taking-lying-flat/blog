@@ -1,4 +1,4 @@
-<!doctype lake><title>ms-swift</title><meta name="doc-version" content="1">
+<!doctype lake><title>Trainer ms-swift</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <h1 id="ms-swift-9841">🐋 <a href="https://github.com/modelscope/ms-swift/pull/9841">ms-swift #9841</a> — Liger GKD Teacher Routing Bug</h1>
 <p>在 <span class="english-term">ms-swift</span> 的广义知识蒸馏（Generalized Knowledge Distillation，GKD）中，训练器让学生和教师对同一段回答逐 token 预测。采用完整词表蒸馏时，<strong>教师在每个位置给出整个词表的概率分布</strong>，学生通过最小化两侧分布的差异学习</p>
