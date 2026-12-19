@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-19",
   "projects": [
     {
       "name": "ms-swift",
@@ -161,6 +161,13 @@
       "count": 1,
       "icon": "model-minimax-color.svg",
       "updatedAt": "2026-12-14T11:59:14Z"
+    },
+    {
+      "name": "geniex-proc",
+      "repo": "qualcomm/geniex-proc",
+      "count": 1,
+      "icon": "qualcomm.jpg",
+      "updatedAt": "2026-12-19T01:36:08Z"
     }
   ]
 }

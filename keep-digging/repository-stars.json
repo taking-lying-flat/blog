@@ -23,6 +23,7 @@
     "modelscope/twinkle": 274,
     "tile-ai/tilelang": 9130,
     "kvcache-ai/Mooncake": 7294,
-    "MiniMax-AI/MFlashKV": 3274
+    "MiniMax-AI/MFlashKV": 3274,
+    "qualcomm/geniex-proc": 3
   }
 }
