@@ -43,9 +43,9 @@
 .lake-document ul ul ul { list-style-type: square; }
 .lake-document li::marker { font-family: var(--lake-font); }
 .lake-document li { margin: 0 0 4.176px; padding: 0; }
-/* The frame owns the full gap, including beside section headings. */
-.lake-document .before-code { margin-block-end: 0; }
-.lake-document .after-code { margin-block-start: 0; }
+/* Preserve section spacing when a code frame starts or ends a section. */
+.lake-document .before-code:where(:not(h1)) { margin-block-end: 0; }
+.lake-document .after-code:where(:not(h1)) { margin-block-start: 0; }
 .lake-document .lake-walkthrough {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

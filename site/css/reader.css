@@ -51,8 +51,8 @@
   /* Shared vertical spacing for post titles and article headings. */
   --post-title-margin-before: 28px;
   --post-title-margin-after: 40px;
-  --section-title-margin-before: 32px;
-  --section-title-margin-after: 16px;
+  --section-title-margin-before: 48px;
+  --section-title-margin-after: 24px;
   --subsection-title-margin-before: 28px;
   --subsection-title-margin-after: 14px;
   --toc-line-height: 1.7;

@@ -27,7 +27,7 @@ description: 维护 taking-lying-flat/blog 的正文、公式、代码和插图�
 | 文档外边距、内边距 | `0 -24px`、`24px` |
 | 文章主标题 | `36px / 700`，行高 `1.45`，居中 |
 | 文章主标题容器 | 外边距 `28px 0 40px`，下内边距 `26px` |
-| 一级标题 | `28px / 38px / 700`，居中；基础外边距 `32px 0 16px` |
+| 一级标题 | `28px / 38px / 700`，居中，基础外边距 `48px 0 24px` |
 | 二级标题 | `24px / 34px / 700`，居中；基础外边距 `28px 0 14px` |
 | 段落最小高度、下间距 | `24px`、`8.352px` |
 | 列表缩进、列表项下间距 | `2em`、`4.176px`；正文下缩进为 `32px` |
@@ -35,7 +35,7 @@ description: 维护 taking-lying-flat/blog 的正文、公式、代码和插图�
 | 表格上下间距 | `1em`，正文字号下为 `16px`；滚动容器承担间距，内部表格不重复添加 margin |
 | 表格单元格 | 内边距 `11px 14px`，边框 `1px` |
 
-标题间距由 `site/css/reader.css` 中的 `--post-title-margin-*`、`--section-title-margin-*`、`--subsection-title-margin-*` 控制，`site/css/lake.css` 引用这些变量。正文首个标题的上间距归零；紧邻代码框的内容按共用 `before-code`、`after-code` 规则归零相邻外边距，由代码框承担间距。
+标题间距由 `site/css/reader.css` 中的 `--post-title-margin-*`、`--section-title-margin-*`、`--subsection-title-margin-*` 控制，`site/css/lake.css` 引用这些变量。正文开头的首个标题上间距归零。一级标题紧邻代码框时保留自身的上下外边距。其他内容按共用 `before-code`、`after-code` 规则归零相邻外边距，由代码框承担间距。
 
 机构论文标题可用 `.paper-logo` 图片替换 emoji，正文与目录共用该组件：宽高 `1.1em`、右侧间距 `.3em`、基线偏移 `-.15em`、圆角 `.15em`、白色底，保留原始比例和品牌配色。Logo 在 Lake 标题中登记，使用本地资源和机构名 `alt`，并以 `data-source` 记录来源；目录复用标题中的图标，不在构建器中维护机构映射。
 
