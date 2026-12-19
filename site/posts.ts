@@ -6,8 +6,8 @@ const posts: ArticleEntry[] = [
     slug: "ms-swift",
     category: "issues",
     date: "2026-12-19",
-    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA"],
-    description: "ms-swift #9841 中 Liger GKD 忽略 OPSD 教师提示词、LoRA 共享底座时教师前向失败的原因与修复",
+    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA", "Qwen3.5", "GDN"],
+    description: "ms-swift #9841 的 Liger GKD 教师输入与模型选择，以及 #9812 中关键字参数传递对 Qwen3.5 因果卷积路径的影响",
   },
   {
     file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
