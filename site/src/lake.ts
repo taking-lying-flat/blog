@@ -56,7 +56,7 @@ export function publishedAsset(file: string) {
   return 'assets/' + localAsset(file).slice(file.lastIndexOf('/') + 1);
 }
 
-export function lakeAssets(source: string) {
+function lakeAssets(source: string) {
   const assets = new Set<string>();
   for (const [, ref] of source.matchAll(/\b(?:src|href|data-asset)="(assets\/[^"]+)"/g)) {
     if (ref) assets.add(localAsset(decode(ref)));
@@ -81,23 +81,30 @@ export async function readLake(file: string) {
   const header = /^<!doctype lake><title>([\s\S]*?)<\/title>(?:<meta\b[^>]*>)+/i;
   const match = source.match(header);
   if (match?.[1] === undefined) throw new Error(`Unexpected Lake header: ${file}`);
-  const readingTime = [...match[0].matchAll(/<meta\b[^>]*>/g)]
-    .map(([opening]) => attributesOf(opening))
-    .find(meta => meta.name === 'reading-minutes')?.content;
+  const metadata = [...match[0].matchAll(/<meta\b[^>]*>/g)].map(([opening]) => attributesOf(opening));
+  const readingTime = metadata.find(meta => meta.name === 'reading-minutes')?.content;
   if (readingTime !== undefined && !/^[1-9]\d*$/.test(readingTime)) {
     throw new Error(`Invalid Lake reading time: ${file}`);
   }
+  const icon = metadata.find(meta => meta.name === 'title-icon');
+  let titleIcon;
+  if (icon) {
+    const src = localAsset(icon['data-asset']);
+    if (!src.startsWith('assets/icon/') || !icon.content || !icon['data-source']) {
+      throw new Error(`Invalid Lake title icon: ${file}`);
+    }
+    titleIcon = { src, alt: icon.content, source: icon['data-source'] };
+  }
   return {
-    file, title: decode(match[1]), body: source.slice(match[0].length).trimEnd(),
+    file, title: decode(match[1]), titleIcon, body: source.slice(match[0].length).trimEnd(),
+    assets: lakeAssets(source),
     readingMinutes: readingTime === undefined ? undefined : Number(readingTime),
   };
 }
 
-type LakeSource = Awaited<ReturnType<typeof readLake>>;
+export type LakeSource = Awaited<ReturnType<typeof readLake>>;
 
-export async function renderLake({ file, body: source }: LakeSource, renderMath: MathRenderer) {
-  // Source references include their use; published image URLs stay flat.
-  const assets = lakeAssets(source);
+export async function renderLake({ file, body: source, assets }: LakeSource, renderMath: MathRenderer) {
   const body = bindMathPunctuation(source);
   const fragments: string[] = [];
   const opening = /<card\b[^>]*>/g;

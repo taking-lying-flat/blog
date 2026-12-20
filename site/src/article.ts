@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { escape, type ArticleRoute } from './html.ts';
-import { readLake, renderLake } from './lake.ts';
+import { readLake, renderLake, type LakeSource } from './lake.ts';
 import { adaptor, type MathRenderer } from './math.ts';
 import type { ArticleEntry } from './catalog.ts';
 import type { LiteElement, LiteNode } from '@mathjax/src/js/adaptors/lite/Element.js';
@@ -107,7 +107,7 @@ function namespaceMathJaxEquationAnchors(content: string, slug: string) {
   );
 }
 
-export type PostInfo = ArticleEntry & { title: string; route: ArticleRoute };
+export type PostInfo = ArticleEntry & Pick<LakeSource, 'title' | 'titleIcon'> & { route: ArticleRoute };
 export type PostSummary = PostInfo & { readingMinutes: number };
 
 export async function openArticle(root: string, entry: ArticleEntry) {
@@ -115,6 +115,7 @@ export async function openArticle(root: string, entry: ArticleEntry) {
   const info: PostInfo = {
     ...entry, route: `posts/${entry.slug}/`,
     title: plainTitle(lake.title).replace(/\s*-\s*([IVXLCDM]+)$/u, ' $1'),
+    titleIcon: lake.titleIcon,
   };
   return { info, lake };
 }

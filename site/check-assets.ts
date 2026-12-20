@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import catalog from './posts.ts';
-import { lakeAssets, localAsset, readLake } from './src/lake.ts';
+import { localAsset, readLake } from './src/lake.ts';
 
 const root = path.resolve(import.meta.dirname, '../../../..');
 const directory = path.join(root, 'assets/articles');
@@ -30,8 +30,8 @@ for (const file of lakes) {
 }
 for (const file of registered) {
   try {
-    const { body } = await readLake(file);
-    for (const asset of lakeAssets(body)) {
+    const { assets } = await readLake(file);
+    for (const asset of assets) {
       used.add(asset);
       if (!available.has(asset)) problems.push('Missing image: ' + asset + ' in ' + path.relative(root, file));
     }

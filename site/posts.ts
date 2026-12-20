@@ -11,7 +11,7 @@ const posts: ArticleEntry[] = [
   },
   {
     file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
-    slug: "kernel-and-compiler",
+    slug: "mooncake",
     category: "issues",
     date: "2026-12-14",
     tags: ["Expert Parallelism"],

@@ -13,7 +13,7 @@
 
 正文放 `lakes/<主题>/*.lake`，文章与章节开头、目录中的机构或模型图标放 `assets/articles/icon/`，正文插图按用途放 `assets/articles/<分类>/`，背景图与头像放 `assets/site/`。插图分类为 `model`（模型结构）、`diagram`（流程与布局）、`table`（表格）、`chart`（数据图表）、`example`（案例与代码、原文截图）。混合图按主要用途分类，文章资源按内容哈希去重；`keep-digging/` 独立维护。
 
-文章只支持当前 Lake 格式，不维护旧格式回退、Markdown 导出、旧网址别名或重定向；格式调整时同步更新 Lake 源文件。
+全站[禁止任何形式的向前兼容和向后兼容](.agents/skills/blog-writing/SKILL.md#禁止兼容)。变更时一次性更新所有引用和调用方，删除旧实现。网址直接替换，不保留旧地址或重定向。文章只使用当前 Lake 格式，不提供 Markdown 导出。
 
 页面、内容或构建器改动后，在仓库根目录运行 `npm --prefix site run build`，验证受影响的功能。仅整理仓库文档、技能或核对已发布样式时无需构建。
 

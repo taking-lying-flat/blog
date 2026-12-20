@@ -1,10 +1,17 @@
 import { escape, renderPage } from './html.ts';
+import { publishedAsset } from './lake.ts';
 import type { AssetVersion } from './assets.ts';
 import type { CategoryGroup } from './catalog.ts';
 import type { Post, PostInfo, PostSummary } from './article.ts';
 
 const dates = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
 const metadata = (post: PostSummary) => `<time datetime="${post.date}">${dates.format(new Date(post.date))}</time><span>约 ${post.readingMinutes} 分钟</span>`;
+
+function renderTitle({ title, titleIcon }: PostInfo, directory: string) {
+  if (!titleIcon) return escape(title);
+  const { src, alt, source } = titleIcon;
+  return `<img class="title-icon" src="${escape(directory + publishedAsset(src))}" alt="${escape(alt)}" data-source="${escape(source)}">${escape(title)}`;
+}
 
 // Keep ambient movement in the gutters, clear of the reading column.
 const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, sideIndex) => {
@@ -34,7 +41,7 @@ export function renderHome(categories: CategoryGroup<PostSummary>[], version: As
       return `<section class="post-group" data-category="${id}" aria-labelledby="category-${id}">
       <div class="post-group-heading"><h2 id="category-${id}">${escape(title)}</h2><span>${categoryPosts.length} 篇</span></div>
       <div class="post-list">${categoryPosts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
-      <h3><a href="${post.route}">${escape(post.title)}</a></h3>
+      <h3><a href="${post.route}">${renderTitle(post, post.route)}</a></h3>
       <footer class="entry-footer">
         <div class="entry-details">
           <div class="post-meta">${metadata(post)}</div>
@@ -51,11 +58,13 @@ export function renderHome(categories: CategoryGroup<PostSummary>[], version: As
 export function renderPost({ info: post, content, toc }: Post, group: readonly { info: PostInfo }[], index: number, version: AssetVersion) {
   const previous = group.at(index - 1)!.info;
   const next = group[(index + 1) % group.length]!.info;
+  const previousRoute = `../${previous.slug}/`;
+  const nextRoute = `../${next.slug}/`;
   return renderPage({
     title: `${post.title} · Blog`, description: post.description, route: post.route, version,
     body: `<article class="post-single" data-post="${escape(post.slug)}">
       <header class="post-header">
-        <h1>${escape(post.title)}</h1>
+        <h1>${renderTitle(post, '')}</h1>
         <div class="post-meta">${metadata(post)}<span>taking-lying-flat</span></div>
       </header>
       <div class="lake-document">${content}</div>
@@ -63,8 +72,8 @@ export function renderPost({ info: post, content, toc }: Post, group: readonly {
         <div class="post-topics" aria-label="文章主题">${post.tags.map((tag) => `<span>${escape(tag)}</span>`).join('')}</div>
         <div class="post-actions"><a href="#top">返回顶部 ↑</a></div>
         ${group.length > 1 ? `<nav class="post-pagination" aria-label="同类文章翻页">
-          <a href="../${previous.slug}/"><span>← 上一篇</span>${escape(previous.title)}</a>
-          <a class="post-next" href="../${next.slug}/"><span>下一篇 →</span>${escape(next.title)}</a>
+          <a href="${previousRoute}"><span>← 上一篇</span>${renderTitle(previous, previousRoute)}</a>
+          <a class="post-next" href="${nextRoute}"><span>下一篇 →</span>${renderTitle(next, nextRoute)}</a>
         </nav>` : ''}
         <a class="back-link" href="../../">← 全部文章</a>
       </footer>

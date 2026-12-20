@@ -61,5 +61,5 @@ export async function copySiteAssets(root: string, output: string) {
     `${mathFont.name} ${mathFont.version}\n${mathFont.repository.url}\nLicense: ${mathFont.license}\n\n` +
     await readFile(path.join(root, 'node_modules/@mathjax/src/LICENSE'), 'utf8'));
   await copyFile(path.join(root, 'node_modules/@shikijs/themes/LICENSE'), path.join(target, 'licenses/Shiki.txt'));
-  await copyFile(path.join(root, 'licenses/GitHubTheme.txt'), path.join(target, 'licenses/GitHubTheme.txt'));
+  await cp(path.join(root, 'licenses'), path.join(target, 'licenses'), { recursive: true });
 }
