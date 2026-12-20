@@ -10,7 +10,7 @@ const metadata = (post: PostSummary) => `<time datetime="${post.date}">${dates.f
 function renderTitle({ title, titleIcon }: PostInfo, directory: string) {
   if (!titleIcon) return escape(title);
   const { src, alt, source } = titleIcon;
-  return `<img class="title-icon" src="${escape(directory + publishedAsset(src))}" alt="${escape(alt)}" data-source="${escape(source)}">${escape(title)}`;
+  return `<img class="title-icon" src="${escape(directory + publishedAsset(src))}" alt="${escape(alt)}" aria-hidden="true" data-source="${escape(source)}">${escape(title)}`;
 }
 
 // Keep ambient movement in the gutters, clear of the reading column.
@@ -45,7 +45,7 @@ export function renderHome(categories: CategoryGroup<PostSummary>[], version: As
       <footer class="entry-footer">
         <div class="entry-details">
           <div class="post-meta">${metadata(post)}</div>
-          <ul class="entry-topics" aria-label="文章主题">${post.tags.map((tag) => `<li>${escape(tag)}</li>`).join('')}</ul>
+          <ul class="entry-topics" aria-label="文章主题">${post.tags.map((tag) => `<li${tag.startsWith('#') ? ' class="reference"' : ''}>${escape(tag)}</li>`).join('')}</ul>
         </div>
         <svg class="entry-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </footer>

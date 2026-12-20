@@ -67,7 +67,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root[data-color-mode="auto"] { color-scheme: dark; }
-  :root[data-color-mode="auto"] .title-icon { filter: invert(1); }
+  :root[data-color-mode="auto"] .title-icon { filter: invert(1); mix-blend-mode: screen; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 32px; }
@@ -99,9 +99,10 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.45; }
 h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .post-header { margin: var(--post-title-margin-before) 0 var(--post-title-margin-after); padding-bottom: 26px; }
 .post-header h1 { font-family: var(--article-serif); text-align: center; text-wrap: balance; }
-.paper-logo, .title-icon { display: inline-block; width: 1.1em; height: 1.1em; margin-inline-end: .3em; vertical-align: -.15em; object-fit: contain; }
-.paper-logo { border-radius: .15em; background: #fff; }
-[data-color-mode="dark"] .title-icon { filter: invert(1); }
+.paper-logo, .title-icon { display: inline-block; width: 1.1em; height: 1.1em; margin-inline-end: .3em; vertical-align: -.15em; }
+.paper-logo { object-fit: contain; border-radius: .15em; background: #fff; }
+.title-icon { object-fit: cover; object-position: left; mix-blend-mode: multiply; }
+[data-color-mode="dark"] .title-icon { filter: invert(1); mix-blend-mode: screen; }
 .post-header .post-meta { margin-top: 18px; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .post-meta > * + *::before { content: "·"; margin: 0 9px; }
@@ -263,7 +264,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .entry-footer .post-meta > * + *::before { margin-inline: 7px; }
 .entry-topics { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 0; padding: 0; list-style: none; }
 .entry-topics li { color: var(--muted); font-size: 11px; line-height: 1.8; }
-.entry-topics li::before { content: "#"; margin-right: 3px; opacity: .65; }
+.entry-topics li:not(.reference)::before { content: "#"; margin-right: 3px; opacity: .65; }
 .entry-arrow { flex: none; color: var(--muted); transition: transform .18s ease; }
 .post-entry:focus-within h3 a, .post-entry:focus-within .entry-arrow { color: var(--category-ink); }
 @media (hover: hover) {
