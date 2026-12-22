@@ -6,8 +6,8 @@ const posts: ArticleEntry[] = [
     slug: "ms-swift",
     category: "issues",
     date: "2026-12-19",
-    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA", "MuonClip", "DDP"],
-    description: "ms-swift #9841 的 Liger GKD 教师输入与模型选择，以及 #9901 中 MuonClip 在 DDP 梯度同步后仍出现 Q、K 权重分歧的原因与修复",
+    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA", "MuonClip", "DDP", "Newton–Schulz", "Nesterov"],
+    description: "ms-swift #9841 的 Liger GKD 教师输入与模型选择、#9901 的 MuonClip 跨 rank 峰值同步，以及 #10341 中 Nesterov 更新顺序对奇异值和参数更新尺度的影响",
   },
   {
     file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
