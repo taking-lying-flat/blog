@@ -129,7 +129,8 @@
 <section class="lake-revised-section">
 <h1 id="ms-swift-9947">🐋 <a href="https://github.com/modelscope/ms-swift/pull/9947">ms-swift #9947</a> — Megatron GRPO Vocab-Parallel Gradient Errors</h1>
 <p>在 GRPO 训练中，策略模型根据采样 token 的对数概率和优势信号计算策略梯度。采用张量并行（Tensor Parallelism，TP）时，语言模型输出层沿词表维度切分。<strong style="color: #007CB8">目标 token 只属于一个词表分片，但它的对数概率依赖所有分片上的 logits</strong></p>
-<p>旧版 <span class="english-term">ms-swift</span> 的 Megatron GRPO 训练器三次调用 <code>torch.distributed.all_reduce()</code>，前向计算的对数概率和策略损失均正确。<strong style="color: #DC2626">但 Autograd 计算图只保留本地求导关系，跨 rank 的梯度传播在归约处中断</strong>，导致策略梯度计算错误</p>
+<p>旧版 <span class="english-term">ms-swift</span> 的 Megatron GRPO 训练器通过三次 <span class="english-term">All-Reduce</span> 得到正确的对数概率和策略损失。然而，<strong style="color: #DC2626">前向传播中的跨 rank 数值依赖并未体现在 Autograd 计算图中</strong>。反向传播沿各 rank 的本地计算图逐级求导，遗漏来自其他分片的偏导贡献，导致策略梯度计算错误</p>
+<p><a class="english-term" href="https://github.com/modelscope/ms-swift/pull/9947">PR #9947</a> 改用 Megatron Core 的词表并行交叉熵。前向仍执行三次 <span class="english-term">All-Reduce</span>，各 rank 保存全局归一化后的本地 Softmax 概率。<strong style="color: #16803C">自定义 <code>backward()</code> 利用这些概率和目标位置直接计算交叉熵对本地 logits 的解析梯度</strong>，再乘以上游梯度，无需额外的反向集合通信</p>
 <h2 id="grpo-vocab-log-softmax">🦋 Vocabulary-Parallel Log-Softmax</h2>
 <p>设输出层权重为<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-1%22%2C%22code%22%3A%22W%5C%5Cin%5C%5Cmathbb%20R%5E%7BV%5C%5Ctimes%20d%7D%22%7D"></card>，其中<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-2%22%2C%22code%22%3A%22V%22%7D"></card>为词表大小，<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-3%22%2C%22code%22%3A%22d%22%7D"></card>为隐藏维度。将词表均分为<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-4%22%2C%22code%22%3A%22P%22%7D"></card>个分片，第<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-5%22%2C%22code%22%3A%22r%22%7D"></card>个 rank 持有词表区间<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-6%22%2C%22code%22%3A%22%5C%5Cmathcal%20V_r%22%7D"></card>对应的权重<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-9%22%2C%22code%22%3A%22W%5E%7B(r)%7D%5C%5Cin%5C%5Cmathbb%20R%5E%7B(V%2FP)%5C%5Ctimes%20d%7D%22%7D"></card>。给定隐藏状态<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-7%22%2C%22code%22%3A%22h%22%7D"></card>，各 rank 独立计算局部 logits<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-8%22%2C%22code%22%3A%22z%5E%7B(r)%7D%3DW%5E%7B(r)%7Dh%22%7D"></card>。采样 token<card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-inline-10%22%2C%22code%22%3A%22y%22%7D"></card>的对数概率为</p>
 <div class="lake-equation-row"><card type="inline" name="math" value="data:%7B%22id%22%3A%22grpo-vocab-logp%22%2C%22code%22%3A%22%5C%5Cboxed%7B%5C%5Clog%20p_y%3Dz_y-%5C%5Clog%5C%5Csum_%7Bj%3D1%7D%5E%7BV%7De%5E%7Bz_j%7D%3Dz_y-%5C%5Coperatorname%7BLSE%7D(z)%7D%22%7D"></card><span class="lake-equation-number">(1)</span></div>
@@ -144,7 +145,7 @@
 <h2 id="grpo-cross-rank-autograd">🐞 Cross-Rank Autograd and Policy Gradients</h2>
 <p>各 rank 独立构建计算图。在 PyTorch 2.12.1 Eager 模式下，三次调用 <code>torch.distributed.all_reduce()</code> 均未改变张量的 <code>grad_fn</code></p>
 <div class="table-scroll" role="region" aria-label="三次 All-Reduce 前后的 grad_fn 对照" tabindex="0">
-<table>
+<table class="centered-table">
 <thead><tr><th scope="col">归约操作</th><th scope="col">本地张量</th><th scope="col">归约前 <code>grad_fn</code></th><th scope="col">归约后 <code>grad_fn</code></th></tr></thead>
 <tbody>
 <tr><th scope="row">全局最大值（MAX）</th><td><code>logits_max</code></td><td><code>MaxBackward0</code></td><td><code>MaxBackward0</code></td></tr>
