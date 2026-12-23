@@ -6,8 +6,8 @@ const posts: ArticleEntry[] = [
     slug: "ms-swift",
     category: "issues",
     date: "2026-12-19",
-    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA", "MuonClip", "DDP", "Newton–Schulz", "Nesterov"],
-    description: "ms-swift #9841 的 Liger GKD 教师输入与模型选择、#9901 的 MuonClip 跨 rank 峰值同步，以及 #10341 中 Nesterov 更新顺序对奇异值和参数更新尺度的影响",
+    tags: ["GKD", "OPSD", "Liger Kernel", "LoRA", "MuonClip", "DDP", "Newton–Schulz", "Nesterov", "Megatron", "GRPO", "Tensor Parallelism"],
+    description: "ms-swift #9841 的 Liger GKD 教师输入与模型选择、#9901 的 MuonClip 跨 rank 峰值同步、#10341 的 Nesterov 更新顺序，以及 #9947 的 Megatron GRPO 词表并行梯度修复",
   },
   {
     file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
