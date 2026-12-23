@@ -1,6 +1,6 @@
 <!doctype lake><title>Mooncake</title><meta name="doc-version" content="1"><meta name="title-icon" content="Mooncake" data-asset="assets/icon/ed2f1576d1d9b1f8d34d9afccf0483fa.png" data-source="https://github.com/kvcache-ai/Mooncake/blob/2e4f2c8fbf63d78d2f9594e59e4504b3d5f488af/image/mooncake-icon.png">
 <section class="lake-revised-section">
-<h1 id="mooncake-6128"><a href="https://github.com/kvcache-ai/Mooncake/pull/6128" aria-label="Mooncake PR #6128">#6128</a></h1>
+<h1 id="mooncake-6128">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6128">Mooncake #6128</a> — MUSA Dispatch Hang at Top-17</h1>
 <p>Mooncake EP 启动 Dispatch 时，<strong style="color: #007CB8">CPU 端的启动器（Launcher）</strong>确定每个线程块（Block）的 warp group 数，<strong style="color: #007CB8">GPU 端的内核（Kernel）</strong>按组分配发送和计数任务。启动器需要按内核的分工配置线程，<strong>保证预留计数组后，每个路由槽位都有对应的发送 warp</strong></p>
 <p><strong style="color: #DC2626">旧启动器按 1 个 warp 预留计数资源，MUSA 内核实际预留整组 4 个 warp。以 256 个专家、56 个 SM 为例，每个 Block 的 20 个 warp 中只有 16 个能发送。<span class="english-term">top-17</span> 下，第 17 项若有效，就会计入应发数量，却没有对应的发送 warp。Dispatch 因等待条件不可达而永久挂起（Hang）</strong></p>
 <p>路由槽位遗漏 → 完成计数缺失 → <strong style="color: #DC2626">发送线程无限自旋</strong> → 数量通知无法发出 → Dispatch 无法完成 → 专家计算与 Combine 无法继续</p>
@@ -50,7 +50,7 @@
 <p>每组首个 warp 的 lane 0 通过 <code>atomicAdd(counter, 0)</code> 轮询对应专家的完成计数。只有计数达到 2048，线程才能退出循环并向目标 rank 发布数量通知。<strong style="color: #DC2626">本地轮询没有超时分支，计数不足时通知线程会一直自旋</strong>。接收端的 <code>timeout_ticks</code> 无法解除发送端的等待</p>
 </section>
 <section class="lake-revised-section">
-<h1 id="mooncake-6243"><a href="https://github.com/kvcache-ai/Mooncake/pull/6243" aria-label="Mooncake PR #6243">#6243</a></h1>
+<h1 id="mooncake-6243">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6243">Mooncake #6243</a> — Incomplete Pre-Waits in MUSA Combine</h1>
 <p>在混合专家（MoE）层中，每个专家都是一个具有独立参数的前馈网络。路由器根据 token 的隐藏状态选出多个专家，并将专家编号和对应的权重记录在路由表中。<strong>每个有效路由项对应一个 token 和一个处理该 token 的专家</strong></p>
 <p>采用<strong style="color: #007CB8">专家并行（Expert Parallelism，EP）</strong>时，模型的专家分布在多块 GPU 上。最初持有 token 的 GPU 称为来源 GPU。<strong>Dispatch</strong> 将该 token 的隐藏状态分发给路由器选中的专家。各专家以相同的隐藏状态为输入，独立计算各自的输出向量</p>
 <p>远端专家完成计算时，输出向量仍在该专家所在 GPU 的显存中。<strong>Combine</strong> 将这些向量传回来源 GPU 的接收缓冲区。由于专家的计算和传输耗时不同，同一 token 的各路输出可能先后到达。来源 GPU 按路由权重对这些向量加权求和，这一过程称为<strong>归约</strong></p>

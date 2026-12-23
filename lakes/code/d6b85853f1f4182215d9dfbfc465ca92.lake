@@ -1,5 +1,5 @@
 <!doctype lake><title>TM-ROPE and Variable-Length Attention</title><meta name="doc-version" content="1"><section class="lake-revised-section" data-color-mode="light" data-light-theme="light_tritanopia">
-<h1 id="transformers-45902"><a href="https://github.com/huggingface/transformers/issues/45902" aria-label="Transformers Issue #45902">#45902</a></h1>
+<h1 id="transformers-45902">🐋 <a href="https://github.com/huggingface/transformers/issues/45902">Transformers #45902</a> — Uninitialized RoPE Frequencies</h1>
 <p><strong>Symptom。</strong>参考模型前向产生 <code>NaN</code>，训练日志报出 <strong style="color: #DC2626"><code>policy_kl: nan</code></strong>。排查发现 RoPE 逆频率异常，错误在旋转后的 Q/K 进入注意力计算之前已经出现。定位时应沿频率、旋转角与正弦余弦逐步检查，区分首先产生异常的中间量与后续受污染的注意力输出</p>
 <p><strong>Trigger。</strong>模型在 <code>meta</code>（PyTorch 虚拟设备，只记录形状、类型等元数据，不分配元素存储）构造，经 <code>to_empty</code> 分配存储。自定义加载器未恢复 RoPE 缓冲区，或在同步与 offload 中将其替换为空张量，首次前向遂读取未初始化数值；模型结构与参数形状正确仍可伴随无效频率</p>
 <p><strong>Root Cause。</strong><code>to_empty</code> 分配存储，不初始化频率；两份逆频率以 <code>persistent=False</code> 注册，检查点不会自动恢复。缓冲区随设备迁移、同步，频率须按配置写入。<strong style="color: #DC2626">权重加载成功、缺失键列表为空，均不能证明频率正确</strong>；改写 <code>module._buffers</code> 可绕过初始化钩子，维护者归因于外部加载</p>
@@ -26,7 +26,7 @@
 <p>报告涉及的 SkyRL v0.2.0 使用 FSDP2 加载参考模型。加载权重后，非零 rank 先用 <code>torch.empty</code> 分配接收区，再由 <code>dist.broadcast</code> 将 rank 0 的缓冲区内容写入其中。同步后，各进程持有的频率取决于广播源。随后若执行 CPU offload，卸载函数会将仍在 <code>meta</code> 上的缓冲区替换为 <code>torch.empty(..., device="cpu")</code>。这次赋值只更新张量引用，后续设备迁移也只复制其中已有的内容</p>
 <p>报告在参考进程前向时读到 <code>inv_freq</code> 的 32 项均约为 <strong>−1.47 × 10³⁴</strong>。该观测确认旋转前频率已异常，尚不能定位最早出错的加载环节。该频率本身仍是有限的 FP32 数，乘以约 2.3 万的位置编号后，<strong style="color: #DC2626">乘积才溢出</strong>。随后正弦、余弦产生 <code>NaN</code>，经 Q/K 传入注意力计算，表现为 <strong><code>policy_kl: nan</code></strong>。若某项频率恰为零，对应通道在任何位置的旋转角均为零，即使输出保持有限，该通道也无法编码位置差异</p>
 </section><section class="lake-revised-section" data-color-mode="light" data-light-theme="light_tritanopia">
-<h1 id="transformers-44910"><a href="https://github.com/huggingface/transformers/issues/44910" aria-label="Transformers Issue #44910">#44910</a></h1>
+<h1 id="transformers-44910">🦉 <a href="https://github.com/huggingface/transformers/issues/44910">Transformers #44910</a> — Varlen Attention Out-of-Bounds Access</h1>
 <p><strong>Symptom。</strong>256-token 输入触发 <code>CUDA illegal memory access</code>。Q 为 <code>[256, 16, 256]</code>，查询边界却为 <strong style="color: #DC2626"><code>[0, 256, 512, 768]</code></strong>，结束偏移越界</p>
 <p><strong>Trigger。</strong>启用 FlashAttention 2 后，解码层把 <code>[3, B, L]</code> 三轴旋转坐标传入二维序号边界推断接口，单样本 batch 被误判为 packed sequence</p>
 <p><strong>Root Cause。</strong><code>_is_packed_sequence</code> 按 <code>[B, L]</code> 读取位置表维度，后续 <code>prepare_fa_kwargs_from_position_ids</code> 将三个坐标平面展平。在该输入中，三组归零位置形成三条伪序列，结束偏移达到 768；<strong style="color: #DC2626">位置坐标轴被误当作额外 token，Q/K/V 本身仍只有 256 行</strong></p>
