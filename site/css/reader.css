@@ -144,6 +144,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   .code-block { margin-inline: max(0px, calc(2rem - (100cqi - 100%))) 2rem; }
   .code-block { margin-block: 1.2em; }
   .lake-document .centered-table { margin-block: 1em; }
+  .lake-document table.centered-table.wide { width: min(900px, calc(100% - 4rem)); }
 }
 .code-block {
   overflow: hidden;
