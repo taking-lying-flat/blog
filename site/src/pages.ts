@@ -25,6 +25,7 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
 
 const listingDescriptions: Record<ListingRoute, string> = {
   '': '关于模型、论文与源码的技术笔记。',
+  'rollouts/': '强化学习、策略优化、偏好学习与在线策略蒸馏的论文笔记。',
   'diffusers/': '扩散模型、流匹配与生成模型训练的论文笔记。',
   'upstream/': '开源项目的问题分析与修复记录。',
 };

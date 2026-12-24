@@ -5,12 +5,17 @@ const categories = [
   { id: 'speculative-decoding', title: 'Speculative Decoding' },
   { id: 'infra', title: 'AI Infra' },
   { id: 'model-efficiency', title: 'Model Efficiency' },
-  { id: 'policy', title: 'Policy Optimization' },
-  { id: 'diffusers', title: 'Diffusers' },
+  { id: 'rollouts', title: 'Rollouts', standalone: true },
+  { id: 'diffusers', title: 'Diffusers', standalone: true },
   { id: 'ai-systems', title: 'AI SYSTEMS' },
-  { id: 'upstream', title: 'Upstream' },
+  { id: 'upstream', title: 'Upstream', standalone: true },
 ] as const;
+export const standaloneCategories = categories.filter(category => 'standalone' in category);
 type Category = typeof categories[number]['id'];
+type Standalone = typeof standaloneCategories[number]['id'];
+type StandaloneSource = {
+  [K in Standalone]: { category: K; file: `../${K}/${string}.lake` }
+}[Standalone];
 export type ArticleEntry = {
   slug: string;
   categoryOrder?: number;
@@ -18,13 +23,13 @@ export type ArticleEntry = {
   description: string;
   tags: string[];
 } & (
-  | { category: 'diffusers'; file: `../diffusers/${string}.lake` }
-  | { category: 'upstream'; file: `../upstream/${string}.lake` }
-  | { category: Exclude<Category, 'diffusers' | 'upstream'>; file: `../papers/${string}/${string}.lake` }
+  | StandaloneSource
+  | { category: Exclude<Category, Standalone>; file: `../papers/${string}/${string}.lake` }
 );
 
 export function listingRoute(category: Category) {
-  return category === 'diffusers' || category === 'upstream' ? `${category}/` as const : '';
+  const section = standaloneCategories.find(({ id }) => id === category);
+  return section ? `${section.id}/` as const : '';
 }
 
 export interface CategoryGroup<T> { id: Category; title: string; posts: T[] }

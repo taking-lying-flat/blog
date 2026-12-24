@@ -230,7 +230,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .home-page [data-category="speculative-decoding"] { --category-ink: #aa4c2b; --category-border: #e5bea8; --category-bg: #fff7f1; }
 .home-page [data-category="infra"] { --category-ink: #65733a; --category-border: #cbd3b3; --category-bg: #f8faf2; }
 .home-page [data-category="model-efficiency"] { --category-ink: #337253; --category-border: #b8d8c4; --category-bg: #f2faf5; }
-.home-page [data-category="policy"] { --category-ink: #1e7485; --category-border: #accfd6; --category-bg: #f3fafc; }
+.home-page [data-category="rollouts"] { --category-ink: #1e7485; --category-border: #accfd6; --category-bg: #f3fafc; }
 .home-page [data-category="diffusers"] { --category-ink: #7950ad; --category-border: #d0bce6; --category-bg: #faf7fe; }
 .home-page [data-category="upstream"] { --category-ink: #a35b18; --category-border: #e3c29f; --category-bg: #fff9f2; }
 [data-color-mode="dark"] .home-page [data-category="reports"] { --category-ink: #eca8bc; --category-border: #704052; --category-bg: #2a1920; }
@@ -240,7 +240,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 [data-color-mode="dark"] .home-page [data-category="speculative-decoding"] { --category-ink: #f6b194; --category-border: #80533f; --category-bg: #2d201b; }
 [data-color-mode="dark"] .home-page [data-category="infra"] { --category-ink: #c4d59a; --category-border: #586441; --category-bg: #21271a; }
 [data-color-mode="dark"] .home-page [data-category="model-efficiency"] { --category-ink: #a2d9b6; --category-border: #406c51; --category-bg: #17291e; }
-[data-color-mode="dark"] .home-page [data-category="policy"] { --category-ink: #8ed0df; --category-border: #3a6470; --category-bg: #16262c; }
+[data-color-mode="dark"] .home-page [data-category="rollouts"] { --category-ink: #8ed0df; --category-border: #3a6470; --category-bg: #16262c; }
 [data-color-mode="dark"] .home-page [data-category="diffusers"] { --category-ink: #cfadf5; --category-border: #604577; --category-bg: #211a2b; }
 [data-color-mode="dark"] .home-page [data-category="upstream"] { --category-ink: #eeb779; --category-border: #775332; --category-bg: #292017; }
 .home-page [data-category="all"] { --category-ink: var(--ink); --category-border: var(--line); --category-bg: var(--surface); }
@@ -285,12 +285,14 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .skip-link { position: fixed; top: -100px; left: 16px; background: var(--page); padding: 12px; z-index: 3; }
 .skip-link:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-@media (max-width: 600px) {
+@media (max-width: 660px) {
   :where(body:not(.post-page-shell)) .nav { min-height: 70px; padding: 12px 20px; gap: 6px; }
   :where(body:not(.post-page-shell)) .logo { gap: 5px; }
   :where(body:not(.post-page-shell)) .logo > a { padding-inline: 10px; font-size: 20px; }
   :where(body:not(.post-page-shell)) .menu { gap: 3px; font-size: 12px; }
   :where(body:not(.post-page-shell)) .menu a { padding-inline: 6px; }
+}
+@media (max-width: 600px) {
   :where(body:not(.post-page-shell)) .main { padding: 15px 20px 38px; }
   :where(body:not(.post-page-shell)) h1 { font-size: 28px; }
   .home-page { padding-top: 26px; padding-bottom: 40px; }
@@ -303,8 +305,15 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   :where(body:not(.post-page-shell)) .site-footer { min-height: 166px; padding-top: 88px; padding-bottom: 20px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; }
   :where(body:not(.post-page-shell)) .footer-art { height: 150px; }
 }
-@media (max-width: 440px) {
+@media (max-width: 510px) {
   :where(body:not(.post-page-shell)) .menu { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 390px) {
+  :where(body:not(.post-page-shell)) .menu a { padding-inline: 3px; }
+}
+@media (max-width: 359px) {
+  :where(body:not(.post-page-shell)) .nav { padding-inline: 12px; }
+  :where(body:not(.post-page-shell)) .menu { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .post-entry, .entry-arrow { transition: none; }

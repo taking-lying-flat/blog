@@ -60,7 +60,7 @@
 - [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323) — ICLR 2023
 - [GPTAQ: Efficient Finetuning-Free Quantization for Asymmetric Calibration](https://proceedings.mlr.press/v267/li25dn.html) — ICML 2025
 
-## Policy Optimization
+## Rollouts
 
 - [Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/a797c2d2e0c1fdabf4d1ab8cd0b465c6-Abstract-Conference.html) — NeurIPS 2025
 - [The Flexibility Trap: Rethinking the Value of Arbitrary Order in Diffusion Language Models](https://proceedings.mlr.press/v306/ni26e.html) — ICML 2026
