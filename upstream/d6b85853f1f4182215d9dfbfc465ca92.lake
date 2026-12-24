@@ -1,24 +1,11 @@
 <!doctype lake><title>Hugging Face Transformers</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <h1 id="transformers-45902">🐋 <a href="https://github.com/huggingface/transformers/issues/45902">Transformers #45902</a> — Uninitialized RoPE Frequencies</h1>
-<p>SkyRL 训练日志中出现 <strong style="color: #DC2626"><code>policy_kl: nan</code></strong>。回溯参考模型的前向计算，Qwen3.5 MoE 的旋转位置编码（RoPE）在计算正弦和余弦时就已产生 <code>NaN</code>。此时 Query 和 Key 尚未进入注意力计算，异常可以追溯到旋转角所依赖的<strong style="color: #007CB8">逆频率缓冲区</strong></p>
-<p>模型先在 <code>meta</code> 设备上构造，再通过 <code>to_empty()</code> 分配存储。RoPE 的两份逆频率均以 <code>persistent=False</code> 注册，检查点中没有对应的数值。<strong style="color: #DC2626">即使模型权重全部加载成功，首次前向仍可能读到未经初始化的逆频率</strong>。Transformers 维护者将问题定位到外部加载流程，标准初始化流程会按模型配置重建这两份缓冲区</p>
+<p>SkyRL 训练日志中出现 <strong style="color: #DC2626"><code>policy_kl: nan</code></strong>。回溯参考模型的前向计算发现，Qwen3.5 MoE 的<strong style="color: #007CB8">旋转位置编码（RoPE）</strong>在计算正弦和余弦时就已产生 <code>NaN</code>，此时 Query 和 Key 尚未进入注意力计算。模型先在 <code>meta</code> 设备上构造，再通过 <code>to_empty()</code> 分配存储。两份逆频率缓冲区均以 <code>persistent=False</code> 注册，检查点中没有对应的数值。<strong style="color: #DC2626">即使模型权重全部加载成功，首次前向仍可能读到未经初始化的逆频率</strong>。Transformers 维护者指出，外部加载器需要像标准初始化流程一样，按模型配置重建这两份缓冲区</p>
 <h2 id="rotary-frequency-buffers">🐝 Rotary Frequency Buffers</h2>
-<p>RoPE 将位置编号与各通道的逆频率相乘，得到旋转角。设参与旋转的维度为 <code>d</code>，默认 RoPE 的第 <code>i</code> 项逆频率为 <code>rope_theta ** (-2*i/d)</code>，从 1 开始按固定比例递减。<code>Qwen3_5MoeTextRotaryEmbedding</code> 将计算结果注册为 <strong style="color: #007CB8"><code>inv_freq</code></strong>，再通过 <code>clone()</code> 保存初始副本 <strong style="color: #007CB8"><code>original_inv_freq</code></strong>，供动态 RoPE 恢复初始频率</p>
+<p>RoPE 将位置编号与逆频率相乘，得到各通道的旋转角。设旋转维度为 <code>d</code>，默认 RoPE 的第 <code>i</code> 项逆频率为 <code>rope_theta ** (-2*i/d)</code>，从 1 开始按固定比例递减。模块将逆频率注册为 <strong style="color: #007CB8"><code>inv_freq</code></strong>，再用 <code>clone()</code> 保存初始副本 <strong style="color: #007CB8"><code>original_inv_freq</code></strong></p>
 <card type="inline" name="codeblock" value="data:%7B%22id%22%3A%22register-rope-buffers%22%2C%22language%22%3A%22python%22%2C%22code%22%3A%22inv_freq%2C%20self.attention_scaling%20%3D%20rope_init_fn(self.config%2C%20device)%5Cnself.register_buffer(%5C%22inv_freq%5C%22%2C%20inv_freq%2C%20persistent%3DFalse)%5Cnself.register_buffer(%5C%22original_inv_freq%5C%22%2C%20inv_freq.clone()%2C%20persistent%3DFalse)%5Cn%22%2C%22codeDetails%22%3A%7B%22caption%22%3A%22%E6%B3%A8%E5%86%8C%E5%B7%A5%E4%BD%9C%E9%A2%91%E7%8E%87%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%89%AF%E6%9C%AC%22%2C%22sourceLabel%22%3A%22modeling_qwen3_5_moe.py%20%C2%B7%20v5.6.2%20%C2%B7%20%E8%8A%82%E9%80%89%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fhuggingface%2Ftransformers%2Fblob%2Fv5.6.2%2Fsrc%2Ftransformers%2Fmodels%2Fqwen3_5_moe%2Fmodeling_qwen3_5_moe.py%23L100-L103%22%7D%7D"></card>
-<p>在 CPU 或 CUDA 上，<code>register_buffer()</code> 将已有张量登记为模块状态，沿用张量当前的存储和值。<code>clone()</code> 为副本分配独立存储，因此原地更新工作频率时，初始副本仍保留原值。<strong>判断缓冲区能否用于前向计算，需要同时检查存储的分配方式和元素值的来源</strong></p>
-<div class="table-scroll" role="region" aria-label="PyTorch 张量操作的存储和值语义" tabindex="0">
-<table class="centered-table wide">
-<thead><tr><th>操作</th><th>存储关系</th><th>元素值的来源</th></tr></thead>
-<tbody>
-<tr><td><code>register_buffer(name, x)</code></td><td>模块持有 <code>x</code> 的引用</td><td>沿用 <code>x</code> 的当前值，注册时不执行初始化</td></tr>
-<tr><td><code>x.detach()</code></td><td>脱离计算图，与 <code>x</code> 共享存储</td><td>一侧原地写入，另一侧可见</td></tr>
-<tr><td><code>x.clone()</code></td><td>分配独立存储</td><td>复制当前值，后续写入互不影响</td></tr>
-<tr><td><code>torch.empty_like(x)</code></td><td>按 <code>x</code> 的形状和类型分配新存储</td><td>默认不初始化，写入前的数值不可靠</td></tr>
-<tr><td><code>dst.copy_(src)</code></td><td>复用 <code>dst</code> 的存储</td><td>将 <code>src</code> 的值转换为目标类型后写入</td></tr>
-</tbody>
-</table>
-</div>
+<p>在 CPU 或 CUDA 上，<code>register_buffer()</code> 直接引用 <code>rope_init_fn()</code> 返回的张量，<code>clone()</code> 则将初始频率复制到独立的存储中。因此，动态 RoPE 原地更新 <code>inv_freq</code> 时，<strong>初始副本仍保留原值，供后续恢复频率使用</strong></p>
 <h2 id="rotary-buffer-initialization">🐞 Initialization After Materialization</h2>
 <p>为降低大模型初始化时的内存峰值，加载器可以先在 <a href="https://docs.pytorch.org/docs/2.10/meta.html"><code>meta</code> 设备</a>上构造模型。此时张量只记录形状、步幅和数据类型，<code>inv_freq</code> 和它的副本都没有实际的元素存储。执行 <code>module.to_empty(device="cuda")</code> 时，PyTorch 通过 <code>torch.empty_like()</code> 为参数和缓冲区分配显存，<strong style="color: #DC2626">这一步不会重新调用 <code>rope_init_fn</code> 计算逆频率</strong></p>
 <p>两份缓冲区都能通过 <code>named_buffers()</code> 枚举，但都不随 <code>state_dict()</code> 保存。即使严格加载检查点，<code>missing_keys</code> 也不会提示频率缺失。SkyRL v0.2.0 的 FSDP2 加载流程由 rank 0 广播缓冲区，其他 rank 先分配接收区，再通过 <code>dist.broadcast()</code> 接收数据。<strong>广播只能使各 rank 的数值一致，频率是否正确取决于广播源</strong></p>
