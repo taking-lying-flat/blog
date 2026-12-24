@@ -1,4 +1,4 @@
-<!doctype lake><title>Mooncake</title><meta name="doc-version" content="1"><meta name="title-icon" content="Mooncake" data-asset="assets/icon/ed2f1576d1d9b1f8d34d9afccf0483fa.png" data-source="https://github.com/kvcache-ai/Mooncake/blob/2e4f2c8fbf63d78d2f9594e59e4504b3d5f488af/image/mooncake-icon.png">
+<!doctype lake><title>Mooncake</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <h1 id="mooncake-6128">🐋 <a href="https://github.com/kvcache-ai/Mooncake/pull/6128">Mooncake #6128</a> — MUSA Dispatch Hang at Top-17</h1>
 <p>Mooncake EP 启动 Dispatch 时，<strong style="color: #007CB8">CPU 端的启动器（Launcher）</strong>确定每个线程块（Block）的 warp group 数，<strong style="color: #007CB8">GPU 端的内核（Kernel）</strong>按组分配发送和计数任务。启动器需要按内核的分工配置线程，<strong>保证预留计数组后，每个路由槽位都有对应的发送 warp</strong></p>
