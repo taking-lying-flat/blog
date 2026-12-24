@@ -54,11 +54,11 @@ const posts: ArticleEntry[] = [
   },
   {
     file: "../rollouts/e739c38b834bf72d8025d5e577c63b3a.lake",
-    slug: "policy-insights",
+    slug: "entropy-and-exploration",
     category: "rollouts",
     categoryOrder: 6,
     date: "2026-11-21",
-    description: "Policy Insights：高熵 Token 与 RLVR 推理增益，以及扩散语言模型的生成顺序、灵活性陷阱与 JustGRPO",
+    description: "Entropy and Exploration：高熵 Token 与 RLVR 推理增益，以及扩散语言模型的生成顺序、灵活性陷阱与 JustGRPO",
     tags: ["RLVR", "Token Entropy", "JustGRPO", "Diffusion LLM"],
   },
   {
