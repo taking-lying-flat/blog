@@ -355,7 +355,7 @@ const posts: ArticleEntry[] = [
   },
   {
     file: "../upstream/d6b85853f1f4182215d9dfbfc465ca92.lake",
-    slug: "qwen-rope-and-flashattention-2",
+    slug: "transformers",
     category: "upstream",
     date: "2026-08-30",
     tags: ["#45902", "#44910"],
