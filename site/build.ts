@@ -71,7 +71,7 @@ try {
   const destination = path.join(root, 'dist');
   await rm(destination, { recursive: true, force: true });
   await rename(staging, destination);
-  console.log(`Built ${count} Lake articles, Papers, Upstream, and Keep Digging.`);
+  console.log(`Built ${count} Lake articles, Papers, Diffusers, Upstream, and Keep Digging.`);
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

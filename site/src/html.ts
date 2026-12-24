@@ -1,7 +1,7 @@
 import type { AssetVersion } from './assets.ts';
 
 export type ArticleRoute = `posts/${string}/`;
-export const listingNames = { '': 'Papers', 'upstream/': 'Upstream' } as const;
+export const listingNames = { '': 'Papers', 'diffusers/': 'Diffusers', 'upstream/': 'Upstream' } as const;
 export type ListingRoute = keyof typeof listingNames;
 const navigation = { ...listingNames, 'keep-digging/': 'Keep Digging' };
 type PageOptions = { title: string; description: string; body: string; version: AssetVersion } & (

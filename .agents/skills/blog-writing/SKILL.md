@@ -15,7 +15,7 @@ description: 撰写或修改 taking-lying-flat/blog 的正文、代码讲解、L
 
 ## Lake 与资源
 
-- Papers 正文放 `papers/<主题>/*.lake`，AI SYSTEMS 放 `papers/ai-systems/`。Upstream 的开源问题与修复分析放 `upstream/*.lake`，在 `site/posts.ts` 中使用 `upstream` 分类。文章与章节开头、目录中的机构或模型图标放 `assets/articles/icon/`，正文插图放 `assets/articles/<分类>/`，背景图和头像放 `assets/site/`
+- Papers 正文放 `papers/<主题>/*.lake`，AI SYSTEMS 放 `papers/ai-systems/`。Diffusers 的生成模型笔记放 `diffusers/*.lake`，在 `site/posts.ts` 中使用 `diffusers` 分类。Upstream 的开源问题与修复分析放 `upstream/*.lake`，在 `site/posts.ts` 中使用 `upstream` 分类。文章与章节开头、目录中的机构或模型图标放 `assets/articles/icon/`，正文插图放 `assets/articles/<分类>/`，背景图和头像放 `assets/site/`
 - 插图按用途分为 `model/`（模型架构、网络模块结构）、`diagram/`（算法流程、通信调度、矩阵与 token 布局）、`table/`（实验结果、配置与方法对比表）、`chart/`（曲线、柱状图、散点图、热力图）、`example/`（推理案例、回答、生成效果、代码与原文截图）；混合图按主要用途只归入一类，共用图片只保留一份
 - 新增文章在 `site/posts.ts` 登记源文件与导航。仅移动源文件时同步更新登记路径和 Lake 引用。变更公开网址时按[禁止兼容](#禁止兼容)执行
 - 标题文字写在 `<title>` 中。需要前置图标时，在 Lake 头部添加 `<meta name="title-icon">`，用 `content` 写替代文字，`data-asset` 指向 `assets/icon/` 下的图标，`data-source` 标明来源。首页、文章标题和翻页链接共用这份信息

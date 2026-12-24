@@ -23,6 +23,12 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
   return `<span class="home-sky-gutter home-sky-${side}">${particles}${kind === 'night' ? '<b class="home-meteor"></b>' : ''}</span>`;
 }).join('');
 
+const listingDescriptions: Record<ListingRoute, string> = {
+  '': '关于模型、论文与源码的技术笔记。',
+  'diffusers/': '扩散模型、流匹配与生成模型训练的论文笔记。',
+  'upstream/': '开源项目的问题分析与修复记录。',
+};
+
 export function renderListing(route: ListingRoute, categories: CategoryGroup<PostSummary>[], version: AssetVersion) {
   const root = siteRoot(route);
   const name = listingNames[route];
@@ -32,7 +38,7 @@ export function renderListing(route: ListingRoute, categories: CategoryGroup<Pos
       `<button type="button" data-category="${id}" aria-pressed="false">${escape(title)}</button>`).join('')}</nav>` : '';
   return renderPage({
     title: `${name} · Blog`, route, version,
-    description: route === 'upstream/' ? '开源项目的问题分析与修复记录。' : '关于模型、论文与源码的技术笔记。',
+    description: listingDescriptions[route],
     body: `<div class="home-garden" aria-hidden="true">
     <img class="home-background-day" src="${root}assets/garden-background.png?v=${version('assets/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
     <img class="home-background-night" src="${root}assets/starry-background.png?v=${version('assets/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">

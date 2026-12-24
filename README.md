@@ -81,7 +81,7 @@
 - [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438) — ICLR 2016
 - [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) — arXiv 2017
 
-## Generative Models
+## Diffusers
 
 - [Flow-GRPO: Training Flow Matching Models via Online RL](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3a10c46572628d58cb44fb705f25cbbf-Abstract-Conference.html) — NeurIPS 2025
 - [DiffusionNFT: Online Diffusion Reinforcement with Forward Process](https://proceedings.iclr.cc/paper_files/paper/2026/hash/d8e68ddfe22520b45b8fb8d5cbde5a21-Abstract-Conference.html) — ICLR 2026

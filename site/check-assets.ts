@@ -18,7 +18,7 @@ async function filesIn(directory: string): Promise<string[]> {
 
 const problems: string[] = [];
 const registered = new Set(catalog.map(entry => path.resolve(root, 'site', entry.file)));
-const sources = await Promise.all(['papers', 'upstream'].map(folder => filesIn(path.join(root, folder))));
+const sources = await Promise.all(['papers', 'diffusers', 'upstream'].map(folder => filesIn(path.join(root, folder))));
 const images = await filesIn(directory);
 const assetName = (file: string) => 'assets/' + path.relative(directory, file);
 const available = new Set(images.map(assetName));
