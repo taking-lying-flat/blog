@@ -18,14 +18,15 @@ async function filesIn(directory: string): Promise<string[]> {
 
 const problems: string[] = [];
 const registered = new Set(catalog.map(entry => path.resolve(root, 'site', entry.file)));
-const lakes = await filesIn(path.join(root, 'lakes'));
+const sources = await Promise.all(['papers', 'upstream'].map(folder => filesIn(path.join(root, folder))));
 const images = await filesIn(directory);
 const assetName = (file: string) => 'assets/' + path.relative(directory, file);
 const available = new Set(images.map(assetName));
 const used = new Set<string>();
 if (registered.size !== catalog.length) problems.push('Duplicate Lake entries in site/posts.ts');
-for (const file of lakes) {
-  if (!file.endsWith('.lake')) problems.push('Unexpected file in lakes/: ' + path.relative(root, file));
+if (new Set(catalog.map(entry => entry.slug)).size !== catalog.length) problems.push('Duplicate post slug in site/posts.ts');
+for (const file of sources.flat()) {
+  if (!file.endsWith('.lake')) problems.push('Unexpected article file: ' + path.relative(root, file));
   else if (!registered.has(file)) problems.push('Unregistered Lake: ' + path.relative(root, file));
 }
 for (const file of registered) {

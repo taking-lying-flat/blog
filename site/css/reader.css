@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-color-mode="dark"] .theme-toggle .sun { display: block; }
 .menu { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .menu a { display: block; padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; }
-.menu a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.menu a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .menu a:hover { background: var(--control-bgColor-hover); color: var(--accent); }
 .main { width: 100%; max-width: 828px; min-height: calc(100vh - 158px); margin: auto; padding: 30px 24px 56px; }
 .post-page { max-width: 1072px; }
@@ -232,7 +232,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .home-page [data-category="model-efficiency"] { --category-ink: #337253; --category-border: #b8d8c4; --category-bg: #f2faf5; }
 .home-page [data-category="policy"] { --category-ink: #1e7485; --category-border: #accfd6; --category-bg: #f3fafc; }
 .home-page [data-category="generative"] { --category-ink: #7950ad; --category-border: #d0bce6; --category-bg: #faf7fe; }
-.home-page [data-category="issues"] { --category-ink: #a35b18; --category-border: #e3c29f; --category-bg: #fff9f2; }
+.home-page [data-category="upstream"] { --category-ink: #a35b18; --category-border: #e3c29f; --category-bg: #fff9f2; }
 [data-color-mode="dark"] .home-page [data-category="reports"] { --category-ink: #eca8bc; --category-border: #704052; --category-bg: #2a1920; }
 [data-color-mode="dark"] .home-page [data-category="ai-systems"] { --category-ink: #93beff; --category-border: #365780; --category-bg: #141e2d; }
 [data-color-mode="dark"] .home-page [data-category="token-mixer"] { --category-ink: #b7c0f2; --category-border: #48527e; --category-bg: #1b2035; }
@@ -242,7 +242,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 [data-color-mode="dark"] .home-page [data-category="model-efficiency"] { --category-ink: #a2d9b6; --category-border: #406c51; --category-bg: #17291e; }
 [data-color-mode="dark"] .home-page [data-category="policy"] { --category-ink: #8ed0df; --category-border: #3a6470; --category-bg: #16262c; }
 [data-color-mode="dark"] .home-page [data-category="generative"] { --category-ink: #cfadf5; --category-border: #604577; --category-bg: #211a2b; }
-[data-color-mode="dark"] .home-page [data-category="issues"] { --category-ink: #eeb779; --category-border: #775332; --category-bg: #292017; }
+[data-color-mode="dark"] .home-page [data-category="upstream"] { --category-ink: #eeb779; --category-border: #775332; --category-bg: #292017; }
 .home-page [data-category="all"] { --category-ink: var(--ink); --category-border: var(--line); --category-bg: var(--surface); }
 .category-nav { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-block: 8px 40px; }
 .category-nav button { padding: 5px 12px; border: 1px solid var(--category-border); border-radius: 6px; background: var(--category-bg); color: var(--category-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -286,11 +286,11 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .skip-link:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 600px) {
-  :where(body:not(.post-page-shell)) .nav { min-height: 70px; padding-inline: 20px; gap: 6px; }
+  :where(body:not(.post-page-shell)) .nav { min-height: 70px; padding: 12px 20px; gap: 6px; }
   :where(body:not(.post-page-shell)) .logo { gap: 5px; }
   :where(body:not(.post-page-shell)) .logo > a { padding-inline: 10px; font-size: 20px; }
   :where(body:not(.post-page-shell)) .menu { gap: 3px; font-size: 12px; }
-  :where(body:not(.post-page-shell)) .menu a { padding-inline: 9px; }
+  :where(body:not(.post-page-shell)) .menu a { padding-inline: 6px; }
   :where(body:not(.post-page-shell)) .main { padding: 15px 20px 38px; }
   :where(body:not(.post-page-shell)) h1 { font-size: 28px; }
   .home-page { padding-top: 26px; padding-bottom: 40px; }
@@ -304,7 +304,6 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   :where(body:not(.post-page-shell)) .footer-art { height: 150px; }
 }
 @media (max-width: 360px) {
-  :where(body:not(.post-page-shell)) .nav { padding-block: 12px; }
   :where(body:not(.post-page-shell)) .menu { width: 100%; justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {

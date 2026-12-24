@@ -7,19 +7,24 @@ const categories = [
   { id: 'model-efficiency', title: 'Model Efficiency' },
   { id: 'policy', title: 'Policy Optimization' },
   { id: 'generative', title: 'Generative Models' },
-  { id: 'issues', title: 'GitHub Issue' },
   { id: 'ai-systems', title: 'AI SYSTEMS' },
+  { id: 'upstream', title: 'Upstream' },
 ] as const;
 type Category = typeof categories[number]['id'];
 export type ArticleEntry = {
-  file: `../lakes/${string}/${string}.lake`;
   slug: string;
-  category: Category;
   categoryOrder?: number;
   date: `${number}-${number}-${number}`;
   description: string;
   tags: string[];
-};
+} & (
+  | { category: 'upstream'; file: `../upstream/${string}.lake` }
+  | { category: Exclude<Category, 'upstream'>; file: `../papers/${string}/${string}.lake` }
+);
+
+export function listingRoute(category: Category) {
+  return category === 'upstream' ? 'upstream/' : '';
+}
 
 export interface CategoryGroup<T> { id: Category; title: string; posts: T[] }
 

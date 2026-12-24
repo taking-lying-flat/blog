@@ -6,7 +6,8 @@ on:
     paths:
       - "keep-digging/**"
       - "site/**"
-      - "lakes/**"
+      - "papers/**"
+      - "upstream/**"
       - "assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

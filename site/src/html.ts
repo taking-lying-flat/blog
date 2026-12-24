@@ -1,21 +1,32 @@
 import type { AssetVersion } from './assets.ts';
 
 export type ArticleRoute = `posts/${string}/`;
-type IndexRoute = '' | 'keep-digging/';
-type PageOptions = { title: string; description: string; body: string; route: IndexRoute | ArticleRoute; version: AssetVersion };
-const pageClasses: Record<IndexRoute, string> & Partial<Record<ArticleRoute, string>> = {
-  '': 'home-page', 'keep-digging/': 'contributions-page',
-};
+export const listingNames = { '': 'Papers', 'upstream/': 'Upstream' } as const;
+export type ListingRoute = keyof typeof listingNames;
+const navigation = { ...listingNames, 'keep-digging/': 'Keep Digging' };
+type PageOptions = { title: string; description: string; body: string; version: AssetVersion } & (
+  | { route: keyof typeof navigation }
+  | { route: ArticleRoute; listing: ListingRoute }
+);
 
 export const siteUrl = 'https://taking-lying-flat.github.io/blog/';
 const htmlEntities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 export const escape = (value: string) => value.replace(/[&<>"]/g, character => htmlEntities[character] ?? character);
 
-export function renderPage({ title, description, route, body, version }: PageOptions) {
-  const pageClass = pageClasses[route] ?? 'post-page';
-  const article = pageClass === 'post-page';
-  const root = '../'.repeat(route.split('/').filter(Boolean).length) || './';
-  const current = (section: IndexRoute) => section === route ? ' aria-current="page"' : '';
+export function siteRoot(route: PageOptions['route']) {
+  return '../'.repeat(route.split('/').filter(Boolean).length) || './';
+}
+
+export function renderPage(options: PageOptions) {
+  const { title, description, route, body, version } = options;
+  const article = 'listing' in options;
+  const pageClass = article ? 'post-page' : route === 'keep-digging/' ? 'contributions-page' : 'home-page';
+  const root = siteRoot(route);
+  const active = article ? options.listing : route;
+  const menu = Object.entries(navigation).map(([path, name]) => {
+    const current = path === active ? ` aria-current="${article ? 'location' : 'page'}"` : '';
+    return `<li><a href="${root}${path}"${current}>${name}</a></li>`;
+  }).join('\n        ');
   const styles = (article ? ['math.css', 'code-theme.css', 'reader.css', 'lake.css', 'toc.css'] : ['reader.css'])
     .map(file => 'assets/' + file);
   if (route === 'keep-digging/') styles.push('keep-digging/style.css');
@@ -56,8 +67,7 @@ export function renderPage({ title, description, route, body, version }: PageOpt
         </button>
       </div>
       <ul class="menu">
-        <li><a href="${root}"${current('')}>文章</a></li>
-        <li><a href="${root}keep-digging/"${current('keep-digging/')}>Keep Digging</a></li>
+        ${menu}
       </ul>
     </nav>
   </header>

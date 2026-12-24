@@ -11,7 +11,7 @@
 
 构建入口为 `site/build.ts`，文章登记在 `site/posts.ts`，浏览器入口为 `site/reader.ts`，共用样式在 `site/css/`。
 
-正文放 `lakes/<主题>/*.lake`，文章与章节开头、目录中的机构或模型图标放 `assets/articles/icon/`，正文插图按用途放 `assets/articles/<分类>/`，背景图与头像放 `assets/site/`。插图分类为 `model`（模型结构）、`diagram`（流程与布局）、`table`（表格）、`chart`（数据图表）、`example`（案例与代码、原文截图）。混合图按主要用途分类，文章资源按内容哈希去重；`keep-digging/` 独立维护。
+Papers 正文放 `papers/<主题>/*.lake`，Upstream 的开源问题与修复分析放 `upstream/*.lake`。文章与章节开头、目录中的机构或模型图标放 `assets/articles/icon/`，正文插图按用途放 `assets/articles/<分类>/`，背景图与头像放 `assets/site/`。插图分类为 `model`（模型结构）、`diagram`（流程与布局）、`table`（表格）、`chart`（数据图表）、`example`（案例与代码、原文截图）。混合图按主要用途分类，文章资源按内容哈希去重；`keep-digging/` 独立维护。
 
 全站[禁止任何形式的向前兼容和向后兼容](.agents/skills/blog-writing/SKILL.md#禁止兼容)。变更时一次性更新所有引用和调用方，删除旧实现。网址直接替换，不保留旧地址或重定向。文章只使用当前 Lake 格式，不提供 Markdown 导出。
 

@@ -2,23 +2,23 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
-    file: "../lakes/code/f7cf332fca767d2ae5dedee85dbc2dde.lake",
+    file: "../upstream/f7cf332fca767d2ae5dedee85dbc2dde.lake",
     slug: "ms-swift",
-    category: "issues",
+    category: "upstream",
     date: "2026-12-19",
     tags: ["#9841", "#9901", "#10341", "#9947"],
     description: "#9841 #9901 #10341 #9947",
   },
   {
-    file: "../lakes/code/627bc5adc13924d05ba8b65198adfc01.lake",
+    file: "../upstream/627bc5adc13924d05ba8b65198adfc01.lake",
     slug: "mooncake",
-    category: "issues",
+    category: "upstream",
     date: "2026-12-14",
     tags: ["#6128", "#6243"],
     description: "#6128 #6243",
   },
   {
-    file: "../lakes/ai-systems/eef01ea9532a19d89b95c358c18cfef9.lake",
+    file: "../papers/ai-systems/eef01ea9532a19d89b95c358c18cfef9.lake",
     slug: "gpu-kernel-glossary",
     category: "ai-systems",
     categoryOrder: 1,
@@ -27,7 +27,7 @@ const posts: ArticleEntry[] = [
     tags: ["CUDA", "GPU Kernels", "Hopper", "Blackwell"],
   },
   {
-    file: "../lakes/tilelang/6d3060fdba6f9c073207c4ab0e95a283.lake",
+    file: "../papers/tilelang/6d3060fdba6f9c073207c4ab0e95a283.lake",
     slug: "tilelang",
     category: "infra",
     categoryOrder: 11,
@@ -36,7 +36,7 @@ const posts: ArticleEntry[] = [
     tags: ["TileLang", "FlashMLA", "GPU Kernels", "Roofline"],
   },
   {
-    file: "../lakes/ai-systems/ef03d8aa47e706668f82a101900ca9e2.lake",
+    file: "../papers/ai-systems/ef03d8aa47e706668f82a101900ca9e2.lake",
     slug: "chatml-rendering",
     category: "ai-systems",
     date: "2026-12-07",
@@ -44,7 +44,7 @@ const posts: ArticleEntry[] = [
     description: "ms-swift 的模型与模板注册、ChatML 渲染、Qwen3-Omni 多模态编码，以及从数据整理到 Thinker forward 与训练损失的完整链路",
   },
   {
-    file: "../lakes/deterministic-inference/dae1f35078c3308c76f46b87ffe7fec1.lake",
+    file: "../papers/deterministic-inference/dae1f35078c3308c76f46b87ffe7fec1.lake",
     slug: "deterministic-inference",
     category: "infra",
     categoryOrder: 10,
@@ -53,7 +53,7 @@ const posts: ArticleEntry[] = [
     tags: ["Deterministic Inference", "Tensor Parallelism", "TBIK"],
   },
   {
-    file: "../lakes/policy-optimization/e739c38b834bf72d8025d5e577c63b3a.lake",
+    file: "../papers/policy-optimization/e739c38b834bf72d8025d5e577c63b3a.lake",
     slug: "policy-insights",
     category: "policy",
     categoryOrder: 6,
@@ -62,7 +62,7 @@ const posts: ArticleEntry[] = [
     tags: ["RLVR", "Token Entropy", "JustGRPO", "Diffusion LLM"],
   },
   {
-    file: "../lakes/technical-report/a48b22773b29ee13d3a5c7e1feda26a3.lake",
+    file: "../papers/technical-report/a48b22773b29ee13d3a5c7e1feda26a3.lake",
     slug: "technical-report-ii",
     category: "reports",
     categoryOrder: 4,
@@ -71,7 +71,7 @@ const posts: ArticleEntry[] = [
     tags: ["Qwen3.8-Flash-Next", "Qwen Sparse Attention", "Gated Residual", "Muon"],
   },
   {
-    file: "../lakes/policy-optimization/69c4af7b29ca339d71a684aa1e58e1fd.lake",
+    file: "../papers/policy-optimization/69c4af7b29ca339d71a684aa1e58e1fd.lake",
     slug: "policy-optimization-v",
     category: "policy",
     categoryOrder: 5,
@@ -80,7 +80,7 @@ const posts: ArticleEntry[] = [
     tags: ["Score Centering", "RIPO"],
   },
   {
-    file: "../lakes/quantization/50a4a8d90d57534918c0fcf3d8d7aafd.lake",
+    file: "../papers/quantization/50a4a8d90d57534918c0fcf3d8d7aafd.lake",
     slug: "infra-quant-iii",
     category: "model-efficiency",
     categoryOrder: 3,
@@ -89,7 +89,7 @@ const posts: ArticleEntry[] = [
     tags: ["AWQ", "TinyChat"],
   },
   {
-    file: "../lakes/optimizers/5f09e7f2a208ed73531fb168561e870c.lake",
+    file: "../papers/optimizers/5f09e7f2a208ed73531fb168561e870c.lake",
     slug: "optimizers",
     category: "infra",
     categoryOrder: 2,
@@ -98,7 +98,7 @@ const posts: ArticleEntry[] = [
     tags: ["Muon", "Newton–Schulz", "Distributed Muon"],
   },
   {
-    file: "../lakes/technical-report/1e009e1c0252c5acd639043cebd2ae6a.lake",
+    file: "../papers/technical-report/1e009e1c0252c5acd639043cebd2ae6a.lake",
     slug: "technical-report-i",
     category: "reports",
     categoryOrder: 3,
@@ -107,7 +107,7 @@ const posts: ArticleEntry[] = [
     tags: ["MiniCPM-o 4.5", "Qwen3.5-Omni"],
   },
   {
-    file: "../lakes/quantization/3132cc3a47e36b7371a79eba536d7a8b.lake",
+    file: "../papers/quantization/3132cc3a47e36b7371a79eba536d7a8b.lake",
     slug: "infra-quant-ii",
     category: "model-efficiency",
     categoryOrder: 2,
@@ -116,7 +116,7 @@ const posts: ArticleEntry[] = [
     tags: ["QuaRot", "SpinQuant", "FlatQuant"],
   },
   {
-    file: "../lakes/policy-optimization/1351cbd04ca65f57aa3dbd8b91cd531c.lake",
+    file: "../papers/policy-optimization/1351cbd04ca65f57aa3dbd8b91cd531c.lake",
     slug: "on-policy-distillation",
     category: "policy",
     date: "2026-10-06",
@@ -124,7 +124,7 @@ const posts: ArticleEntry[] = [
     tags: ["GKD", "DOPD"],
   },
   {
-    file: "../lakes/generative-models/842d596f71792c59c6c0fc0a983170a2.lake",
+    file: "../papers/generative-models/842d596f71792c59c6c0fc0a983170a2.lake",
     slug: "genai-sakura-iv",
     category: "generative",
     categoryOrder: 6,
@@ -133,7 +133,7 @@ const posts: ArticleEntry[] = [
     tags: ["Flow-GRPO", "DiffusionNFT"],
   },
   {
-    file: "../lakes/diffusion-language-models/7df87202c9a823ab2e0bd7184b59ffdc.lake",
+    file: "../papers/diffusion-language-models/7df87202c9a823ab2e0bd7184b59ffdc.lake",
     slug: "diffusion-language-models",
     category: "speculative-decoding",
     categoryOrder: 4,
@@ -142,7 +142,7 @@ const posts: ArticleEntry[] = [
     tags: ["LLaDA", "Block Diffusion"],
   },
   {
-    file: "../lakes/speculative-decoding/40ea8e9c87717b908d8909afbc9085d5.lake",
+    file: "../papers/speculative-decoding/40ea8e9c87717b908d8909afbc9085d5.lake",
     slug: "spec-decoding-iii",
     category: "speculative-decoding",
     categoryOrder: 3,
@@ -151,7 +151,7 @@ const posts: ArticleEntry[] = [
     tags: ["DFlash", "UBTree"],
   },
   {
-    file: "../lakes/speculative-decoding/9be04c1e1e1172938f1d8179bc3a45e1.lake",
+    file: "../papers/speculative-decoding/9be04c1e1e1172938f1d8179bc3a45e1.lake",
     slug: "spec-decoding-ii",
     category: "speculative-decoding",
     categoryOrder: 2,
@@ -160,7 +160,7 @@ const posts: ArticleEntry[] = [
     tags: ["EAGLE", "EAGLE-2", "EAGLE-3"],
   },
   {
-    file: "../lakes/speculative-decoding/9de9df03fdc4a941a868fbbbb086183a.lake",
+    file: "../papers/speculative-decoding/9de9df03fdc4a941a868fbbbb086183a.lake",
     slug: "spec-decoding-i",
     category: "speculative-decoding",
     categoryOrder: 1,
@@ -169,7 +169,7 @@ const posts: ArticleEntry[] = [
     tags: ["Speculative Decoding", "Speculative Sampling", "Medusa"],
   },
   {
-    file: "../lakes/ai-systems/5459685a4d0a36310f6b3760407bc4c3.lake",
+    file: "../papers/ai-systems/5459685a4d0a36310f6b3760407bc4c3.lake",
     slug: "chain-of-thought",
     category: "ai-systems",
     categoryOrder: 2,
@@ -178,7 +178,7 @@ const posts: ArticleEntry[] = [
     tags: ["ReAct", "Tree of Thoughts", "CoT-Decoding", "CPO"],
   },
   {
-    file: "../lakes/distributed-parallelism/0793e9f652374525ebe1a222f45c91e9.lake",
+    file: "../papers/distributed-parallelism/0793e9f652374525ebe1a222f45c91e9.lake",
     slug: "distributed-parallelism-i",
     category: "distributed-parallelism",
     categoryOrder: 1,
@@ -187,7 +187,7 @@ const posts: ArticleEntry[] = [
     tags: ["Gradient Checkpointing", "Megatron-LM", "ZeRO"],
   },
   {
-    file: "../lakes/distributed-parallelism/cfd51850de61b7112a935e69628d9f10.lake",
+    file: "../papers/distributed-parallelism/cfd51850de61b7112a935e69628d9f10.lake",
     slug: "distributed-parallelism-ii",
     category: "distributed-parallelism",
     categoryOrder: 2,
@@ -196,7 +196,7 @@ const posts: ArticleEntry[] = [
     tags: ["RingAttention", "Context Parallelism", "Blockwise Transformer"],
   },
   {
-    file: "../lakes/ai-systems/ff67e54bbd3835c2f55b2407384657da.lake",
+    file: "../papers/ai-systems/ff67e54bbd3835c2f55b2407384657da.lake",
     slug: "positional-encoding",
     category: "ai-systems",
     categoryOrder: 3,
@@ -205,7 +205,7 @@ const posts: ArticleEntry[] = [
     tags: ["RoFormer", "RoPE", "YaRN", "Dual Chunk Attention", "MRoPE"],
   },
   {
-    file: "../lakes/deepseek-ai/ea95d374ce7df58c731440ac1e364875.lake",
+    file: "../papers/deepseek-ai/ea95d374ce7df58c731440ac1e364875.lake",
     slug: "deepseek-ai-ii",
     category: "reports",
     categoryOrder: 2,
@@ -214,7 +214,7 @@ const posts: ArticleEntry[] = [
     tags: ["DeepSeek-V3.2", "mHC", "Engram"],
   },
   {
-    file: "../lakes/policy-optimization/a715390906d859a574cfd1f7f0b8dd3c.lake",
+    file: "../papers/policy-optimization/a715390906d859a574cfd1f7f0b8dd3c.lake",
     slug: "policy-optimization-iv",
     category: "policy",
     categoryOrder: 4,
@@ -223,7 +223,7 @@ const posts: ArticleEntry[] = [
     tags: ["DAPO", "GSPO", "SAPO"],
   },
   {
-    file: "../lakes/policy-optimization/ccc4758df5f5bbe77027758f601ffec1.lake",
+    file: "../papers/policy-optimization/ccc4758df5f5bbe77027758f601ffec1.lake",
     slug: "policy-optimization-iii",
     category: "policy",
     categoryOrder: 3,
@@ -232,7 +232,7 @@ const posts: ArticleEntry[] = [
     tags: ["ORPO", "KTO", "SimPO"],
   },
   {
-    file: "../lakes/policy-optimization/2d941ef11b7c99c4193e5551328535aa.lake",
+    file: "../papers/policy-optimization/2d941ef11b7c99c4193e5551328535aa.lake",
     slug: "policy-optimization-ii",
     category: "policy",
     categoryOrder: 2,
@@ -241,7 +241,7 @@ const posts: ArticleEntry[] = [
     tags: ["PPO", "DPO", "GRPO"],
   },
   {
-    file: "../lakes/deepseek-ai/8b2f277692c94e27f1ad6574b34c1578.lake",
+    file: "../papers/deepseek-ai/8b2f277692c94e27f1ad6574b34c1578.lake",
     slug: "deepseek-ai-i",
     category: "reports",
     categoryOrder: 1,
@@ -250,7 +250,7 @@ const posts: ArticleEntry[] = [
     tags: ["DeepSeekMoE", "DeepSeek-V2", "DeepSeek-V3", "DeepSeek-R1"],
   },
   {
-    file: "../lakes/policy-optimization/6fff5bfe394bca7529077397dbd67ddf.lake",
+    file: "../papers/policy-optimization/6fff5bfe394bca7529077397dbd67ddf.lake",
     slug: "policy-optimization-i",
     category: "policy",
     categoryOrder: 1,
@@ -259,7 +259,7 @@ const posts: ArticleEntry[] = [
     tags: ["TRPO", "GAE", "PPO"],
   },
   {
-    file: "../lakes/ai-systems/28d660a8df46946068ae32a06c3e7626.lake",
+    file: "../papers/ai-systems/28d660a8df46946068ae32a06c3e7626.lake",
     slug: "gdn-chunkwise-training",
     category: "ai-systems",
     date: "2026-11-10",
@@ -267,7 +267,7 @@ const posts: ArticleEntry[] = [
     description: "GDN 的 chunkwise 计算需要两类输入：描述当前内容的 QKV，以及控制状态更新的衰减门与写入门。Qwen3.5 的实现先在外层完成投影和短卷积，再进入 chunk 内核完成归一化、分块与累计衰减计算",
   },
   {
-    file: "../lakes/token-mixer-i/f41afc6395d9aa6183d7c96661864e64.lake",
+    file: "../papers/token-mixer-i/f41afc6395d9aa6183d7c96661864e64.lake",
     slug: "token-mixer-i",
     category: "token-mixer",
     date: "2026-09-26",
@@ -275,7 +275,7 @@ const posts: ArticleEntry[] = [
     tags: ["Gated DeltaNet", "Kimi Linear", "Gated DeltaNet-2"],
   },
   {
-    file: "../lakes/flash-attn/49df12d83a053eab88b99d3c48adf8ea.lake",
+    file: "../papers/flash-attn/49df12d83a053eab88b99d3c48adf8ea.lake",
     slug: "flash-attn",
     category: "infra",
     categoryOrder: 3,
@@ -284,7 +284,7 @@ const posts: ArticleEntry[] = [
     tags: ["FlashAttention", "FlashAttention-2", "FlashAttention-3"],
   },
   {
-    file: "../lakes/generative-models/3e37d3422555ed76dc650eb09f5447fa.lake",
+    file: "../papers/generative-models/3e37d3422555ed76dc650eb09f5447fa.lake",
     slug: "genai-flow-ii",
     category: "generative",
     categoryOrder: 5,
@@ -293,7 +293,7 @@ const posts: ArticleEntry[] = [
     tags: ["Rectified Flow", "Flow Matching", "Stable Diffusion 3"],
   },
   {
-    file: "../lakes/generative-models/dfeeda85833cc7612ac642238e04f5be.lake",
+    file: "../papers/generative-models/dfeeda85833cc7612ac642238e04f5be.lake",
     slug: "genai-flow-i",
     category: "generative",
     categoryOrder: 2,
@@ -302,7 +302,7 @@ const posts: ArticleEntry[] = [
     tags: ["Normalizing Flows", "Neural ODE", "FFJORD"],
   },
   {
-    file: "../lakes/generative-models/1a7801b1ac6298a0633c500e9c354bab.lake",
+    file: "../papers/generative-models/1a7801b1ac6298a0633c500e9c354bab.lake",
     slug: "genai-sakura-iii",
     category: "generative",
     categoryOrder: 4,
@@ -311,7 +311,7 @@ const posts: ArticleEntry[] = [
     tags: ["EDM", "DPM-Solver", "Consistency Models"],
   },
   {
-    file: "../lakes/generative-models/8690a207bc4623afd2d5611a83ece74c.lake",
+    file: "../papers/generative-models/8690a207bc4623afd2d5611a83ece74c.lake",
     slug: "genai-sakura-ii",
     category: "generative",
     categoryOrder: 3,
@@ -320,7 +320,7 @@ const posts: ArticleEntry[] = [
     tags: ["DDPM", "DDIM", "Score-SDE"],
   },
   {
-    file: "../lakes/generative-models/51819e915a4b8404093089f1178d6118.lake",
+    file: "../papers/generative-models/51819e915a4b8404093089f1178d6118.lake",
     slug: "genai-sakura-i",
     category: "generative",
     categoryOrder: 1,
@@ -329,7 +329,7 @@ const posts: ArticleEntry[] = [
     tags: ["VAE (AEVB)", "Diffusion Models (2015)", "NCSN"],
   },
   {
-    file: "../lakes/quantization/469bc38c969ea4662e29a27b73aa495d.lake",
+    file: "../papers/quantization/469bc38c969ea4662e29a27b73aa495d.lake",
     slug: "infra-quant-i",
     category: "model-efficiency",
     categoryOrder: 1,
@@ -338,7 +338,7 @@ const posts: ArticleEntry[] = [
     tags: ["Optimal Brain Compression", "GPTQ", "GPTAQ"],
   },
   {
-    file: "../lakes/ai-systems/002fdce31b137f7c10b85f7fd4e3e4ed.lake",
+    file: "../papers/ai-systems/002fdce31b137f7c10b85f7fd4e3e4ed.lake",
     slug: "log-probability",
     category: "ai-systems",
     date: "2026-11-07",
@@ -346,7 +346,7 @@ const posts: ArticleEntry[] = [
     description: "考虑包含 m 个样本的二分类数据集，第 i 个样本的输入为 x^{(i)}，标签为 y^{(i)}\\in\\{0,1\\}。模型通过 logistic 函数将得分映射为类别概率",
   },
   {
-    file: "../lakes/ai-systems/83a16ae43d7bad938d7ee5bb53d18ebc.lake",
+    file: "../papers/ai-systems/83a16ae43d7bad938d7ee5bb53d18ebc.lake",
     slug: "attention-kernels-and-sequence-packing",
     category: "ai-systems",
     date: "2026-08-30",
@@ -354,25 +354,25 @@ const posts: ArticleEntry[] = [
     description: "矩阵计算视角、MHA 与 MLA、Online Softmax、FlashAttention，以及 packing 与 padding-free 的序列边界",
   },
   {
-    file: "../lakes/code/d6b85853f1f4182215d9dfbfc465ca92.lake",
+    file: "../upstream/d6b85853f1f4182215d9dfbfc465ca92.lake",
     slug: "qwen-rope-and-flashattention-2",
-    category: "issues",
+    category: "upstream",
     date: "2026-08-30",
     tags: ["#45902", "#44910"],
     description: "#45902 #44910",
   },
   {
-    file: "../lakes/code/1ed8fa255df7cb1cbad992060c5c6965.lake",
+    file: "../upstream/1ed8fa255df7cb1cbad992060c5c6965.lake",
     slug: "gemma-4-nvfp4-moe-missing-scales",
-    category: "issues",
+    category: "upstream",
     date: "2026-08-27",
     tags: ["#51525", "#2441"],
     description: "#51525 #2441",
   },
   {
-    file: "../lakes/code/a8ac0a6cf7f05ca4b3e53e81f15c1d15.lake",
+    file: "../upstream/a8ac0a6cf7f05ca4b3e53e81f15c1d15.lake",
     slug: "vllm-51593-persistent-topk-deadlock",
-    category: "issues",
+    category: "upstream",
     date: "2026-08-26",
     tags: ["#51593", "#7898", "#3565"],
     description: "#51593 #7898 #3565",

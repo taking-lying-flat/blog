@@ -4,12 +4,12 @@ import { buildKeepDigging } from '../keep-digging/build.ts';
 import catalog from './posts.ts';
 import { openArticle, renderArticle, type Post, type PostSummary } from './src/article.ts';
 import { copySiteAssets, createAssetVersioner } from './src/assets.ts';
-import { orderCategories, validateCategoryStyles, type CategoryGroup } from './src/catalog.ts';
+import { listingRoute, orderCategories, validateCategoryStyles, type CategoryGroup } from './src/catalog.ts';
 import { codeStylesheet } from './src/code.ts';
 import { siteUrl } from './src/html.ts';
 import { publishedAsset } from './src/lake.ts';
 import { createMathRenderer } from './src/math.ts';
-import { renderHome, renderPost } from './src/pages.ts';
+import { renderListing, renderPost } from './src/pages.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 
@@ -52,11 +52,16 @@ async function build(output: string) {
   for (const group of pageGroups) {
     for (const [i, post] of group.entries()) await writePost(output, post, renderPost(post, group, i, version));
   }
-  await writeFile(path.join(output, 'index.html'), renderHome(categories, version));
+  const listings = Map.groupBy(categories, group => listingRoute(group.id));
+  for (const [route, groups] of listings) {
+    const directory = path.join(output, route);
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, 'index.html'), renderListing(route, groups, version));
+  }
   await buildKeepDigging(path.join(root, '../keep-digging'), output, version);
   await writeFile(path.join(output, '.nojekyll'), '');
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'keep-digging/', ...entries.map((post) => `posts/${post.slug}/`)].map((route) => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...listings.keys(), 'keep-digging/', ...entries.map((post) => `posts/${post.slug}/`)].map((route) => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
   return entries.length;
 }
 
@@ -66,7 +71,7 @@ try {
   const destination = path.join(root, 'dist');
   await rm(destination, { recursive: true, force: true });
   await rename(staging, destination);
-  console.log(`Built ${count} Lake articles, home, and Keep Digging.`);
+  console.log(`Built ${count} Lake articles, Papers, Upstream, and Keep Digging.`);
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

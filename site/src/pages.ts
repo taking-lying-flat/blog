@@ -1,7 +1,7 @@
-import { escape, renderPage } from './html.ts';
+import { escape, listingNames, renderPage, siteRoot, type ListingRoute } from './html.ts';
 import { publishedAsset } from './lake.ts';
 import type { AssetVersion } from './assets.ts';
-import type { CategoryGroup } from './catalog.ts';
+import { listingRoute, type CategoryGroup } from './catalog.ts';
 import type { Post, PostInfo, PostSummary } from './article.ts';
 
 const dates = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
@@ -23,25 +23,29 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
   return `<span class="home-sky-gutter home-sky-${side}">${particles}${kind === 'night' ? '<b class="home-meteor"></b>' : ''}</span>`;
 }).join('');
 
-export function renderHome(categories: CategoryGroup<PostSummary>[], version: AssetVersion) {
+export function renderListing(route: ListingRoute, categories: CategoryGroup<PostSummary>[], version: AssetVersion) {
+  const root = siteRoot(route);
+  const name = listingNames[route];
+  const filters = categories.length > 1 ? `<nav class="category-nav" aria-label="${name} 分类">
+      <button type="button" data-category="all" aria-pressed="true">全部</button>
+      ${categories.map(({ id, title }) =>
+      `<button type="button" data-category="${id}" aria-pressed="false">${escape(title)}</button>`).join('')}</nav>` : '';
   return renderPage({
-    title: 'Blog · 技术笔记', description: '关于模型、论文与源码的技术笔记。', route: '', version,
+    title: `${name} · Blog`, route, version,
+    description: route === 'upstream/' ? '开源项目的问题分析与修复记录。' : '关于模型、论文与源码的技术笔记。',
     body: `<div class="home-garden" aria-hidden="true">
-    <img class="home-background-day" src="assets/garden-background.png?v=${version('assets/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
-    <img class="home-background-night" src="assets/starry-background.png?v=${version('assets/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">
+    <img class="home-background-day" src="${root}assets/garden-background.png?v=${version('assets/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <img class="home-background-night" src="${root}assets/starry-background.png?v=${version('assets/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">
     <div class="home-atmosphere home-atmosphere-day">${ambientGutters('day')}</div>
     <div class="home-atmosphere home-atmosphere-night">${ambientGutters('night')}</div>
   </div>
-  <section class="garden-articles" aria-label="文章目录">
-    <nav class="category-nav" aria-label="文章分类">
-      <button type="button" data-category="all" aria-pressed="true">全部</button>
-      ${categories.map(({ id, title }) =>
-      `<button type="button" data-category="${id}" aria-pressed="false">${escape(title)}</button>`).join('')}</nav>
+  <section class="garden-articles" aria-label="${name} 目录">
+    ${filters}
     ${categories.map(({ id, title, posts: categoryPosts }) => {
       return `<section class="post-group" data-category="${id}" aria-labelledby="category-${id}">
       <div class="post-group-heading"><h2 id="category-${id}">${escape(title)}</h2><span>${categoryPosts.length} 篇</span></div>
       <div class="post-list">${categoryPosts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
-      <h3><a href="${post.route}">${renderTitle(post, post.route)}</a></h3>
+      <h3><a href="${root}${post.route}">${renderTitle(post, root + post.route)}</a></h3>
       <footer class="entry-footer">
         <div class="entry-details">
           <div class="post-meta">${metadata(post)}</div>
@@ -56,12 +60,13 @@ export function renderHome(categories: CategoryGroup<PostSummary>[], version: As
 }
 
 export function renderPost({ info: post, content, toc }: Post, group: readonly { info: PostInfo }[], index: number, version: AssetVersion) {
+  const listing = listingRoute(post.category);
   const previous = group.at(index - 1)!.info;
   const next = group[(index + 1) % group.length]!.info;
   const previousRoute = `../${previous.slug}/`;
   const nextRoute = `../${next.slug}/`;
   return renderPage({
-    title: `${post.title} · Blog`, description: post.description, route: post.route, version,
+    title: `${post.title} · Blog`, description: post.description, route: post.route, listing, version,
     body: `<article class="post-single" data-post="${escape(post.slug)}">
       <header class="post-header">
         <h1>${renderTitle(post, '')}</h1>
@@ -75,7 +80,7 @@ export function renderPost({ info: post, content, toc }: Post, group: readonly {
           <a href="${previousRoute}"><span>← 上一篇</span>${renderTitle(previous, previousRoute)}</a>
           <a class="post-next" href="${nextRoute}"><span>下一篇 →</span>${renderTitle(next, nextRoute)}</a>
         </nav>` : ''}
-        <a class="back-link" href="../../">← 全部文章</a>
+        <a class="back-link" href="${siteRoot(post.route)}${listing}">← ${listingNames[listing]}</a>
       </footer>
     </article>${toc}`,
   });
