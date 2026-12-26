@@ -1,5 +1,11 @@
 # 博客维护
 
+## 全站规则
+
+- 全站只维护桌面版，禁止手机端适配。首页、栏目页、文章页和 Digging 均不添加移动端专用模板、窄屏断点或设备判断
+- 不写摘要、文章描述或栏目描述，不从正文自动提取或生成。Lake 和 `site/posts.ts` 不登记这些字段，页面不输出 `description`、`og:description` 或 `twitter:description`
+- 列表点击标题直接进入全文，不添加摘要卡片或预览页。保留图片替代文字和图注
+
 ## 工作入口
 
 - 文章正文、代码讲解、Lake 与资源：[博客写作](.agents/skills/blog-writing/SKILL.md)
