@@ -42,12 +42,10 @@ export function renderPage(options: PageOptions) {
 <html lang="zh-CN" data-color-mode="auto" data-light-theme="light_tritanopia" data-dark-theme="dark_tritanopia">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="${article ? 'article' : 'website'}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:url" content="${siteUrl}${route}">
-  <meta name="twitter:card" content="summary">
   <title>${escape(title)}</title>
   <link rel="canonical" href="${siteUrl}${route}">
   <link rel="icon" href="${asset('assets/site/github-avatar.jpg')}" type="image/jpeg" sizes="160x160">

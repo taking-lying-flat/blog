@@ -37,7 +37,6 @@
 :root {
   color-scheme: light;
   --page: var(--bgColor-default);
-  --card: var(--card-bgColor);
   --ink: var(--fgColor-default);
   --muted: var(--fgColor-muted);
   --line: var(--borderColor-default);
@@ -91,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .main { width: 100%; max-width: 828px; min-height: calc(100vh - 158px); margin: auto; padding: 30px 24px 56px; }
 .post-page { max-width: 1072px; }
 @media screen {
-  .post-page-shell { min-width: 1072px; -webkit-text-size-adjust: none; text-size-adjust: none; }
+  .post-page-shell { min-width: 1072px; }
   .post-page { width: 1072px; max-width: none; }
 }
 h1, h2, h3, h4 { color: var(--ink); line-height: 1.45; }
@@ -106,7 +105,6 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .lake-document a { color: var(--accent); }
 .lake-document .callout { border-left-color: var(--callout-accent, var(--accent)); }
 .callout-note { --callout-accent: var(--fgColor-accent); }
-.callout-important { --callout-accent: var(--fgColor-done); }
 .table-scroll { max-width: 100%; overflow-x: auto; margin: 1em 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .lake-document table { width: 100%; min-width: 560px; margin-block: 1em; border-collapse: collapse; }
 /* The scrolling wrapper owns the table gap; nested margins must not add to it. */
@@ -131,14 +129,12 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .equation { overflow: visible; margin: 26px 0 30px; padding: 10px 0 16px; max-width: 100%; }
 .equation mjx-container[jax="SVG"][display="true"] { display: block; width: max-content; min-width: 100%; margin: 0; text-align: center; }
 .equation svg { max-width: none; }
-.lake-document .backend-label { color: var(--fgColor-danger); font-weight: 700; }
 
 @media screen {
   .lake-document { container-type: inline-size; }
   .lake-document :not(pre) > code { white-space: nowrap; }
   /* Count the indentation already provided by a containing list toward the frame inset. */
-  .code-block { margin-inline: max(0px, calc(2rem - (100cqi - 100%))) 2rem; }
-  .code-block { margin-block: 1.2em; }
+  .code-block { margin-inline: max(0px, calc(2rem - (100cqi - 100%))) 2rem; margin-block: 1.2em; }
   .lake-document .centered-table { margin-block: 1em; }
   .lake-document table.centered-table.wide { width: min(900px, calc(100% - 4rem)); }
 }
@@ -263,7 +259,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   .post-entry:hover h3 a, .post-entry:hover .entry-arrow { color: var(--category-ink); }
   .post-entry:hover .entry-arrow { transform: translateX(3px); }
 }
-.home-page-shell .site-footer { max-width: 828px; font-size: 11px; }
+.home-page-shell .site-footer { font-size: 11px; }
 .site-footer { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px 18px; max-width: 828px; min-height: 252px; margin: auto; padding: 176px 24px 28px; color: var(--muted); font-size: 12px; }
 .footer-art { position: absolute; inset: auto 0 0; width: 100%; height: 228px; object-fit: contain; object-position: center bottom; opacity: .6; pointer-events: none; user-select: none; }
 [data-color-mode="dark"] .footer-art { opacity: .5; }
@@ -280,7 +276,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 }
 @media print {
   @page { size: A4; margin: 17mm 15mm; }
-  :root, :root[data-color-mode] { color-scheme: light; --page: #fff; --card: #fff; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --surface: #f6f8fa; --accent: #0969da; }
+  :root, :root[data-color-mode] { color-scheme: light; --page: #fff; --ink: #1f2328; --muted: #59636e; --line: #d1d9e0; --surface: #f6f8fa; --accent: #0969da; }
   .site-header, .site-footer, .post-footer, .skip-link { display: none !important; }
   .main { max-width: none; min-height: 0; margin: 0; padding: 0; }
   .post-header { margin: 0 0 20px; padding-bottom: 16px; }
