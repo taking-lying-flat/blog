@@ -45,7 +45,7 @@ export async function buildDigging(source: string, output: string, version: Asse
   }).join('\n');
 
   const contributionPage = renderPage({
-    title: 'Digging · Blog', description: '开源项目贡献统计。', route: 'digging/', version,
+    title: 'Digging · Blog', route: 'digging/', version,
     body: `<section class="contributions" aria-label="开源贡献">
       <div class="model-network" role="img" aria-label="${escape(models.map(model => model.name).join('、'))} 的图标连线图">
         <svg class="model-connections" viewBox="0 0 780 210" fill="none" aria-hidden="true">

@@ -6,7 +6,7 @@ const navigation = [
   ...categoryIds.map(id => ({ route: listingRoute(id), title: categoryTitles[id] })),
   { route: 'digging/', title: 'Digging' },
 ] as const;
-type PageOptions = { title: string; description: string; body: string; version: AssetVersion } & (
+type PageOptions = { title: string; body: string; version: AssetVersion } & (
   | { route: typeof navigation[number]['route'] }
   | { route: ArticleRoute; listing: ListingRoute }
 );
@@ -20,7 +20,7 @@ export function siteRoot(route: PageOptions['route']) {
 }
 
 export function renderPage(options: PageOptions) {
-  const { title, description, route, body, version } = options;
+  const { title, route, body, version } = options;
   const article = 'listing' in options;
   const pageClass = article ? 'post-page' : route === 'digging/' ? 'contributions-page' : 'home-page';
   const root = siteRoot(route);
@@ -40,10 +40,8 @@ export function renderPage(options: PageOptions) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="${escape(description)}">
   <meta property="og:type" content="${article ? 'article' : 'website'}">
   <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${siteUrl}${route}">
   <meta name="twitter:card" content="summary">
   <title>${escape(title)}</title>

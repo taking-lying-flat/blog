@@ -15,7 +15,6 @@ export type ArticleEntry = ArticleSource & {
   slug: string;
   categoryOrder?: number;
   date: `${number}-${number}-${number}`;
-  description: string;
   tags: string[];
 };
 

@@ -1,21 +1,13 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { siteImages } from './src/assets.ts';
 import catalog from './posts.ts';
 import { categoryIds } from './src/catalog.ts';
 import { localAsset, readLake } from './src/lake.ts';
 
 const root = path.resolve(import.meta.dirname, '../../../..');
-const directory = path.join(root, 'assets/articles');
-
-async function filesIn(directory: string): Promise<string[]> {
-  const entries = await readdir(directory, { withFileTypes: true });
-  const groups = await Promise.all(entries.map(entry => {
-    const file = path.join(directory, entry.name);
-    return entry.isDirectory() ? filesIn(file) : [file];
-  }));
-  return groups.flat();
-}
+const directory = path.join(root, 'assets');
 
 const problems: string[] = [];
 const registered = new Set(catalog.map(entry => path.resolve(root, 'site', entry.file)));
@@ -23,7 +15,11 @@ const sources = await Promise.all(categoryIds.map(async id => {
   const folder = path.join(root, id);
   return (await readdir(folder)).map(file => path.join(folder, file));
 }));
-const images = await filesIn(directory);
+const files = await readdir(directory);
+for (const file of siteImages) {
+  if (!files.includes(file)) problems.push('Missing site image: ' + file);
+}
+const images = files.filter(file => file !== 'site' && !siteImages.includes(file)).map(file => path.join(directory, file));
 const assetName = (file: string) => 'assets/' + path.relative(directory, file);
 const available = new Set(images.map(assetName));
 const used = new Set<string>();

@@ -2,7 +2,7 @@
 <h1 id="-input-projections-and-gating">🦊 Input Projections and Gating</h1>
 <p>GDN 的 chunkwise 计算需要两类输入：描述当前内容的 QKV，以及控制状态更新的衰减门与写入门。Qwen3.5 的实现先在外层完成投影和短卷积，再进入 chunk 内核完成归一化、分块与累计衰减计算</p>
 <figure class="lake-figure" style="width: 640px;">
-  <img src="assets/model/15cc70833f0cd60b35726b49d8f778f8.png" alt="Gated DeltaNet 模型与 token mixer 结构，Yang et al., Figure 1，CC BY 4.0" width="2058" height="1122">
+  <img src="assets/15cc70833f0cd60b35726b49d8f778f8.png" alt="Gated DeltaNet 模型与 token mixer 结构，Yang et al., Figure 1，CC BY 4.0" width="2058" height="1122">
 </figure>
 <p>设进入 GDN 层的单个 token 表示为 <card type="inline" name="math" value="data:%7B%22id%22%3A%22import-math-1%22%2C%22code%22%3A%22%5C%5Cboldsymbol%7Bx%7D_t%22%7D"></card>。Qwen3.8-Flash-Next 技术报告 §2.1.1 将 QKV 的特征生成写为投影、短因果卷积与激活的复合映射；Q/K 还需沿 head 的特征维归一化。用 <card type="inline" name="math" value="data:%7B%22id%22%3A%22import-math-2%22%2C%22code%22%3A%22%5C%5Cwidehat%7B%5C%5Cboldsymbol%7Bq%7D%7D_t%22%7D"></card> 表示尚未乘 head dimension scaling 的归一化 query</p>
 <div class="equation" tabindex="0" role="math" aria-label="\begin{aligned}

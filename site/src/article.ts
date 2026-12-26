@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { escape, type ArticleRoute } from './html.ts';
+import { escape, siteRoot, type ArticleRoute } from './html.ts';
 import { readLake, renderLake, type LakeSource } from './lake.ts';
 import { adaptor, type MathRenderer } from './math.ts';
 import type { ArticleEntry } from './catalog.ts';
@@ -121,7 +121,7 @@ export async function openArticle(root: string, entry: ArticleEntry) {
 }
 
 export async function renderArticle({ info, lake }: Awaited<ReturnType<typeof openArticle>>, renderMath: MathRenderer) {
-  const { content, assets } = await renderLake(lake, renderMath);
+  const { content, assets } = await renderLake(lake, renderMath, siteRoot(info.route));
   const prose = parseProse(namespaceMathJaxEquationAnchors(content, info.slug));
   normalizeProse(prose.body);
   markLakeMathSpacing(prose.body);

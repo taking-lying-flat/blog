@@ -46,14 +46,10 @@ function attributesOf(opening: string): Record<string, string> {
 }
 
 export function localAsset(file: string | undefined) {
-  if (!file || !/^assets\/(?:icon|model|diagram|table|chart|example)\/[a-f0-9]{32}\.(?:png|jpe?g|gif|webp|avif|svg|ico)$/.test(file)) {
+  if (!file || !/^assets\/[a-f0-9]{32}\.(?:png|jpe?g|gif|webp|avif|svg|ico)$/.test(file)) {
     throw new Error(`Invalid local Lake asset: ${file}`);
   }
   return file;
-}
-
-export function publishedAsset(file: string) {
-  return 'assets/' + localAsset(file).slice(file.lastIndexOf('/') + 1);
 }
 
 function lakeAssets(source: string) {
@@ -90,7 +86,7 @@ export async function readLake(file: string) {
   let titleIcon;
   if (icon) {
     const src = localAsset(icon['data-asset']);
-    if (!src.startsWith('assets/icon/') || !icon.content || !icon['data-source']) {
+    if (!icon.content || !icon['data-source']) {
       throw new Error(`Invalid Lake title icon: ${file}`);
     }
     titleIcon = { src, alt: icon.content, source: icon['data-source'] };
@@ -104,7 +100,7 @@ export async function readLake(file: string) {
 
 export type LakeSource = Awaited<ReturnType<typeof readLake>>;
 
-export async function renderLake({ file, body: source, assets }: LakeSource, renderMath: MathRenderer) {
+export async function renderLake({ file, body: source, assets }: LakeSource, renderMath: MathRenderer, root: string) {
   const body = bindMathPunctuation(source);
   const fragments: string[] = [];
   const opening = /<card\b[^>]*>/g;
@@ -146,7 +142,7 @@ export async function renderLake({ file, body: source, assets }: LakeSource, ren
   fragments.push(body.slice(last));
   const content = fragments.join('').replace(
     /\b(src|href)="(assets\/[^"]+)"/g,
-    (_, attribute: string, ref: string) => attribute + '="' + escape(publishedAsset(decode(ref))) + '"',
+    (_, attribute: string, ref: string) => attribute + '="' + escape(root + localAsset(decode(ref))) + '"',
   );
   return { content, assets };
 }

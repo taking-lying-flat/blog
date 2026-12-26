@@ -7,7 +7,6 @@ const posts: ArticleEntry[] = [
     category: "upstream",
     date: "2026-12-19",
     tags: ["#9841", "#9901", "#10341", "#9947", "#9921"],
-    description: "#9841 #9901 #10341 #9947 #9921",
   },
   {
     file: "../upstream/627bc5adc13924d05ba8b65198adfc01.lake",
@@ -15,7 +14,6 @@ const posts: ArticleEntry[] = [
     category: "upstream",
     date: "2026-12-14",
     tags: ["#6128", "#6243"],
-    description: "#6128 #6243",
   },
   {
     file: "../staging/eef01ea9532a19d89b95c358c18cfef9.lake",
@@ -23,7 +21,6 @@ const posts: ArticleEntry[] = [
     category: "staging",
     categoryOrder: 2,
     date: "2026-12-13",
-    description: "从逐线程标量 FMA 到 Warp 级矩阵乘累加，结合 CUDA C++ 设备代码和 SASS 讲解共享内存布局、WGMMA、tcgen05、TMA 与双缓冲流水线",
     tags: ["CUDA", "GPU Kernels", "Hopper", "Blackwell"],
   },
   {
@@ -32,7 +29,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 2,
     date: "2026-12-12",
-    description: "TileLang 论文笔记，结合 FlashMLA 介绍 Tile 编程模型、融合 Tile 级图、Roofline 代价模型与布局、流水线及指令推导",
     tags: ["TileLang", "FlashMLA", "GPU Kernels", "Roofline"],
   },
   {
@@ -42,7 +38,6 @@ const posts: ArticleEntry[] = [
     categoryOrder: 4,
     date: "2026-12-07",
     tags: ["ms-swift", "ChatML", "Qwen3-Omni", "Multimodal SFT"],
-    description: "ms-swift 的模型与模板注册、ChatML 渲染、Qwen3-Omni 多模态编码，以及从数据整理到 Thinker forward 与训练损失的完整链路",
   },
   {
     file: "../infra/dae1f35078c3308c76f46b87ffe7fec1.lake",
@@ -50,7 +45,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 3,
     date: "2026-11-21",
-    description: "确定性推理笔记：浮点归约顺序、批次不变性与张量并行规模，以及通过树形矩阵乘法和集合通信对齐训练与推理",
     tags: ["Deterministic Inference", "Tensor Parallelism", "TBIK"],
   },
   {
@@ -59,7 +53,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 6,
     date: "2026-11-21",
-    description: "Entropy and Exploration：高熵 Token 与 RLVR 推理增益，以及扩散语言模型的生成顺序、灵活性陷阱与 JustGRPO",
     tags: ["RLVR", "Token Entropy", "JustGRPO", "Diffusion LLM"],
   },
   {
@@ -68,7 +61,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 4,
     date: "2026-10-31",
-    description: "Technical Report II：Qwen3.8-Flash-Next 的 Gated DeltaNet、Qwen Sparse Attention、门控残差、n-gram 嵌入与 Muon 训练方案。",
     tags: ["Qwen3.8-Flash-Next", "Qwen Sparse Attention", "Gated Residual", "Muon"],
   },
   {
@@ -77,7 +69,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 5,
     date: "2026-10-24",
-    description: "策略优化笔记：Score Centering 缓解训练与推理不匹配引起的梯度漂移，以及 RIPO 的黎曼等距裁剪与探索坍缩分析",
     tags: ["Score Centering", "RIPO"],
   },
   {
@@ -86,7 +77,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 8,
     date: "2026-10-11",
-    description: "AWQ 论文笔记：显著权重保护、激活感知缩放与 TinyChat 边缘部署。",
     tags: ["AWQ", "TinyChat"],
   },
   {
@@ -95,7 +85,6 @@ const posts: ArticleEntry[] = [
     category: "staging",
     categoryOrder: 1,
     date: "2026-10-07",
-    description: "优化器笔记：Muon 的矩阵正交化与 Newton–Schulz 迭代、权重衰减和更新尺度修正，以及基于 ZeRO-1 的分布式实现。",
     tags: ["Muon", "Newton–Schulz", "Distributed Muon"],
   },
   {
@@ -104,7 +93,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 3,
     date: "2026-10-06",
-    description: "Technical Report I：MiniCPM-o 4.5 的全模态架构、Omni-Flow 与训练，以及 Qwen3.5-Omni 的架构、预训练与后训练。",
     tags: ["MiniCPM-o 4.5", "Qwen3.5-Omni"],
   },
   {
@@ -113,7 +101,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 7,
     date: "2026-09-23",
-    description: "模型量化笔记：QuaRot 的 Hadamard 旋转、SpinQuant 的可学习旋转与 FlatQuant 的可学习仿射变换。",
     tags: ["QuaRot", "SpinQuant", "FlatQuant"],
   },
   {
@@ -121,7 +108,6 @@ const posts: ArticleEntry[] = [
     slug: "on-policy-distillation",
     category: "rollouts",
     date: "2026-10-06",
-    description: "On-Policy Distillation 笔记：OPD 的自生成序列蒸馏、GKD 与强化学习目标，以及 DOPD 的特权错觉、token 级优势和双重蒸馏。",
     tags: ["GKD", "DOPD"],
   },
   {
@@ -130,7 +116,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 6,
     date: "2026-10-05",
-    description: "生成模型笔记：Flow-GRPO 的在线强化学习、随机采样与 KL 正则化，以及 DiffusionNFT 的前向过程、负样本感知微调与策略优化",
     tags: ["Flow-GRPO", "DiffusionNFT"],
   },
   {
@@ -139,7 +124,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 7,
     date: "2026-10-05",
-    description: "扩散语言模型笔记：LLaDA 的训练与重掩码算法，以及 Block Diffusion 的块间自回归、块内扩散、KV 缓存和低方差噪声调度",
     tags: ["LLaDA", "Block Diffusion"],
   },
   {
@@ -148,7 +132,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 11,
     date: "2026-10-07",
-    description: "DFlash 与 UBTree 笔记：块扩散并行草稿生成、目标模型特征注入，以及一元提议器、二元选择器与面向树结构的训练",
     tags: ["DFlash", "UBTree"],
   },
   {
@@ -157,7 +140,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 10,
     date: "2026-10-04",
-    description: "EAGLE 系列笔记：EAGLE 的特征预测与错位 token 输入、EAGLE-2 的动态草稿树，以及 EAGLE-3 的多层特征融合与训练时测试",
     tags: ["EAGLE", "EAGLE-2", "EAGLE-3"],
   },
   {
@@ -166,7 +148,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 9,
     date: "2026-10-04",
-    description: "投机解码与投机采样笔记：草稿生成、并行验证、作者伪代码与分布保持证明，以及 Medusa 的多预测头、树形注意力、典型性接受和训练策略",
     tags: ["Speculative Decoding", "Speculative Sampling", "Medusa"],
   },
   {
@@ -175,7 +156,6 @@ const posts: ArticleEntry[] = [
     category: "staging",
     categoryOrder: 3,
     date: "2026-10-03",
-    description: "思维链与推理方法笔记：ReAct 的推理与行动协同，Tree of Thoughts 的思维分解、候选生成、状态评估与搜索，CoT-Decoding 的候选路径探索和答案置信度筛选，以及 CPO 的思维偏好链构建与训练目标",
     tags: ["ReAct", "Tree of Thoughts", "CoT-Decoding", "CPO"],
   },
   {
@@ -184,7 +164,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 4,
     date: "2026-10-02",
-    description: "分布式并行笔记：梯度检查点的重计算与内存优化、Megatron-LM 的张量并行，以及 DeepSpeed ZeRO 的模型状态分片、显存优化和通信量分析",
     tags: ["Gradient Checkpointing", "Megatron-LM", "ZeRO"],
   },
   {
@@ -193,7 +172,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 5,
     date: "2026-11-28",
-    description: "RingAttention 笔记：沿序列维度分布查询块、KV 环形传输、在线 Softmax 与计算通信重叠，以及 FFN 分块计算的调度边界",
     tags: ["RingAttention", "Context Parallelism", "Blockwise Transformer"],
   },
   {
@@ -202,7 +180,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 6,
     date: "2026-10-01",
-    description: "位置编码笔记：RoFormer、RoPE、YaRN、DCA 与 Qwen3.5 Interleaved MRoPE，涵盖相对位置关系、上下文扩展、旋转通道配对、三轴位置表与 T/H/W 交错选轴",
     tags: ["RoFormer", "RoPE", "YaRN", "Dual Chunk Attention", "MRoPE"],
   },
   {
@@ -211,7 +188,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 2,
     date: "2026-10-01",
-    description: "DeepSeek-V3.2、mHC 与 Engram 笔记：DSA 稀疏注意力、GRPO 稳定性改进、流形约束超连接，以及 N-gram 条件记忆与系统优化",
     tags: ["DeepSeek-V3.2", "mHC", "Engram"],
   },
   {
@@ -220,7 +196,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 4,
     date: "2026-09-30",
-    description: "策略优化笔记：DAPO、GSPO 与 SAPO，涵盖裁剪改进、序列级优化及软门控梯度分析",
     tags: ["DAPO", "GSPO", "SAPO"],
   },
   {
@@ -229,7 +204,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 3,
     date: "2026-09-30",
-    description: "策略优化笔记：ORPO 的优势比目标、KTO 的前景理论与二元反馈，以及 SimPO 的长度归一化奖励和目标间隔",
     tags: ["ORPO", "KTO", "SimPO"],
   },
   {
@@ -238,7 +212,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 2,
     date: "2026-09-29",
-    description: "策略优化笔记：RLHF 中的 PPO 实践、KL 惩罚与奖励塑形、DPO，以及 DeepSeekMath 的 GRPO。",
     tags: ["PPO", "DPO", "GRPO"],
   },
   {
@@ -247,7 +220,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 1,
     date: "2026-09-28",
-    description: "DeepSeekMoE、DeepSeek-V2、DeepSeek-V3 与 DeepSeek-R1 笔记：MLA、专家路由、MTP、FP8、GRPO 与多阶段强化学习。",
     tags: ["DeepSeekMoE", "DeepSeek-V2", "DeepSeek-V3", "DeepSeek-R1"],
   },
   {
@@ -256,7 +228,6 @@ const posts: ArticleEntry[] = [
     category: "rollouts",
     categoryOrder: 1,
     date: "2026-09-27",
-    description: "策略优化笔记：TRPO、广义优势估计 GAE 与 PPO。",
     tags: ["TRPO", "GAE", "PPO"],
   },
   {
@@ -266,7 +237,6 @@ const posts: ArticleEntry[] = [
     categoryOrder: 5,
     date: "2026-11-10",
     tags: ["Gated DeltaNet", "Chunkwise Training", "Qwen3.5"],
-    description: "GDN 的 chunkwise 计算需要两类输入：描述当前内容的 QKV，以及控制状态更新的衰减门与写入门。Qwen3.5 的实现先在外层完成投影和短卷积，再进入 chunk 内核完成归一化、分块与累计衰减计算",
   },
   {
     file: "../modeling/f41afc6395d9aa6183d7c96661864e64.lake",
@@ -274,7 +244,6 @@ const posts: ArticleEntry[] = [
     category: "modeling",
     categoryOrder: 5,
     date: "2026-09-26",
-    description: "Token Mixer 笔记：Gated DeltaNet、Kimi Linear 与 Gated DeltaNet-2。",
     tags: ["Gated DeltaNet", "Kimi Linear", "Gated DeltaNet-2"],
   },
   {
@@ -283,7 +252,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 1,
     date: "2026-09-26",
-    description: "FlashAttention 系列笔记：I/O 感知、分块与重计算、任务划分、异步流水线与 FP8。",
     tags: ["FlashAttention", "FlashAttention-2", "FlashAttention-3"],
   },
   {
@@ -292,7 +260,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 5,
     date: "2026-09-24",
-    description: "生成模型笔记：Rectified Flow、Flow Matching 与 Stable Diffusion 3。",
     tags: ["Rectified Flow", "Flow Matching", "Stable Diffusion 3"],
   },
   {
@@ -301,7 +268,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 2,
     date: "2026-09-24",
-    description: "生成模型笔记：归一化流、Neural ODE、连续归一化流与 FFJORD。",
     tags: ["Normalizing Flows", "Neural ODE", "FFJORD"],
   },
   {
@@ -310,7 +276,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 4,
     date: "2026-09-23",
-    description: "生成模型笔记：EDM、DPM-Solver 与 Consistency Models 的一致性蒸馏及独立训练。",
     tags: ["EDM", "DPM-Solver", "Consistency Models"],
   },
   {
@@ -319,7 +284,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 3,
     date: "2026-09-23",
-    description: "生成模型笔记：DDPM、DDIM 与 Score-SDE。",
     tags: ["DDPM", "DDIM", "Score-SDE"],
   },
   {
@@ -328,7 +292,6 @@ const posts: ArticleEntry[] = [
     category: "diffusers",
     categoryOrder: 1,
     date: "2026-09-23",
-    description: "生成模型笔记：Auto-Encoding Variational Bayes、非平衡热力学扩散模型与 Noise Conditional Score Network。",
     tags: ["VAE (AEVB)", "Diffusion Models (2015)", "NCSN"],
   },
   {
@@ -337,7 +300,6 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 6,
     date: "2026-09-23",
-    description: "模型量化笔记：Optimal Brain Compression、GPTQ 与 GPTAQ 的最优权重更新及非对称校准。",
     tags: ["Optimal Brain Compression", "GPTQ", "GPTAQ"],
   },
   {
@@ -347,7 +309,6 @@ const posts: ArticleEntry[] = [
     categoryOrder: 6,
     date: "2026-11-07",
     tags: ["Log-Probability", "Megatron Core", "vLLM", "Liger-Kernel"],
-    description: "考虑包含 m 个样本的二分类数据集，第 i 个样本的输入为 x^{(i)}，标签为 y^{(i)}\\in\\{0,1\\}。模型通过 logistic 函数将得分映射为类别概率",
   },
   {
     file: "../staging/83a16ae43d7bad938d7ee5bb53d18ebc.lake",
@@ -356,7 +317,6 @@ const posts: ArticleEntry[] = [
     categoryOrder: 7,
     date: "2026-08-30",
     tags: ["Attention", "MLA", "FlashAttention", "Packing", "Padding-Free"],
-    description: "矩阵计算视角、MHA 与 MLA、Online Softmax、FlashAttention，以及 packing 与 padding-free 的序列边界",
   },
   {
     file: "../upstream/d6b85853f1f4182215d9dfbfc465ca92.lake",
@@ -364,7 +324,6 @@ const posts: ArticleEntry[] = [
     category: "upstream",
     date: "2026-08-30",
     tags: ["#45902", "#44910"],
-    description: "#45902 #44910",
   },
   {
     file: "../upstream/1ed8fa255df7cb1cbad992060c5c6965.lake",
@@ -372,7 +331,6 @@ const posts: ArticleEntry[] = [
     category: "upstream",
     date: "2026-08-27",
     tags: ["#51525", "#2441"],
-    description: "#51525 #2441",
   },
   {
     file: "../upstream/a8ac0a6cf7f05ca4b3e53e81f15c1d15.lake",
@@ -380,7 +338,6 @@ const posts: ArticleEntry[] = [
     category: "upstream",
     date: "2026-08-26",
     tags: ["#51593", "#7898", "#3565"],
-    description: "#51593 #7898 #3565",
   },
 ];
 

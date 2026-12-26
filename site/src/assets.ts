@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+export const siteImages = ['github-avatar.jpg', 'anime-readers.png'];
+
 export type AssetVersion = (file: string) => string;
 
 export function createAssetVersioner(output: string): AssetVersion {
@@ -22,6 +24,7 @@ export async function copySiteAssets(root: string, output: string) {
   const primer = path.join(root, 'node_modules/@primer/primitives');
   await cp(path.join(root, 'css'), target, { recursive: true });
   await cp(path.join(root, '../assets/site'), target, { recursive: true });
+  for (const file of siteImages) await copyFile(path.join(root, '../assets', file), path.join(target, file));
   await copyFile(path.join(import.meta.dirname, '../reader.js'), path.join(target, 'reader.js'));
   for (const mode of ['light', 'dark']) {
     await copyFile(path.join(primer, `dist/css/functional/themes/${mode}-tritanopia.css`),
@@ -61,5 +64,4 @@ export async function copySiteAssets(root: string, output: string) {
     `${mathFont.name} ${mathFont.version}\n${mathFont.repository.url}\nLicense: ${mathFont.license}\n\n` +
     await readFile(path.join(root, 'node_modules/@mathjax/src/LICENSE'), 'utf8'));
   await copyFile(path.join(root, 'node_modules/@shikijs/themes/LICENSE'), path.join(target, 'licenses/Shiki.txt'));
-  await cp(path.join(root, 'licenses'), path.join(target, 'licenses'), { recursive: true });
 }

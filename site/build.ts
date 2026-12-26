@@ -7,7 +7,6 @@ import { copySiteAssets, createAssetVersioner } from './src/assets.ts';
 import { categoryTitles, listingRoute, orderCategories, validateCategoryStyles, type CategoryGroup } from './src/catalog.ts';
 import { codeStylesheet } from './src/code.ts';
 import { siteUrl } from './src/html.ts';
-import { publishedAsset } from './src/lake.ts';
 import { createMathRenderer } from './src/math.ts';
 import { renderListing, renderPost } from './src/pages.ts';
 
@@ -18,11 +17,6 @@ async function writePost(output: string, post: Post, html: string) {
   const directory = path.join(output, info.route);
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), html);
-  for (const file of post.assets) {
-    const target = path.join(directory, publishedAsset(file));
-    await mkdir(path.dirname(target), { recursive: true });
-    await copyFile(path.join(root, '../assets/articles', file.slice('assets/'.length)), target);
-  }
 }
 
 async function build(output: string) {
@@ -46,6 +40,8 @@ async function build(output: string) {
     categories.push({ id, posts: summaries });
   }
   await copySiteAssets(root, output);
+  const images = new Set(pageGroups.flat().flatMap(post => [...post.assets]));
+  for (const file of images) await copyFile(path.join(root, '..', file), path.join(output, file));
   await writeFile(path.join(output, 'assets/code-theme.css'), codeStylesheet());
   await writeFile(path.join(output, 'assets/math.css'), math.stylesheet());
   const version = createAssetVersioner(output);
