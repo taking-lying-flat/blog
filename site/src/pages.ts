@@ -29,8 +29,8 @@ export function renderListing({ id, posts }: CategoryGroup<PostSummary>, version
   return renderPage({
     title: `${name} · Blog`, route, version,
     body: `<div class="home-garden" aria-hidden="true">
-    <img class="home-background-day" src="${root}assets/garden-background.png?v=${version('assets/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
-    <img class="home-background-night" src="${root}assets/starry-background.png?v=${version('assets/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">
+    <img class="home-background-day" src="${root}assets/site/garden-background.png?v=${version('assets/site/garden-background.png')}" width="1536" height="1024" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <img class="home-background-night" src="${root}assets/site/starry-background.png?v=${version('assets/site/starry-background.png')}" width="1536" height="1024" alt="" decoding="async" draggable="false">
     <div class="home-atmosphere home-atmosphere-day">${ambientGutters('day')}</div>
     <div class="home-atmosphere home-atmosphere-night">${ambientGutters('night')}</div>
   </div>

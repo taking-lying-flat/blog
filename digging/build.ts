@@ -1,4 +1,4 @@
-import { mkdir, writeFile, copyFile, cp } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { escape, renderPage } from '../site/src/html.ts';
@@ -10,7 +10,6 @@ export async function buildDigging(source: string, output: string, version: Asse
   const directory = path.join(output, 'digging');
   await mkdir(directory, { recursive: true });
   await copyFile(path.join(source, 'style.css'), path.join(directory, 'style.css'));
-  await cp(path.join(source, 'assets'), path.join(directory, 'assets'), { recursive: true });
   const starCounts: Record<string, number> = repositoryStars.repositories;
   const models = [
     { name: 'Claude', icon: 'claude-color', x: 75, y: 55 },
@@ -25,7 +24,7 @@ export async function buildDigging(source: string, output: string, version: Asse
     { name: 'Muse', icon: 'muse-color', x: 705, y: 155 },
   ];
   const modelNodes = models.map(model => `<span class="model-node" style="left:${model.x / 780 * 100}%;top:${model.y / 210 * 100}%" title="${escape(model.name)}" aria-hidden="true">
-    <img src="assets/model-${model.icon}.svg" width="34" height="34" alt="">
+    <img src="../assets/digging/model-${model.icon}.svg" width="34" height="34" alt="">
   </span>`).join('\n');
 
   const contributionList = [...contributions.projects].sort((a, b) => b.count - a.count).map((project) => {
@@ -35,7 +34,7 @@ export async function buildDigging(source: string, output: string, version: Asse
     const formattedStars = stars.toLocaleString('en-US');
     return `<li class="contribution-item">
       <a class="contribution-project" href="${repository}" target="_blank" rel="noopener noreferrer">
-        <img src="assets/${escape(project.icon)}" width="36" height="36" alt="" loading="lazy" decoding="async">
+        <img src="../assets/digging/${escape(project.icon)}" width="36" height="36" alt="" loading="lazy" decoding="async">
         <span><strong>${escape(project.name)}<span class="contribution-stars" aria-label="${formattedStars} GitHub stars">★ ${formattedStars}</span></strong><small>${escape(project.repo.split('/', 1)[0] ?? project.repo)}</small></span>
       </a>
       <span class="contribution-count">

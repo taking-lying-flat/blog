@@ -11,7 +11,7 @@
 
 构建入口为 `site/build.ts`，文章登记在 `site/posts.ts`，浏览器入口为 `site/reader.ts`，共用样式在 `site/css/`。
 
-各栏目的 Lake 正文直接放在对应目录下，分别为 `modeling/`、`infra/`、`rollouts/`、`diffusers/`、`upstream/` 和 `staging/`。`site/posts.ts` 中的分类名与目录名一致。文章插图、图标、头像和页脚插画直接放在仓库根目录的 `assets/`。站点背景图留在 `assets/site/`，Digging 图片留在 `digging/assets/`。
+各栏目的 Lake 正文直接放在对应目录下，分别为 `modeling/`、`infra/`、`rollouts/`、`diffusers/`、`upstream/` 和 `staging/`。`site/posts.ts` 中的分类名与目录名一致。文章插图和文章图标直接放在仓库根目录的 `assets/`。站点背景图、头像和页脚插画放在 `assets/site/`，Digging 的图标和背景图放在 `assets/digging/`。
 
 全站[禁止任何形式的向前兼容和向后兼容](.agents/skills/blog-writing/SKILL.md#禁止兼容)。变更时一次性更新所有引用和调用方，删除旧实现。网址直接替换，不保留旧地址或重定向。文章只使用当前 Lake 格式，不提供 Markdown 导出。
 

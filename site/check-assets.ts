@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { siteImages } from './src/assets.ts';
 import catalog from './posts.ts';
 import { categoryIds } from './src/catalog.ts';
 import { localAsset, readLake } from './src/lake.ts';
@@ -15,11 +14,9 @@ const sources = await Promise.all(categoryIds.map(async id => {
   const folder = path.join(root, id);
   return (await readdir(folder)).map(file => path.join(folder, file));
 }));
-const files = await readdir(directory);
-for (const file of siteImages) {
-  if (!files.includes(file)) problems.push('Missing site image: ' + file);
-}
-const images = files.filter(file => file !== 'site' && !siteImages.includes(file)).map(file => path.join(directory, file));
+const images = (await readdir(directory, { withFileTypes: true }))
+  .filter(entry => !entry.isDirectory())
+  .map(entry => path.join(directory, entry.name));
 const assetName = (file: string) => 'assets/' + path.relative(directory, file);
 const available = new Set(images.map(assetName));
 const used = new Set<string>();

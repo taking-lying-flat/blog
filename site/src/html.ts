@@ -46,7 +46,7 @@ export function renderPage(options: PageOptions) {
   <meta name="twitter:card" content="summary">
   <title>${escape(title)}</title>
   <link rel="canonical" href="${siteUrl}${route}">
-  <link rel="icon" href="${asset('assets/github-avatar.jpg')}" type="image/jpeg" sizes="160x160">
+  <link rel="icon" href="${asset('assets/site/github-avatar.jpg')}" type="image/jpeg" sizes="160x160">
   <link rel="stylesheet" href="${asset('assets/fonts/index.css')}">
   <link rel="stylesheet" href="${asset('assets/fonts/noto-sans-sc.css')}">
   <link rel="stylesheet" href="${asset('assets/fonts/noto-serif-sc.css')}">
@@ -73,7 +73,7 @@ export function renderPage(options: PageOptions) {
   </header>
   <main class="main ${pageClass}" id="main">${body}</main>
   <footer class="site-footer">
-    ${article ? '' : `<img class="footer-art" src="${asset('assets/anime-readers.png')}" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" decoding="async">`}
+    ${article ? '' : `<img class="footer-art" src="${asset('assets/site/anime-readers.png')}" width="2172" height="724" alt="" aria-hidden="true" loading="lazy" decoding="async">`}
     <span>© 2026 <a href="${root}">Blog</a></span>
     <span>托管于 <a href="https://github.com/taking-lying-flat/blog">GitHub Pages</a></span>
   </footer>

@@ -3,8 +3,6 @@ import { readFileSync } from 'node:fs';
 import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-export const siteImages = ['github-avatar.jpg', 'anime-readers.png'];
-
 export type AssetVersion = (file: string) => string;
 
 export function createAssetVersioner(output: string): AssetVersion {
@@ -23,8 +21,9 @@ export async function copySiteAssets(root: string, output: string) {
   const target = path.join(output, 'assets');
   const primer = path.join(root, 'node_modules/@primer/primitives');
   await cp(path.join(root, 'css'), target, { recursive: true });
-  await cp(path.join(root, '../assets/site'), target, { recursive: true });
-  for (const file of siteImages) await copyFile(path.join(root, '../assets', file), path.join(target, file));
+  for (const folder of ['site', 'digging']) {
+    await cp(path.join(root, '../assets', folder), path.join(target, folder), { recursive: true });
+  }
   await copyFile(path.join(import.meta.dirname, '../reader.js'), path.join(target, 'reader.js'));
   for (const mode of ['light', 'dark']) {
     await copyFile(path.join(primer, `dist/css/functional/themes/${mode}-tritanopia.css`),
