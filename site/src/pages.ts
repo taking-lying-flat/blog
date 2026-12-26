@@ -1,7 +1,7 @@
-import { escape, listingNames, renderPage, siteRoot, type ListingRoute } from './html.ts';
+import { escape, renderPage, siteRoot } from './html.ts';
 import { publishedAsset } from './lake.ts';
 import type { AssetVersion } from './assets.ts';
-import { listingRoute, type CategoryGroup } from './catalog.ts';
+import { categoryTitles, listingRoute, type CategoryGroup, type ListingRoute } from './catalog.ts';
 import type { Post, PostInfo, PostSummary } from './article.ts';
 
 const dates = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
@@ -24,20 +24,18 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
 }).join('');
 
 const listingDescriptions: Record<ListingRoute, string> = {
+  'modeling/': '模型架构、技术报告、Token Mixer 与位置编码的论文笔记。',
   '': '关于模型、论文与源码的技术笔记。',
-  'infra/': 'GPU 算子、分布式并行与确定性推理的论文笔记。',
+  'infra/': 'GPU 算子、分布式并行、确定性推理、量化与投机解码的论文笔记。',
   'rollouts/': '强化学习、策略优化、偏好学习与在线策略蒸馏的论文笔记。',
-  'diffusers/': '扩散模型、流匹配与生成模型训练的论文笔记。',
+  'diffusers/': '扩散模型、流匹配、生成模型训练与扩散语言模型的论文笔记。',
   'upstream/': '开源项目的问题分析与修复记录。',
 };
 
-export function renderListing(route: ListingRoute, categories: CategoryGroup<PostSummary>[], version: AssetVersion) {
+export function renderListing({ id, posts }: CategoryGroup<PostSummary>, version: AssetVersion) {
+  const route = listingRoute(id);
   const root = siteRoot(route);
-  const name = listingNames[route];
-  const filters = categories.length > 1 ? `<nav class="category-nav" aria-label="${name} 分类">
-      <button type="button" data-category="all" aria-pressed="true">全部</button>
-      ${categories.map(({ id, title }) =>
-      `<button type="button" data-category="${id}" aria-pressed="false">${escape(title)}</button>`).join('')}</nav>` : '';
+  const name = categoryTitles[id];
   return renderPage({
     title: `${name} · Blog`, route, version,
     description: listingDescriptions[route],
@@ -48,11 +46,9 @@ export function renderListing(route: ListingRoute, categories: CategoryGroup<Pos
     <div class="home-atmosphere home-atmosphere-night">${ambientGutters('night')}</div>
   </div>
   <section class="garden-articles" aria-label="${name} 目录">
-    ${filters}
-    ${categories.map(({ id, title, posts: categoryPosts }) => {
-      return `<section class="post-group" data-category="${id}" aria-labelledby="category-${id}">
-      <div class="post-group-heading"><h2 id="category-${id}">${escape(title)}</h2><span>${categoryPosts.length} 篇</span></div>
-      <div class="post-list">${categoryPosts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
+    <section class="post-group" data-category="${id}" aria-labelledby="category-${id}">
+      <div class="post-group-heading"><h2 id="category-${id}">${name}</h2><span>${posts.length} 篇</span></div>
+      <div class="post-list">${posts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
       <h3><a href="${root}${post.route}">${renderTitle(post, root + post.route)}</a></h3>
       <footer class="entry-footer">
         <div class="entry-details">
@@ -61,8 +57,8 @@ export function renderListing(route: ListingRoute, categories: CategoryGroup<Pos
         </div>
         <svg class="entry-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </footer>
-    </article>`).join('\n')}</div></section>`;
-    }).join('\n')}
+    </article>`).join('\n')}</div>
+    </section>
   </section>`,
   });
 }
@@ -88,7 +84,7 @@ export function renderPost({ info: post, content, toc }: Post, group: readonly {
           <a href="${previousRoute}"><span>← 上一篇</span>${renderTitle(previous, previousRoute)}</a>
           <a class="post-next" href="${nextRoute}"><span>下一篇 →</span>${renderTitle(next, nextRoute)}</a>
         </nav>` : ''}
-        <a class="back-link" href="${siteRoot(post.route)}${listing}">← ${listingNames[listing]}</a>
+        <a class="back-link" href="${siteRoot(post.route)}${listing}">← ${categoryTitles[post.category]}</a>
       </footer>
     </article>${toc}`,
   });

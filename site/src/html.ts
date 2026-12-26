@@ -1,17 +1,13 @@
+import { categoryIds, categoryTitles, listingRoute, type ListingRoute } from './catalog.ts';
 import type { AssetVersion } from './assets.ts';
 
 export type ArticleRoute = `posts/${string}/`;
-export const listingNames = {
-  '': 'Papers',
-  'infra/': 'Infra',
-  'rollouts/': 'Rollouts',
-  'diffusers/': 'Diffusers',
-  'upstream/': 'Upstream',
-} as const;
-export type ListingRoute = keyof typeof listingNames;
-const navigation = { ...listingNames, 'keep-digging/': 'Keep Digging' };
+const navigation = [
+  ...categoryIds.map(id => ({ route: listingRoute(id), title: categoryTitles[id] })),
+  { route: 'digging/', title: 'Digging' },
+] as const;
 type PageOptions = { title: string; description: string; body: string; version: AssetVersion } & (
-  | { route: keyof typeof navigation }
+  | { route: typeof navigation[number]['route'] }
   | { route: ArticleRoute; listing: ListingRoute }
 );
 
@@ -26,16 +22,16 @@ export function siteRoot(route: PageOptions['route']) {
 export function renderPage(options: PageOptions) {
   const { title, description, route, body, version } = options;
   const article = 'listing' in options;
-  const pageClass = article ? 'post-page' : route === 'keep-digging/' ? 'contributions-page' : 'home-page';
+  const pageClass = article ? 'post-page' : route === 'digging/' ? 'contributions-page' : 'home-page';
   const root = siteRoot(route);
   const active = article ? options.listing : route;
-  const menu = Object.entries(navigation).map(([path, name]) => {
+  const menu = navigation.map(({ route: path, title: name }) => {
     const current = path === active ? ` aria-current="${article ? 'location' : 'page'}"` : '';
     return `<li><a href="${root}${path}"${current}>${name}</a></li>`;
   }).join('\n        ');
   const styles = (article ? ['math.css', 'code-theme.css', 'reader.css', 'lake.css', 'toc.css'] : ['reader.css'])
     .map(file => 'assets/' + file);
-  if (route === 'keep-digging/') styles.push('keep-digging/style.css');
+  if (route === 'digging/') styles.push('digging/style.css');
   const asset = (file: string) => `${root}${file}?v=${version(file)}`;
   const links = styles.map(file => `<link rel="stylesheet" href="${asset(file)}">`).join('\n  ');
   return `<!doctype html>

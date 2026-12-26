@@ -1,6 +1,4 @@
 setupTheme();
-const categories = document.querySelector<HTMLElement>('.category-nav');
-if (categories) setupCategories(categories);
 const contents = document.querySelector<HTMLElement>('.post-toc');
 if (contents) setupContents(contents);
 
@@ -32,34 +30,6 @@ function setupTheme() {
     updateLabel();
     try { localStorage.setItem('blog-theme', theme); } catch {}
   });
-}
-
-function setupCategories(categoryNav: HTMLElement) {
-  const buttons = [...categoryNav.querySelectorAll<HTMLButtonElement>('[data-category]')];
-  const all = buttons.find(button => button.dataset.category === 'all');
-  if (!all) return;
-  const groups = [...document.querySelectorAll<HTMLElement>('.post-group')];
-  const syncLocation = () => {
-    const requested = location.hash.replace('#category-', '');
-    const selected = buttons.find(button => button.dataset.category === requested) ?? all;
-    for (const group of groups) {
-      group.hidden = selected !== all && group.dataset.category !== selected.dataset.category;
-    }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button === selected));
-    }
-  };
-  categoryNav.addEventListener('click', event => {
-    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-category]');
-    if (!button || button.getAttribute('aria-pressed') === 'true') return;
-    const url = new URL(location.href);
-    url.hash = button === all ? '' : `#category-${button.dataset.category}`;
-    history.pushState(null, '', url);
-    syncLocation();
-  });
-  window.addEventListener('popstate', syncLocation);
-  window.addEventListener('hashchange', syncLocation);
-  syncLocation();
 }
 
 function setupContents(paperToc: HTMLElement) {

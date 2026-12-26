@@ -1,38 +1,30 @@
-const categories = [
-  { id: 'reports', title: 'Technical Reports' },
-  { id: 'token-mixer', title: 'Token Mixer' },
-  { id: 'speculative-decoding', title: 'Speculative Decoding' },
-  { id: 'ai-infra', title: 'AI Infra' },
-  { id: 'model-efficiency', title: 'Model Efficiency' },
-  { id: 'infra', title: 'Infra', standalone: true },
-  { id: 'rollouts', title: 'Rollouts', standalone: true },
-  { id: 'diffusers', title: 'Diffusers', standalone: true },
-  { id: 'ai-systems', title: 'AI SYSTEMS' },
-  { id: 'upstream', title: 'Upstream', standalone: true },
-] as const;
-export const standaloneCategories = categories.filter(category => 'standalone' in category);
-type Category = typeof categories[number]['id'];
-type Standalone = typeof standaloneCategories[number]['id'];
-type StandaloneSource = {
-  [K in Standalone]: { category: K; file: `../${K}/${string}.lake` }
-}[Standalone];
-export type ArticleEntry = {
+export const categoryTitles = {
+  modeling: 'Modeling',
+  papers: 'Papers',
+  infra: 'Infra',
+  rollouts: 'Rollouts',
+  diffusers: 'Diffusers',
+  upstream: 'Upstream',
+} as const;
+type Category = keyof typeof categoryTitles;
+export const categoryIds = Object.keys(categoryTitles) as Category[];
+type ArticleSource = {
+  [K in Category]: { category: K; file: `../${K}/${string}.lake` }
+}[Category];
+export type ArticleEntry = ArticleSource & {
   slug: string;
   categoryOrder?: number;
   date: `${number}-${number}-${number}`;
   description: string;
   tags: string[];
-} & (
-  | StandaloneSource
-  | { category: Exclude<Category, Standalone>; file: `../papers/${string}/${string}.lake` }
-);
+};
 
 export function listingRoute(category: Category) {
-  const section = standaloneCategories.find(({ id }) => id === category);
-  return section ? `${section.id}/` as const : '';
+  return category === 'papers' ? '' : `${category}/` as const;
 }
 
-export interface CategoryGroup<T> { id: Category; title: string; posts: T[] }
+export type ListingRoute = ReturnType<typeof listingRoute>;
+export interface CategoryGroup<T> { id: Category; posts: T[] }
 
 export function validateCategoryStyles(css: string) {
   const rules = new Map<string, string>();
@@ -40,7 +32,7 @@ export function validateCategoryStyles(css: string) {
     if (selectors === undefined || declarations === undefined) continue;
     for (const selector of selectors.split(',')) rules.set(selector.trim().replace(/\s+/g, ' '), declarations);
   }
-  for (const { id } of categories) {
+  for (const id of categoryIds) {
     for (const selector of [
       `.home-page [data-category="${id}"]`,
       `[data-color-mode="dark"] .home-page [data-category="${id}"]`,
@@ -57,7 +49,7 @@ export function validateCategoryStyles(css: string) {
 
 export function orderCategories<T extends ArticleEntry>(posts: T[]) {
   const groups = new Map<Category, CategoryGroup<T>>(
-    categories.map(category => [category.id, { ...category, posts: [] }]),
+    categoryIds.map(id => [id, { id, posts: [] }]),
   );
   for (const post of posts) {
     const group = groups.get(post.category);

@@ -1,6 +1,6 @@
 .contributions-page-shell .nav { max-width: 828px; }
 .contributions-page-shell { isolation: isolate; --contribution-accent: color-mix(in srgb, var(--accent) 38%, #5a815e); background: color-mix(in srgb, var(--page) 94%, #d3bd8b); }
-.contributions-page-shell::before { content: ""; position: fixed; inset: 76px 0 0; z-index: -1; pointer-events: none; background: url("assets/keep-digging-landscape.png") center / 100% 100% no-repeat; opacity: .8; mask-image: linear-gradient(to right, #000, #000 9%, transparent 24%, transparent 76%, #000 91%, #000); }
+.contributions-page-shell::before { content: ""; position: fixed; inset: 76px 0 0; z-index: -1; pointer-events: none; background: url("assets/digging-landscape.png") center / 100% 100% no-repeat; opacity: .8; mask-image: linear-gradient(to right, #000, #000 9%, transparent 24%, transparent 76%, #000 91%, #000); }
 .contributions-page-shell .site-header { background: color-mix(in srgb, var(--page) 90%, #d3bd8b); }
 .contributions { margin-top: 4px; }
 .model-network { position: relative; aspect-ratio: 780 / 210; margin-bottom: 28px; }

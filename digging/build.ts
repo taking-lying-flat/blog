@@ -6,8 +6,8 @@ import type { AssetVersion } from '../site/src/assets.ts';
 import contributions from './contributions.json' with { type: 'json' };
 import repositoryStars from './repository-stars.json' with { type: 'json' };
 
-export async function buildKeepDigging(source: string, output: string, version: AssetVersion) {
-  const directory = path.join(output, 'keep-digging');
+export async function buildDigging(source: string, output: string, version: AssetVersion) {
+  const directory = path.join(output, 'digging');
   await mkdir(directory, { recursive: true });
   await copyFile(path.join(source, 'style.css'), path.join(directory, 'style.css'));
   await cp(path.join(source, 'assets'), path.join(directory, 'assets'), { recursive: true });
@@ -45,7 +45,7 @@ export async function buildKeepDigging(source: string, output: string, version: 
   }).join('\n');
 
   const contributionPage = renderPage({
-    title: 'Keep Digging · Blog', description: '开源项目贡献统计。', route: 'keep-digging/', version,
+    title: 'Digging · Blog', description: '开源项目贡献统计。', route: 'digging/', version,
     body: `<section class="contributions" aria-label="开源贡献">
       <div class="model-network" role="img" aria-label="${escape(models.map(model => model.name).join('、'))} 的图标连线图">
         <svg class="model-connections" viewBox="0 0 780 210" fill="none" aria-hidden="true">

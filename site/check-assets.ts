@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import catalog from './posts.ts';
-import { standaloneCategories } from './src/catalog.ts';
+import { categoryIds } from './src/catalog.ts';
 import { localAsset, readLake } from './src/lake.ts';
 
 const root = path.resolve(import.meta.dirname, '../../../..');
@@ -19,8 +19,10 @@ async function filesIn(directory: string): Promise<string[]> {
 
 const problems: string[] = [];
 const registered = new Set(catalog.map(entry => path.resolve(root, 'site', entry.file)));
-const folders = ['papers', ...standaloneCategories.map(({ id }) => id)];
-const sources = await Promise.all(folders.map(folder => filesIn(path.join(root, folder))));
+const sources = await Promise.all(categoryIds.map(async id => {
+  const folder = path.join(root, id);
+  return (await readdir(folder)).map(file => path.join(folder, file));
+}));
 const images = await filesIn(directory);
 const assetName = (file: string) => 'assets/' + path.relative(directory, file);
 const available = new Set(images.map(assetName));
