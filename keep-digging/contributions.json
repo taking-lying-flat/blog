@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "projects": [
     {
       "name": "ms-swift",
@@ -151,9 +151,9 @@
     {
       "name": "Mooncake",
       "repo": "kvcache-ai/Mooncake",
-      "count": 4,
+      "count": 5,
       "icon": "kvcache-ai.png",
-      "updatedAt": "2026-12-24T00:40:21Z"
+      "updatedAt": "2026-12-26T03:07:56Z"
     },
     {
       "name": "MFlashKV",
