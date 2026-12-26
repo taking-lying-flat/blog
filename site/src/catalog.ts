@@ -1,10 +1,10 @@
 const categories = [
   { id: 'reports', title: 'Technical Reports' },
   { id: 'token-mixer', title: 'Token Mixer' },
-  { id: 'distributed-parallelism', title: 'Distributed Parallelism' },
   { id: 'speculative-decoding', title: 'Speculative Decoding' },
-  { id: 'infra', title: 'AI Infra' },
+  { id: 'ai-infra', title: 'AI Infra' },
   { id: 'model-efficiency', title: 'Model Efficiency' },
+  { id: 'infra', title: 'Infra', standalone: true },
   { id: 'rollouts', title: 'Rollouts', standalone: true },
   { id: 'diffusers', title: 'Diffusers', standalone: true },
   { id: 'ai-systems', title: 'AI SYSTEMS' },

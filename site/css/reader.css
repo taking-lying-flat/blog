@@ -226,9 +226,9 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .home-page [data-category="reports"] { --category-ink: #98445f; --category-border: #ddb7c3; --category-bg: #fff6f8; }
 .home-page [data-category="ai-systems"] { --category-ink: #245da8; --category-border: #b4cce9; --category-bg: #f5f9ff; }
 .home-page [data-category="token-mixer"] { --category-ink: #505a9e; --category-border: #bec5e4; --category-bg: #f6f7fd; }
-.home-page [data-category="distributed-parallelism"] { --category-ink: #174f78; --category-border: #7b9db8; --category-bg: #edf4fa; }
+.home-page [data-category="infra"] { --category-ink: #174f78; --category-border: #7b9db8; --category-bg: #edf4fa; }
 .home-page [data-category="speculative-decoding"] { --category-ink: #aa4c2b; --category-border: #e5bea8; --category-bg: #fff7f1; }
-.home-page [data-category="infra"] { --category-ink: #65733a; --category-border: #cbd3b3; --category-bg: #f8faf2; }
+.home-page [data-category="ai-infra"] { --category-ink: #65733a; --category-border: #cbd3b3; --category-bg: #f8faf2; }
 .home-page [data-category="model-efficiency"] { --category-ink: #337253; --category-border: #b8d8c4; --category-bg: #f2faf5; }
 .home-page [data-category="rollouts"] { --category-ink: #1e7485; --category-border: #accfd6; --category-bg: #f3fafc; }
 .home-page [data-category="diffusers"] { --category-ink: #7950ad; --category-border: #d0bce6; --category-bg: #faf7fe; }
@@ -236,9 +236,9 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 [data-color-mode="dark"] .home-page [data-category="reports"] { --category-ink: #eca8bc; --category-border: #704052; --category-bg: #2a1920; }
 [data-color-mode="dark"] .home-page [data-category="ai-systems"] { --category-ink: #93beff; --category-border: #365780; --category-bg: #141e2d; }
 [data-color-mode="dark"] .home-page [data-category="token-mixer"] { --category-ink: #b7c0f2; --category-border: #48527e; --category-bg: #1b2035; }
-[data-color-mode="dark"] .home-page [data-category="distributed-parallelism"] { --category-ink: #8fc7f0; --category-border: #4b7798; --category-bg: #142c3d; }
+[data-color-mode="dark"] .home-page [data-category="infra"] { --category-ink: #8fc7f0; --category-border: #4b7798; --category-bg: #142c3d; }
 [data-color-mode="dark"] .home-page [data-category="speculative-decoding"] { --category-ink: #f6b194; --category-border: #80533f; --category-bg: #2d201b; }
-[data-color-mode="dark"] .home-page [data-category="infra"] { --category-ink: #c4d59a; --category-border: #586441; --category-bg: #21271a; }
+[data-color-mode="dark"] .home-page [data-category="ai-infra"] { --category-ink: #c4d59a; --category-border: #586441; --category-bg: #21271a; }
 [data-color-mode="dark"] .home-page [data-category="model-efficiency"] { --category-ink: #a2d9b6; --category-border: #406c51; --category-bg: #17291e; }
 [data-color-mode="dark"] .home-page [data-category="rollouts"] { --category-ink: #8ed0df; --category-border: #3a6470; --category-bg: #16262c; }
 [data-color-mode="dark"] .home-page [data-category="diffusers"] { --category-ink: #cfadf5; --category-border: #604577; --category-bg: #211a2b; }

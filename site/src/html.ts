@@ -3,6 +3,7 @@ import type { AssetVersion } from './assets.ts';
 export type ArticleRoute = `posts/${string}/`;
 export const listingNames = {
   '': 'Papers',
+  'infra/': 'Infra',
   'rollouts/': 'Rollouts',
   'diffusers/': 'Diffusers',
   'upstream/': 'Upstream',
