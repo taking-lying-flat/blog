@@ -67,7 +67,6 @@
 }
 .lake-document .paper-algorithm > p:has(> .lake-math-wide) { text-align: left !important; }
 .lake-document .paper-algorithm .equation { margin: 9px 0 0; font-size: 15px; }
-.lake-document .paper-algorithm .equation mjx-container[display="true"] { min-width: 0; text-align: left; }
 .lake-document .algorithm-body { margin-top: 9px; }
 .lake-document .algorithm-line {
   display: grid;
@@ -94,8 +93,6 @@
 .lake-document strong { font-weight: 700; }
 .lake-document blockquote { margin: 10px 0; padding-left: 10px; position: relative; }
 .lake-document blockquote::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; border-radius: 2px; background: #d9d9d9; }
-.lake-document blockquote[style*="padding-left: 2em"] { padding-left: calc(2em + 10px) !important; }
-.lake-document blockquote[style*="padding-left: 2em"]::before { left: 2em; }
 .lake-document .lake-separator { margin: 12px 0; border: 0; border-top: 1px solid #d9d9d9; }
 .lake-document .lake-math {
   font-family: var(--lake-font);
