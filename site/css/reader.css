@@ -212,7 +212,6 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
   .home-atmosphere { display: none !important; }
   .home-atmosphere * { animation: none !important; }
 }
-.garden-articles { position: relative; z-index: 1; }
 [data-color-mode="dark"] .home-page-shell { background: #080f24; }
 [data-color-mode="dark"] .home-page-shell .site-header { background: transparent; }
 [data-color-mode="dark"] .home-page-shell .logo > a { background: #b6c3ed; color: #111b38; }
@@ -224,27 +223,34 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .home-page-shell .nav { max-width: 828px; }
 .home-page { max-width: 828px; padding-top: 38px; padding-bottom: 54px; }
 .home-page [data-category="modeling"] { --category-ink: #98445f; --category-border: #ddb7c3; --category-bg: #fff6f8; }
-.home-page [data-category="papers"] { --category-ink: #245da8; --category-border: #b4cce9; --category-bg: #f5f9ff; }
 .home-page [data-category="infra"] { --category-ink: #174f78; --category-border: #7b9db8; --category-bg: #edf4fa; }
 .home-page [data-category="rollouts"] { --category-ink: #1e7485; --category-border: #accfd6; --category-bg: #f3fafc; }
 .home-page [data-category="diffusers"] { --category-ink: #7950ad; --category-border: #d0bce6; --category-bg: #faf7fe; }
 .home-page [data-category="upstream"] { --category-ink: #a35b18; --category-border: #e3c29f; --category-bg: #fff9f2; }
+.home-page [data-category="staging"] { --category-ink: #245da8; --category-border: #b4cce9; --category-bg: #f5f9ff; }
 [data-color-mode="dark"] .home-page [data-category="modeling"] { --category-ink: #eca8bc; --category-border: #704052; --category-bg: #2a1920; }
-[data-color-mode="dark"] .home-page [data-category="papers"] { --category-ink: #93beff; --category-border: #365780; --category-bg: #141e2d; }
 [data-color-mode="dark"] .home-page [data-category="infra"] { --category-ink: #8fc7f0; --category-border: #4b7798; --category-bg: #142c3d; }
 [data-color-mode="dark"] .home-page [data-category="rollouts"] { --category-ink: #8ed0df; --category-border: #3a6470; --category-bg: #16262c; }
 [data-color-mode="dark"] .home-page [data-category="diffusers"] { --category-ink: #cfadf5; --category-border: #604577; --category-bg: #211a2b; }
 [data-color-mode="dark"] .home-page [data-category="upstream"] { --category-ink: #eeb779; --category-border: #775332; --category-bg: #292017; }
-.post-group:not([hidden]) ~ .post-group:not([hidden]) { margin-top: 48px; }
-.post-group-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
-.post-group-heading h2 { margin: 0; color: var(--category-ink); font-size: 17px; font-weight: 700; }
-.post-group-heading span { color: var(--muted); font-size: 12px; }
-.post-list { display: grid; gap: 24px; }
-.post-entry { position: relative; min-width: 0; padding: 22px 26px 18px; border: 1px solid var(--category-border); border-left: 3px solid var(--category-ink); border-radius: 6px; background: var(--category-bg); }
+[data-color-mode="dark"] .home-page [data-category="staging"] { --category-ink: #93beff; --category-border: #365780; --category-bg: #141e2d; }
+.post-list { position: relative; z-index: 1; display: grid; gap: 24px; }
+.post-entry {
+  position: relative;
+  min-width: 0;
+  padding: 22px 26px 18px;
+  border: 1px solid var(--category-border);
+  border-left: 3px solid var(--category-ink);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--category-bg) 86%, transparent);
+  backdrop-filter: blur(5px);
+  box-shadow: var(--card-shadow);
+  transition: background-color .18s ease, border-color .18s ease;
+}
 .post-entry:focus-within { outline: 2px solid var(--category-ink); outline-offset: 3px; }
 .post-entry h3 { font-family: var(--article-serif); margin: 0 0 8px; font-size: 21px; font-style: normal; font-weight: 700; line-height: 1.5; letter-spacing: 0; text-wrap: balance; }
 .post-entry h3 a { color: var(--category-ink); text-decoration: none; }
-.post-entry h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.post-entry h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
 .post-entry h3 a:focus-visible { outline: none; }
 .entry-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 10px; }
 .entry-details { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
@@ -256,7 +262,7 @@ h1 { margin: 0; font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
 .entry-arrow { flex: none; color: var(--muted); transition: transform .18s ease; }
 .post-entry:focus-within h3 a, .post-entry:focus-within .entry-arrow { color: var(--category-ink); }
 @media (hover: hover) {
-  .post-entry:hover { border-color: var(--category-ink); }
+  .post-entry:hover { border-color: var(--category-ink); background-color: color-mix(in srgb, var(--category-bg) 95%, transparent); }
   .post-entry:hover h3 a { text-decoration: underline; }
   .post-entry:hover h3 a, .post-entry:hover .entry-arrow { color: var(--category-ink); }
   .post-entry:hover .entry-arrow { transform: translateX(3px); }

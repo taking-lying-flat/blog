@@ -25,11 +25,11 @@ const ambientGutters = (kind: 'day' | 'night') => ['left', 'right'].map((side, s
 
 const listingDescriptions: Record<ListingRoute, string> = {
   'modeling/': '模型架构、技术报告、Token Mixer 与位置编码的论文笔记。',
-  '': '关于模型、论文与源码的技术笔记。',
   'infra/': 'GPU 算子、分布式并行、确定性推理、量化与投机解码的论文笔记。',
   'rollouts/': '强化学习、策略优化、偏好学习与在线策略蒸馏的论文笔记。',
   'diffusers/': '扩散模型、流匹配、生成模型训练与扩散语言模型的论文笔记。',
   'upstream/': '开源项目的问题分析与修复记录。',
+  '': '待归档的论文笔记与源码分析。',
 };
 
 export function renderListing({ id, posts }: CategoryGroup<PostSummary>, version: AssetVersion) {
@@ -45,10 +45,8 @@ export function renderListing({ id, posts }: CategoryGroup<PostSummary>, version
     <div class="home-atmosphere home-atmosphere-day">${ambientGutters('day')}</div>
     <div class="home-atmosphere home-atmosphere-night">${ambientGutters('night')}</div>
   </div>
-  <section class="garden-articles" aria-label="${name} 目录">
-    <section class="post-group" data-category="${id}" aria-labelledby="category-${id}">
-      <div class="post-group-heading"><h2 id="category-${id}">${name}</h2><span>${posts.length} 篇</span></div>
-      <div class="post-list">${posts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
+  <section class="post-list" data-category="${id}" aria-label="${name} 目录">
+    ${posts.map((post) => `<article class="post-entry" data-slug="${escape(post.slug)}">
       <h3><a href="${root}${post.route}">${renderTitle(post, root + post.route)}</a></h3>
       <footer class="entry-footer">
         <div class="entry-details">
@@ -57,8 +55,7 @@ export function renderListing({ id, posts }: CategoryGroup<PostSummary>, version
         </div>
         <svg class="entry-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
       </footer>
-    </article>`).join('\n')}</div>
-    </section>
+    </article>`).join('\n')}
   </section>`,
   });
 }

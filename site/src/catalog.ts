@@ -1,10 +1,10 @@
 export const categoryTitles = {
   modeling: 'Modeling',
-  papers: 'Papers',
   infra: 'Infra',
   rollouts: 'Rollouts',
   diffusers: 'Diffusers',
   upstream: 'Upstream',
+  staging: 'Staging',
 } as const;
 type Category = keyof typeof categoryTitles;
 export const categoryIds = Object.keys(categoryTitles) as Category[];
@@ -20,7 +20,7 @@ export type ArticleEntry = ArticleSource & {
 };
 
 export function listingRoute(category: Category) {
-  return category === 'papers' ? '' : `${category}/` as const;
+  return category === 'staging' ? '' : `${category}/` as const;
 }
 
 export type ListingRoute = ReturnType<typeof listingRoute>;

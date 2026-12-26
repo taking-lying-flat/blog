@@ -9,7 +9,7 @@ description: 维护 taking-lying-flat/blog 的正文、公式、代码和插图�
 
 ## 展示基准
 
-适用于 `modeling/`、`papers/`、`infra/`、`rollouts/`、`diffusers/` 和 `upstream/` 下文章的桌面阅读页，以用户认可的[当前展示](https://taking-lying-flat.github.io/blog/)为准。下列数值于 2026-12-02 对照已发布样式核对，行内代码样式于 2026-12-12 更新。更新前先核对页面与实际加载的样式，不按旧文档反向修改展示。
+适用于 `modeling/`、`infra/`、`rollouts/`、`diffusers/`、`upstream/` 和 `staging/` 下文章的桌面阅读页，以用户认可的[当前展示](https://taking-lying-flat.github.io/blog/)为准。下列数值于 2026-12-02 对照已发布样式核对，行内代码样式于 2026-12-12 更新。更新前先核对页面与实际加载的样式，不按旧文档反向修改展示。
 
 所有文章共用阅读页模板、渲染流程和 `site/css/` 样式，不按标题、路径或 slug 添加专用样式、渲染分支或排版覆盖。算法、推导、定理与并排图使用共用组件，语义强调色保留在 Lake 中。
 

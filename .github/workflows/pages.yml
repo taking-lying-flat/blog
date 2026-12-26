@@ -7,11 +7,11 @@ on:
       - "digging/**"
       - "site/**"
       - "modeling/**"
-      - "papers/**"
       - "infra/**"
       - "rollouts/**"
       - "diffusers/**"
       - "upstream/**"
+      - "staging/**"
       - "assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
