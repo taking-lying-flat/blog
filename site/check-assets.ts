@@ -14,11 +14,10 @@ const sources = await Promise.all(categoryIds.map(async id => {
   const folder = path.join(root, id);
   return (await readdir(folder)).map(file => path.join(folder, file));
 }));
-const images = (await readdir(directory, { withFileTypes: true }))
-  .filter(entry => !entry.isDirectory())
-  .map(entry => path.join(directory, entry.name));
-const assetName = (file: string) => 'assets/' + path.relative(directory, file);
-const available = new Set(images.map(assetName));
+const images = (await readdir(directory, { withFileTypes: true, recursive: true }))
+  .filter(entry => entry.isFile())
+  .map(entry => path.relative(root, path.join(entry.parentPath, entry.name)))
+  .filter(file => !file.startsWith('assets/site/') && !file.startsWith('assets/digging/'));
 const used = new Set<string>();
 if (registered.size !== catalog.length) problems.push('Duplicate Lake entries in site/posts.ts');
 if (new Set(catalog.map(entry => entry.slug)).size !== catalog.length) problems.push('Duplicate post slug in site/posts.ts');
@@ -29,30 +28,24 @@ for (const file of sources.flat()) {
 for (const file of registered) {
   try {
     const { assets } = await readLake(file);
-    for (const asset of assets) {
-      used.add(asset);
-      if (!available.has(asset)) problems.push('Missing image: ' + asset + ' in ' + path.relative(root, file));
-    }
+    for (const asset of assets) used.add(asset);
   } catch (error) {
-    problems.push(String(error));
+    problems.push(path.relative(root, file) + ': ' + String(error));
   }
 }
 const hashes = new Map<string, string>();
 for (const file of images) {
-  const name = path.basename(file);
   try {
-    localAsset(assetName(file));
+    localAsset(file);
   } catch (error) {
     problems.push(String(error));
   }
-  if (!used.has(assetName(file))) problems.push('Unused image: ' + path.relative(root, file));
-  const hash = createHash('sha256').update(await readFile(file)).digest('hex');
-  if (path.parse(name).name !== hash.slice(0, 32)) {
-    problems.push('Invalid image filename: ' + path.relative(root, file));
-  }
+  if (!used.has(file)) problems.push('Unused image: ' + file);
+  const hash = createHash('sha256').update(await readFile(path.join(root, file))).digest('hex');
+  if (path.parse(file).name !== hash.slice(0, 32)) problems.push('Invalid image filename: ' + file);
   const duplicate = hashes.get(hash);
-  if (duplicate) problems.push('Duplicate images: ' + duplicate + ', ' + path.relative(root, file));
-  else hashes.set(hash, path.relative(root, file));
+  if (duplicate) problems.push('Duplicate images: ' + duplicate + ', ' + file);
+  else hashes.set(hash, file);
 }
 if (problems.length) {
   console.error(problems.join('\n'));

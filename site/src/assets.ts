@@ -13,7 +13,7 @@ export function createAssetVersioner(output: string): AssetVersion {
       hash = createHash('sha256').update(readFileSync(path.join(output, file))).digest('hex').slice(0, 16);
       hashes.set(file, hash);
     }
-    return hash;
+    return `${file}?v=${hash}`;
   };
 }
 
@@ -21,9 +21,7 @@ export async function copySiteAssets(root: string, output: string) {
   const target = path.join(output, 'assets');
   const primer = path.join(root, 'node_modules/@primer/primitives');
   await cp(path.join(root, 'css'), target, { recursive: true });
-  for (const folder of ['site', 'digging']) {
-    await cp(path.join(root, '../assets', folder), path.join(target, folder), { recursive: true });
-  }
+  await cp(path.join(root, '../assets'), target, { recursive: true });
   await copyFile(path.join(import.meta.dirname, '../reader.js'), path.join(target, 'reader.js'));
   for (const mode of ['light', 'dark']) {
     await copyFile(path.join(primer, `dist/css/functional/themes/${mode}-tritanopia.css`),

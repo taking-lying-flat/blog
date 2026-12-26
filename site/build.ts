@@ -1,8 +1,8 @@
-import { copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { buildDigging } from '../digging/build.ts';
 import catalog from './posts.ts';
-import { openArticle, renderArticle, type Post, type PostSummary } from './src/article.ts';
+import { renderArticle, type Post } from './src/article.ts';
 import { copySiteAssets, createAssetVersioner } from './src/assets.ts';
 import { categoryTitles, listingRoute, orderCategories, validateCategoryStyles, type CategoryGroup } from './src/catalog.ts';
 import { codeStylesheet } from './src/code.ts';
@@ -12,9 +12,8 @@ import { renderListing, renderPost } from './src/pages.ts';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 
-async function writePost(output: string, post: Post, html: string) {
-  const { info } = post;
-  const directory = path.join(output, info.route);
+async function writePage(output: string, route: string, html: string) {
+  const directory = path.join(output, route);
   await mkdir(directory, { recursive: true });
   await writeFile(path.join(directory, 'index.html'), html);
 }
@@ -25,39 +24,28 @@ async function build(output: string) {
   await mkdir(mathDir, { recursive: true });
   const math = createMathRenderer(mathDir);
   const entries = catalog.toSorted((a, b) => b.date.localeCompare(a.date));
-  const categories: CategoryGroup<PostSummary>[] = [];
-  const pageGroups: Post[][] = [];
+  const categories: CategoryGroup<Post>[] = [];
   for (const { id, posts: group } of orderCategories(entries)) {
-    const posts = await Promise.all(group.map(entry => openArticle(root, entry)));
-    const summaries: PostSummary[] = [];
-    const rendered: Post[] = [];
-    for (const [i, source] of posts.entries()) {
-      const post = await renderArticle(source, math.render);
-      rendered[i] = post;
-      summaries.push(post.info);
-    }
-    pageGroups.push(rendered);
-    categories.push({ id, posts: summaries });
+    const posts: Post[] = [];
+    for (const entry of group) posts.push(await renderArticle(root, entry, math.render));
+    categories.push({ id, posts });
   }
   await copySiteAssets(root, output);
-  const images = new Set(pageGroups.flat().flatMap(post => [...post.assets]));
-  for (const file of images) await copyFile(path.join(root, '..', file), path.join(output, file));
   await writeFile(path.join(output, 'assets/code-theme.css'), codeStylesheet());
   await writeFile(path.join(output, 'assets/math.css'), math.stylesheet());
   const version = createAssetVersioner(output);
-  for (const group of pageGroups) {
-    for (const [i, post] of group.entries()) await writePost(output, post, renderPost(post, group, i, version));
-  }
   for (const category of categories) {
-    const route = listingRoute(category.id);
-    const directory = path.join(output, route);
-    await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, 'index.html'), renderListing(category, version));
+    const { id, posts } = category;
+    await writePage(output, listingRoute(id), renderListing(category, version));
+    for (const [index, post] of posts.entries()) {
+      await writePage(output, post.route, renderPost(posts, index, version));
+    }
   }
   await buildDigging(path.join(root, '../digging'), output, version);
   await writeFile(path.join(output, '.nojekyll'), '');
+  const routes = [...categories.map(({ id }) => listingRoute(id)), 'digging/', ...entries.map(post => `posts/${post.slug}/`)];
   await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...categories.map(({ id }) => listingRoute(id)), 'digging/', ...entries.map((post) => `posts/${post.slug}/`)].map((route) => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${siteUrl}${route}</loc></url>`).join('')}</urlset>\n`);
   return entries.length;
 }
 

@@ -15,11 +15,11 @@ description: 撰写或修改 taking-lying-flat/blog 的正文、代码讲解、L
 
 ## Lake 与资源
 
-- 各栏目的 Lake 正文直接放在对应目录下，分别为 `modeling/`、`infra/`、`rollouts/`、`diffusers/`、`upstream/` 和 `staging/`。`site/posts.ts` 中的分类名与目录名一致。文章插图和文章图标直接放在仓库根目录的 `assets/`。站点背景图、头像和页脚插画放在 `assets/site/`，Digging 的图标和背景图放在 `assets/digging/`。
+- 各栏目的 Lake 正文直接放在对应目录下，分别为 `modeling/`、`infra/`、`rollouts/`、`diffusers/`、`upstream/` 和 `staging/`。`site/posts.ts` 中的分类名与目录名一致。图片位置与命名见[图片目录](../../../AGENTS.md#图片目录)
 - 新增文章在 `site/posts.ts` 登记源文件与导航。仅移动源文件时同步更新登记路径和 Lake 引用。变更公开网址时按[禁止兼容](#禁止兼容)执行
-- 标题文字写在 `<title>` 中。需要前置图标时，在 Lake 头部添加 `<meta name="title-icon">`，用 `content` 写替代文字，`data-asset` 指向 `assets/` 下的图标，`data-source` 标明来源。首页、文章标题和翻页链接共用这份信息
+- 文章标题文字写在 `<title>` 中。论文标题中的机构或模型图标使用 `<img class="paper-logo">`，`src` 写为 `assets/icons/<文件名>`，`alt` 写机构或模型名，`data-source` 标明来源。目录自动复用图标
 - 主章节用一级标题，子章节用二级标题，均进入目录；按一级标题用 `lake-revised-section` 分节，单段列表项直接承载正文，多段列表项保留段落
-- 图片卡片用 `data-asset`，直接编写的插图用 `src`，路径统一为 `assets/<文件名>`。文章图片文件名为内容 SHA-256 前 32 位加原扩展名，相同内容只保留一份。公式 SVG 只写入构建产物
+- 正文插图使用 `assets/<文件名>`。图片卡片用 `data-asset`，直接编写的插图用 `src`。公式 SVG 只写入构建产物
 - 清理资源或移动文章后运行 `npm --prefix site run check:assets`，修复缺失引用、未使用图片、重复资源和未登记文章
 
 ## 正文

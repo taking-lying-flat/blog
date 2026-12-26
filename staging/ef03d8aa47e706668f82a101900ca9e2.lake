@@ -1,4 +1,4 @@
-<!doctype lake><title>ChatML Rendering</title><meta name="description" content="ms-swift registration, ChatML rendering, and Qwen3-Omni multimodal training">
+<!doctype lake><title>ChatML Rendering</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <h1 id="registration">Registration</h1>
 <p><code>ms-swift</code> 通过模型注册选择 <code>loader</code> 与默认模板，再通过模板注册取得消息格式和编码实现。以下以 <code>Qwen3-Omni</code> 的多模态文本监督训练为例，从注册追踪到 <code>Thinker.forward()</code> 与损失计算。<code>ms-swift</code> 源码固定为 <a href="https://github.com/modelscope/ms-swift/tree/be11a273f43dcc99f4e5d9b44e556f05dec85b39"><code>be11a273</code></a>，模型侧对照 <code>Transformers v5.17.0</code>；以下各图采用 <code>swift</code> 模板后端与常规 padding 的 SFT 路径</p>

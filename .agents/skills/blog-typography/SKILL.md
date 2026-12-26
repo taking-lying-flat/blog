@@ -39,7 +39,7 @@ description: 维护 taking-lying-flat/blog 的正文、公式、代码和插图�
 
 标题间距由 `site/css/reader.css` 中的 `--post-title-margin-*`、`--section-title-margin-*`、`--subsection-title-margin-*` 控制，`site/css/lake.css` 引用这些变量。正文开头的首个标题上间距归零。一级标题紧邻代码框时保留自身的上下外边距。其他内容按共用 `before-code`、`after-code` 规则归零相邻外边距，由代码框承担间距。
 
-机构论文标题可用 `.paper-logo` 图片替换 emoji，正文与目录共用该组件：宽高 `1.1em`、右侧间距 `.3em`、基线偏移 `-.15em`、圆角 `.15em`、白色底，保留原始比例和品牌配色。Logo 在 Lake 标题中登记，使用本地资源和机构名 `alt`，并以 `data-source` 记录来源；目录复用标题中的图标，不在构建器中维护机构映射。
+机构论文标题可用 `.paper-logo` 图片替换 emoji，正文与目录共用该组件：宽高 `1.1em`、右侧间距 `.3em`、基线偏移 `-.15em`、圆角 `.15em`、白色底，保留原始比例和品牌配色。Logo 在 Lake 标题中登记，使用 `assets/icons/` 下的图标和机构名 `alt`，并以 `data-source` 记录来源；目录复用标题中的图标，不在构建器中维护机构映射。
 
 分节文章的文档与 `.lake-revised-section` 使用 `white-space: normal`，避免章节标签之间的源码换行产生额外行盒；尚未分节的 Lake 导出文档保留共用 `break-spaces` 行为。规则更新不自动迁移历史正文结构。
 
@@ -82,7 +82,6 @@ description: 维护 taking-lying-flat/blog 的正文、公式、代码和插图�
 
 | 项目 | 当前展示值 |
 | --- | --- |
-| 标题图标 `.title-icon` | 单色标志取左侧正方形图案，深色主题反色。宽高 `1.1em`，与标题间距 `.3em`，垂直对齐 `-.15em` |
 | 普通图卡 `.lake-image` | 外边距 `18px 0`，最大宽度 `100%`，高度按比例计算 |
 | 带容器插图 `.lake-figure` | 外边距 `18px auto`，内部图片不重复添加外边距 |
 | 连续讲解图 | 共用 `.lake-figure-sequence` 中的插图上下间距为 `12px` |

@@ -1,4 +1,5 @@
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { escape } from './html.ts';
 import { renderLakeCode, type CodeCard } from './code.ts';
 import type { MathRenderer } from './math.ts';
@@ -46,13 +47,19 @@ function attributesOf(opening: string): Record<string, string> {
 }
 
 export function localAsset(file: string | undefined) {
-  if (!file || !/^assets\/[a-f0-9]{32}\.(?:png|jpe?g|gif|webp|avif|svg|ico)$/.test(file)) {
+  if (!file || !/^assets\/(?:icons\/)?[a-f0-9]{32}\.(?:png|jpe?g|gif|webp|avif|svg|ico)$/.test(file)) {
     throw new Error(`Invalid local Lake asset: ${file}`);
   }
   return file;
 }
 
 function lakeAssets(source: string) {
+  for (const [tag] of source.matchAll(/<img\b[^>]*>/g)) {
+    const { class: classes, src } = attributesOf(tag);
+    if (classes?.split(/\s+/).includes('paper-logo') && !src?.startsWith('assets/icons/')) {
+      throw new Error(`Invalid paper logo path: ${src}`);
+    }
+  }
   const assets = new Set<string>();
   for (const [, ref] of source.matchAll(/\b(?:src|href|data-asset)="(assets\/[^"]+)"/g)) {
     if (ref) assets.add(localAsset(decode(ref)));
@@ -82,25 +89,18 @@ export async function readLake(file: string) {
   if (readingTime !== undefined && !/^[1-9]\d*$/.test(readingTime)) {
     throw new Error(`Invalid Lake reading time: ${file}`);
   }
-  const icon = metadata.find(meta => meta.name === 'title-icon');
-  let titleIcon;
-  if (icon) {
-    const src = localAsset(icon['data-asset']);
-    if (!icon.content || !icon['data-source']) {
-      throw new Error(`Invalid Lake title icon: ${file}`);
-    }
-    titleIcon = { src, alt: icon.content, source: icon['data-source'] };
-  }
+  const assets = lakeAssets(source);
+  const root = path.dirname(path.dirname(file));
+  await Promise.all(Array.from(assets, asset => access(path.join(root, asset))));
   return {
-    file, title: decode(match[1]), titleIcon, body: source.slice(match[0].length).trimEnd(),
-    assets: lakeAssets(source),
+    file, title: decode(match[1]), body: source.slice(match[0].length).trimEnd(), assets,
     readingMinutes: readingTime === undefined ? undefined : Number(readingTime),
   };
 }
 
-export type LakeSource = Awaited<ReturnType<typeof readLake>>;
+type LakeSource = Awaited<ReturnType<typeof readLake>>;
 
-export async function renderLake({ file, body: source, assets }: LakeSource, renderMath: MathRenderer, root: string) {
+export async function renderLake({ file, body: source }: LakeSource, renderMath: MathRenderer, root: string) {
   const body = bindMathPunctuation(source);
   const fragments: string[] = [];
   const opening = /<card\b[^>]*>/g;
@@ -140,11 +140,10 @@ export async function renderLake({ file, body: source, assets }: LakeSource, ren
     }
   }
   fragments.push(body.slice(last));
-  const content = fragments.join('').replace(
+  return fragments.join('').replace(
     /\b(src|href)="(assets\/[^"]+)"/g,
     (_, attribute: string, ref: string) => attribute + '="' + escape(root + localAsset(decode(ref))) + '"',
   );
-  return { content, assets };
 }
 
 function renderImage(value: ImageCard, image: string) {

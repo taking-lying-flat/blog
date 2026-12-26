@@ -1,14 +1,13 @@
 import { categoryIds, categoryTitles, listingRoute, type ListingRoute } from './catalog.ts';
 import type { AssetVersion } from './assets.ts';
 
-export type ArticleRoute = `posts/${string}/`;
 const navigation = [
   ...categoryIds.map(id => ({ route: listingRoute(id), title: categoryTitles[id] })),
   { route: 'digging/', title: 'Digging' },
 ] as const;
 type PageOptions = { title: string; body: string; version: AssetVersion } & (
   | { route: typeof navigation[number]['route'] }
-  | { route: ArticleRoute; listing: ListingRoute }
+  | { route: `posts/${string}/`; listing: ListingRoute }
 );
 
 export const siteUrl = 'https://taking-lying-flat.github.io/blog/';
@@ -29,10 +28,15 @@ export function renderPage(options: PageOptions) {
     const current = path === active ? ` aria-current="${article ? 'location' : 'page'}"` : '';
     return `<li><a href="${root}${path}"${current}>${name}</a></li>`;
   }).join('\n        ');
-  const styles = (article ? ['math.css', 'code-theme.css', 'reader.css', 'lake.css', 'toc.css'] : ['reader.css'])
-    .map(file => 'assets/' + file);
+  const styles = [
+    'assets/fonts/index.css', 'assets/fonts/noto-sans-sc.css', 'assets/fonts/noto-serif-sc.css',
+    'assets/github-light-tritanopia.css', 'assets/github-dark-tritanopia.css',
+  ];
+  if (article) styles.push('assets/math.css', 'assets/code-theme.css');
+  styles.push('assets/reader.css');
+  if (article) styles.push('assets/lake.css', 'assets/toc.css');
   if (route === 'digging/') styles.push('digging/style.css');
-  const asset = (file: string) => `${root}${file}?v=${version(file)}`;
+  const asset = (file: string) => root + version(file);
   const links = styles.map(file => `<link rel="stylesheet" href="${asset(file)}">`).join('\n  ');
   return `<!doctype html>
 <html lang="zh-CN" data-color-mode="auto" data-light-theme="light_tritanopia" data-dark-theme="dark_tritanopia">
@@ -47,11 +51,6 @@ export function renderPage(options: PageOptions) {
   <title>${escape(title)}</title>
   <link rel="canonical" href="${siteUrl}${route}">
   <link rel="icon" href="${asset('assets/site/github-avatar.jpg')}" type="image/jpeg" sizes="160x160">
-  <link rel="stylesheet" href="${asset('assets/fonts/index.css')}">
-  <link rel="stylesheet" href="${asset('assets/fonts/noto-sans-sc.css')}">
-  <link rel="stylesheet" href="${asset('assets/fonts/noto-serif-sc.css')}">
-  <link rel="stylesheet" href="${asset('assets/github-light-tritanopia.css')}">
-  <link rel="stylesheet" href="${asset('assets/github-dark-tritanopia.css')}">
   ${links}
   <script type="module" blocking="render" src="${asset('assets/reader.js')}"></script>
 </head>

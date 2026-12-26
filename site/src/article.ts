@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { escape, siteRoot, type ArticleRoute } from './html.ts';
-import { readLake, renderLake, type LakeSource } from './lake.ts';
+import { escape, siteRoot } from './html.ts';
+import { readLake, renderLake } from './lake.ts';
 import { adaptor, type MathRenderer } from './math.ts';
 import type { ArticleEntry } from './catalog.ts';
 import type { LiteElement, LiteNode } from '@mathjax/src/js/adaptors/lite/Element.js';
@@ -87,6 +87,7 @@ function markLakeMathSpacing(body: LiteElement) {
   };
   visit(body);
 }
+
 // Keep MathJax's internal equation anchors unique when several independently
 // exported papers are assembled into one reading page. Visible paper numbers
 // still restart at each h1; only the DOM anchors receive a paper prefix.
@@ -107,29 +108,17 @@ function namespaceMathJaxEquationAnchors(content: string, slug: string) {
   );
 }
 
-export type PostInfo = ArticleEntry & Pick<LakeSource, 'title' | 'titleIcon'> & { route: ArticleRoute };
-export type PostSummary = PostInfo & { readingMinutes: number };
-
-export async function openArticle(root: string, entry: ArticleEntry) {
+export async function renderArticle(root: string, entry: ArticleEntry, renderMath: MathRenderer) {
   const lake = await readLake(path.join(root, entry.file));
-  const info: PostInfo = {
-    ...entry, route: `posts/${entry.slug}/`,
-    title: plainTitle(lake.title).replace(/\s*-\s*([IVXLCDM]+)$/u, ' $1'),
-    titleIcon: lake.titleIcon,
-  };
-  return { info, lake };
-}
-
-export async function renderArticle({ info, lake }: Awaited<ReturnType<typeof openArticle>>, renderMath: MathRenderer) {
-  const { content, assets } = await renderLake(lake, renderMath, siteRoot(info.route));
-  const prose = parseProse(namespaceMathJaxEquationAnchors(content, info.slug));
+  const route = `posts/${entry.slug}/` as const;
+  const title = plainTitle(lake.title).replace(/\s*-\s*([IVXLCDM]+)$/u, ' $1');
+  const content = await renderLake(lake, renderMath, siteRoot(route));
+  const prose = parseProse(namespaceMathJaxEquationAnchors(content, entry.slug));
   normalizeProse(prose.body);
   markLakeMathSpacing(prose.body);
   const readingMinutes = lake.readingMinutes ?? estimateMinutes(prose.body);
-  const index = preparePublication(info, prose.body);
-  return {
-    info: { ...info, readingMinutes }, assets, content: prose.html(), ...index,
-  };
+  const toc = preparePublication(entry.slug, prose.body);
+  return { ...entry, route, title, readingMinutes, content: prose.html(), toc };
 }
 
 function estimateMinutes(body: LiteElement) {
@@ -154,7 +143,6 @@ function renderPaperToc(slug: string, sections: TocSection[]) {
     </details>
   </aside>`;
 }
-
 
 // Lake preserves whitespace. Follow list and section boundaries so source
 // indentation cannot create an extra line between a frame and adjacent prose.
@@ -185,8 +173,7 @@ function normalizeCodeGaps(frame: LiteElement, body: LiteElement) {
 }
 
 // Final pass over the prose before serialization.
-function preparePublication(post: PostInfo, body: LiteElement) {
-  const { slug } = post;
+function preparePublication(slug: string, body: LiteElement) {
   const sections: TocSection[] = [];
   const headingIds = new Set<string>();
   function visit(node: LiteNode, inToc: boolean) {
@@ -219,7 +206,5 @@ function preparePublication(post: PostInfo, body: LiteElement) {
     for (const child of adaptor.childNodes(node)) visit(child, inToc && kind !== 'pre' && kind !== 'code');
   }
   visit(body, true);
-  return {
-    toc: renderPaperToc(slug, sections),
-  };
+  return renderPaperToc(slug, sections);
 }
