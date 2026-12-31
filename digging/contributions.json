@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "projects": [
     {
       "name": "ms-swift",
@@ -81,9 +81,9 @@
     {
       "name": "vllm-omni",
       "repo": "vllm-project/vllm-omni",
-      "count": 2,
+      "count": 3,
       "icon": "vllm-project.png",
-      "updatedAt": "2026-12-28T11:59:38Z"
+      "updatedAt": "2026-12-31T00:53:41Z"
     },
     {
       "name": "DeepSpeed",
@@ -102,9 +102,9 @@
     {
       "name": "FlashInfer",
       "repo": "flashinfer-ai/flashinfer",
-      "count": 1,
+      "count": 2,
       "icon": "flashinfer-ai.png",
-      "updatedAt": "2026-11-16T15:25:32Z"
+      "updatedAt": "2026-12-31T00:53:41Z"
     },
     {
       "name": "DiffSynth-Studio",
@@ -158,9 +158,9 @@
     {
       "name": "MFlashKV",
       "repo": "MiniMax-AI/MFlashKV",
-      "count": 2,
+      "count": 3,
       "icon": "model-minimax-color.svg",
-      "updatedAt": "2026-12-30T00:17:19Z"
+      "updatedAt": "2026-12-31T00:53:41Z"
     },
     {
       "name": "geniex-proc",
