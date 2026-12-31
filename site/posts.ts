@@ -14,7 +14,7 @@ const posts: ArticleEntry[] = [
     slug: "ms-swift",
     category: "upstream",
     date: "2026-12-19",
-    tags: ["#9841", "#9901", "#10341", "#9947", "#9921", "#9925"],
+    tags: ["#9841", "#9901", "#10341", "#9947", "#9921", "#9925", "#10144"],
   },
   {
     file: "../upstream/627bc5adc13924d05ba8b65198adfc01.lake",
