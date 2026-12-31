@@ -1,4 +1,4 @@
-<!doctype lake><title>ModelScope ms-swift</title><meta name="doc-version" content="1">
+<!doctype lake><title>ModelScope ms-swift · Vol. 01</title><meta name="doc-version" content="1">
 <section class="lake-revised-section">
 <p><span class="english-term">ms-swift</span> 是一个面向大语言模型和多模态大模型的训练框架，建立在 PyTorch、Transformers、TRL、PEFT 等基础库之上，通过类继承、方法重写、动态 Patch 和插件机制，对底层模型及训练流程进行扩展与统一管理。其核心设计思想是<strong style="color: #007CB8">复用已有框架</strong>的模型实现、自动微分和分布式计算能力，在此基础上构建<strong style="color: #007CB8">统一的训练流程抽象</strong>，并针对不同模型架构、训练算法及计算场景，对模型前向传播、损失计算和参数更新等关键环节进行定制化扩展</p>
 <p>在架构设计上，<span class="english-term">ms-swift</span> 采用以注册机制为核心的模块化设计，通过<strong style="color: #007CB8">模型注册、模板注册和数据集注册</strong>，实现模型架构、数据表示与训练算法之间的解耦。其中，<strong style="color: #007CB8">模板是连接数据表示与模型实现的核心抽象</strong>，负责将标准化的语义数据转换为特定模型所需的输入表示与监督信号，涵盖对话格式编排、Token 编码、多模态特征组织、监督标签及损失权重的构造。在此基础上，<span class="english-term">ms-swift</span> 通过统一的训练 Pipeline、Trainer 继承体系及可插拔组件，对训练目标、参数微调策略、奖励函数和优化器等进行模块化组织，使不同模型、训练算法与微调策略能够灵活组合</p>
