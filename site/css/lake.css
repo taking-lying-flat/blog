@@ -57,16 +57,18 @@
   margin: 18px 0;
   padding: 0 0 8px;
   border-block: 1px solid #929292;
-  font-size: 15px;
+  font-family: var(--article-serif);
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: normal;
   white-space: normal;
 }
 .lake-document .paper-algorithm figcaption {
   padding: 7px 0;
   border-bottom: 1px solid #c7c7c7;
-  font-family: var(--article-serif);
 }
 .lake-document .paper-algorithm > p:has(> .lake-math-wide) { text-align: left !important; }
-.lake-document .paper-algorithm .equation { margin: 9px 0 0; font-size: 15px; }
+.lake-document .paper-algorithm .equation { margin: 9px 0 0; font-size: inherit; }
 .lake-document .algorithm-body { margin-top: 9px; }
 .lake-document .algorithm-line {
   display: grid;
