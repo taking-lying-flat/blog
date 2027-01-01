@@ -2,6 +2,13 @@ import type { ArticleEntry } from './src/catalog.ts';
 
 const posts: ArticleEntry[] = [
   {
+    file: "../upstream/5cfa37d4c3f74ee7ba6f7da2de0385a3.lake",
+    slug: "flash-linear-attention-vol-01",
+    category: "upstream",
+    date: "2027-01-01",
+    tags: ["#1613"],
+  },
+  {
     file: "../infra/5dbd07f8a483f9c7860a7be57632b1fc.lake",
     slug: "mooncake-kvcache",
     category: "infra",
