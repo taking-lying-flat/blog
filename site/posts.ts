@@ -251,7 +251,7 @@ const posts: ArticleEntry[] = [
     category: "infra",
     categoryOrder: 1,
     date: "2026-09-26",
-    tags: ["FlashAttention", "FlashAttention-2", "FlashAttention-3"],
+    tags: ["FlashAttention", "FlashAttention-2", "FlashAttention-3", "FlashAttention-4"],
   },
   {
     file: "../diffusers/3e37d3422555ed76dc650eb09f5447fa.lake",
